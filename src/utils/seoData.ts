@@ -43,7 +43,7 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/aksharam': {
     title: 'Aksharam IME: Sanskrit & Kannada Keyboard for Mac | Vishweshwara Sanskrit',
-    description: 'Type Sanskrit and Kannada on your Mac the way you say it: saMskRitam → संस्कृतम्, kannaDa → ಕನ್ನಡ. Baraha-style keys, Vedic svaras. Free 7-day trial, then ₹99 once.',
+    description: 'Type Sanskrit and Kannada on your Mac the way you say it: saMskRitam → संस्कृतम्, kannaDa → ಕನ್ನಡ. Baraha-style keys, Vedic svaras. Free 7-day trial, then plans from ₹99.',
     image: '/aksharam-ime/aksharam-icon.png',
   },
   '/aksharam/download-e21259fdf0': {
@@ -52,7 +52,7 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/aksharam/terms': {
     title: 'Aksharam IME: Terms, Licence & Refunds | Vishweshwara Sanskrit',
-    description: 'What you get for ₹99, the personal licence for up to 2 Macs, the 7-day free trial and the 7-day refund if Aksharam does not work on your Mac.',
+    description: 'The Aksharam plans (₹99 a month, ₹299 for 3 months, ₹999 for 5 years), the personal licence for up to 2 Macs, the 7-day free trial and the 7-day refund if Aksharam does not work on your Mac.',
   },
   '/privacy': {
     title: 'Privacy Notice | Vishweshwara Sanskrit',

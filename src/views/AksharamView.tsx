@@ -6,7 +6,7 @@ import { FadeInSection } from '../components/FadeInSection';
 import { FAQ } from '../components/FAQ';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { ACHARYA_NAME, whatsappLink } from '../courses';
-import { AK, AK_EXAMPLES, AK_STEPS, AK_FAQ } from '../aksharam';
+import { AK, AK_EXAMPLES, AK_STEPS, AK_FAQ, AK_PLANS, type PlanId } from '../aksharam';
 import { transliterate, transliterateKannada, type NasalRule } from '../lib/aksharam';
 
 const Label: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
@@ -18,13 +18,76 @@ const OUTLINE = 'border border-gold-bright text-text-primary hover:bg-gold-dim';
 
 export const BuyButton: React.FC<{ className?: string; label?: string; outline?: boolean }> = ({ className = '', label, outline }) => (
   <a
-    href={AK.buyUrl} target="_blank" rel="noopener noreferrer"
+    href="#plans"
     className={`group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl font-mono text-xs tracking-widest uppercase font-semibold hover:-translate-y-0.5 transition ${outline ? OUTLINE : FILLED} ${className}`}
   >
-    {label ?? `Buy licence · ₹${AK.price}`}
+    {label ?? `See plans · from ₹${AK.price}`}
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
   </a>
 );
+
+/* Razorpay Checkout for one plan. The server makes the order (the price is set there, not here);
+ * after payment the buyer lands on the download page, which shows the licence key. */
+declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void } } }
+function loadCheckout(): Promise<void> {
+  if (window.Razorpay) return Promise.resolve();
+  return new Promise((ok, fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    sc.onload = () => ok(); sc.onerror = () => fail(new Error('checkout'));
+    document.head.appendChild(sc);
+  });
+}
+async function buyPlan(plan: PlanId, setBusy: (b: string) => void, setError: (e: string) => void) {
+  setError(''); setBusy(plan);
+  try {
+    const [r] = await Promise.all([
+      fetch(`${AK.downloadApi}/order`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ plan }) }),
+      loadCheckout(),
+    ]);
+    const o = await r.json();
+    if (!o.ok || !window.Razorpay) throw new Error(o.error || 'Payment could not start.');
+    const rzp = new window.Razorpay({
+      key: o.key, order_id: o.order, amount: o.amount, currency: 'INR',
+      name: 'Vishweshwara Sanskrit', description: `${AK.name} · ${o.label}`,
+      image: 'https://vishweshwarasanskrit.com/aksharam-ime/aksharam-icon.webp',
+      theme: { color: '#C8860A' },
+      handler: (res: { razorpay_payment_id: string }) => {
+        window.location.href = `${AK.downloadPath}?payment_id=${encodeURIComponent(res.razorpay_payment_id)}`;
+      },
+      modal: { ondismiss: () => setBusy('') },
+    });
+    rzp.open();
+  } catch (e) {
+    setError(e instanceof Error && e.message !== 'checkout' ? e.message : 'Payment could not start. Please check your internet and try again.');
+    setBusy('');
+  }
+}
+
+const PlanCards: React.FC = () => {
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  return (
+    <div className="space-y-5">
+      <div className="grid md:grid-cols-3 gap-5">
+        {AK_PLANS.map(p => (
+          <div key={p.id} className={`relative rounded-[1.5rem] border p-7 flex flex-col gap-4 text-left ${p.best ? 'border-gold-bright bg-gradient-to-b from-[rgba(232,168,32,0.14)] to-surface-1 shadow-[0_30px_80px_rgba(232,168,32,0.18)]' : 'border-gold-mid bg-surface-1'}`}>
+            {p.best && <span className="absolute -top-3 right-6 rounded-full bg-gold-bright text-ground font-mono text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1">Best value</span>}
+            <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-text-tertiary">{p.name}</p>
+            <p className="font-serif text-6xl text-gold-bright leading-none">₹{p.price}</p>
+            <p className="font-sans text-sm text-text-secondary">{p.length} · {p.note}</p>
+            <button type="button" disabled={!!busy} onClick={() => buyPlan(p.id, setBusy, setError)}
+              className={`mt-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-mono text-xs tracking-widest uppercase font-semibold transition disabled:opacity-60 ${p.best ? FILLED : OUTLINE}`}>
+              {busy === p.id ? 'Opening payment…' : `Buy ${p.length}`}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        ))}
+      </div>
+      {error && <p role="alert" className="text-center font-sans text-sm text-[#ff9b8a]">{error}</p>}
+    </div>
+  );
+};
 
 /* The free 7-day trial: anyone can download and use Aksharam; the ₹99 licence key keeps it working. */
 export const TrialButton: React.FC<{ className?: string; outline?: boolean }> = ({ className = '', outline }) => (
@@ -226,7 +289,7 @@ const JOURNEY = [
   { icon: Download, title: 'Download free', body: 'Get the installer on your Mac. No payment, no sign-up.' },
   { icon: PackageCheck, title: 'Install', body: 'Open the installer. The first time, click Open Anyway in Privacy & Security.' },
   { icon: Keyboard, title: 'Try 7 days', body: 'Choose Aksharam (अ) or Aksharam Kannada (ಅ) from the input menu and type in any app.' },
-  { icon: CreditCard, title: 'Keep it · ₹99', body: 'Buy the lifetime licence by UPI or card and paste your key in the app. No reinstall.' },
+  { icon: CreditCard, title: 'Keep it · from ₹99', body: 'Choose a plan, pay by UPI or card, and paste your key in the app. No reinstall. The app counts down the days left.' },
 ];
 
 const SHOWCASE = [
@@ -365,7 +428,7 @@ export const AksharamView: React.FC = () => {
             <Label>New in version {AK.version}</Label>
             <h2 className="font-serif font-bold text-4xl md:text-6xl text-text-primary">Now types <span lang="kn" className="font-kannada text-gold-bright">ಕನ್ನಡ</span> too.</h2>
             <p className="font-sans text-base md:text-lg text-text-secondary leading-relaxed">
-              Aksharam Kannada is a second keyboard in the same app, included in the same ₹{AK.price} licence. Switch between
+              Aksharam Kannada is a second keyboard in the same app, included in every plan. Switch between
               Sanskrit, Kannada and English with Control + Space, even inside one document.
             </p>
           </div>
@@ -437,24 +500,26 @@ export const AksharamView: React.FC = () => {
 
       {/* PRICE */}
       <section id="buy" className="py-20 md:py-28 px-4 md:px-12 bg-ground scroll-mt-24">
-        <div className="relative max-w-xl mx-auto">
-          <div className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(232,168,32,0.22),transparent)] blur-2xl ak-glow pointer-events-none" />
-          <div className="relative text-center rounded-[2rem] border border-gold-mid bg-gradient-to-b from-surface-3 to-surface-1 p-8 md:p-12 space-y-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
-            <img src="/aksharam-ime/aksharam-icon.webp" alt="" width={112} height={112} className="w-28 h-28 mx-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]" />
-            <h2 className="font-serif font-bold text-3xl md:text-4xl text-text-primary">{AK.name} for Mac</h2>
-            <div>
-              <p className="font-serif text-7xl text-gold-bright leading-none">₹{AK.price}</p>
-              <p className="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-text-tertiary">One-time · lifetime licence</p>
-            </div>
-            <ul className="text-left space-y-2.5 max-w-sm mx-auto">
-              {['The Mac keyboard and its companion app', 'Key chart and a live Practice box in the app', 'Free updates to version 1', 'Help on WhatsApp if you get stuck'].map(t => (
+        <div id="plans" className="relative max-w-5xl mx-auto space-y-10 scroll-mt-24">
+          <div className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(232,168,32,0.16),transparent)] blur-2xl ak-glow pointer-events-none" />
+          <div className="relative text-center space-y-4">
+            <img src="/aksharam-ime/aksharam-icon.webp" alt="" width={96} height={96} className="w-24 h-24 mx-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]" />
+            <h2 className="font-serif font-bold text-3xl md:text-5xl text-text-primary">Choose your plan</h2>
+            <p className="font-sans text-base text-text-secondary max-w-2xl mx-auto">Start with 7 days free. Then pick the length that suits you: every plan has both keyboards, all updates, 2 Macs, and a days-left counter in the app. No automatic charges.</p>
+          </div>
+          <div className="relative"><PlanCards /></div>
+          <div className="relative grid md:grid-cols-2 gap-6 items-start">
+            <ul className="space-y-2.5">
+              {['Sanskrit (Devanagari) and Kannada keyboards, Vedic svaras', 'Key chart and a live Practice box in the app', 'Renew early and keep every day you have left', 'Help on WhatsApp if you get stuck'].map(t => (
                 <li key={t} className="flex gap-3 font-sans text-sm text-text-secondary"><Check className="w-4 h-4 mt-0.5 text-gold-bright shrink-0" aria-hidden="true" />{t}</li>
               ))}
             </ul>
-            <BuyButton className="w-full" />
-            <TrialButton className="w-full" outline />
-            <p className="flex items-center justify-center gap-2 font-sans text-xs text-text-tertiary"><ShieldCheck className="w-4 h-4" aria-hidden="true" />UPI · Cards · Net banking · Secured by Razorpay</p>
-            <p className="font-sans text-xs text-text-tertiary">Try free for 7 days first · Full refund within 7 days if it does not work on your Mac · <a href="/aksharam/terms" className="underline hover:text-text-gold">Terms, licence &amp; refunds</a></p>
+            <div className="space-y-3 md:text-right">
+              <TrialButton outline />
+              <p className="font-sans text-xs text-text-tertiary">Works on Apple Silicon (M1–M4) and Intel Macs with macOS 12 Monterey or later.</p>
+              <p className="flex md:justify-end items-center gap-2 font-sans text-xs text-text-tertiary"><ShieldCheck className="w-4 h-4" aria-hidden="true" />UPI · Cards · Net banking · Secured by Razorpay</p>
+              <p className="font-sans text-xs text-text-tertiary">Full refund within 7 days if it does not work on your Mac · <a href="/aksharam/terms" className="underline hover:text-text-gold">Terms, licence &amp; refunds</a></p>
+            </div>
           </div>
         </div>
       </section>
@@ -476,7 +541,7 @@ export const AksharamView: React.FC = () => {
         <div className="relative max-w-3xl mx-auto text-center space-y-6">
           <p lang="sa" className="font-devanagari text-5xl md:text-7xl text-gold-bright">संस्कृतम्</p>
           <h2 className="font-serif font-bold text-3xl md:text-5xl text-text-primary">Your Mac, now fluent in <span lang="sa" className="font-devanagari text-gold-bright">संस्कृतम्</span> and <span lang="kn" className="font-kannada text-gold-bright">ಕನ್ನಡ</span>.</h2>
-          <p className="font-sans text-base md:text-lg text-text-secondary">Download free, type for 7 days, keep it for ₹{AK.price}. No subscription, ever.</p>
+          <p className="font-sans text-base md:text-lg text-text-secondary">Download free and type for 7 days. Then plans from ₹{AK.price}, with no automatic charges.</p>
           <div className="flex flex-wrap justify-center gap-4"><TrialButton /><BuyButton outline /></div>
         </div>
       </section>

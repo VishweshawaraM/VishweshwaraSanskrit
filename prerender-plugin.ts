@@ -241,7 +241,7 @@ const ROUTES: Route[] = [
     path: '/aksharam', file: 'aksharam.html',
     h1: 'Aksharam IME: type Sanskrit on your Mac the way you say it',
     body: () =>
-      `<p>${esc(PAGE_META['/aksharam'].description)}</p><p>Built by ${esc(ACHARYA_NAME)}. ${esc(AK.requirements)}. <a href="${AK.trialUrl}">Download free: 7-day trial</a>. Then ₹${AK.price} once, lifetime licence: <a href="${AK.buyUrl}">buy the licence</a>. <a href="/aksharam/terms">Terms, licence &amp; refunds</a>.</p>` +
+      `<p>${esc(PAGE_META['/aksharam'].description)}</p><p>Built by ${esc(ACHARYA_NAME)}. ${esc(AK.requirements)}. <a href="${AK.trialUrl}">Download free: 7-day trial</a>. Then choose a plan: ₹99 a month, ₹299 for 3 months or ₹999 for 5 years: <a href="${AK.buyUrl}">see plans</a>. <a href="/aksharam/terms">Terms, licence &amp; refunds</a>.</p>` +
       '<h2>Why Aksharam IME</h2>' + AK_FEATURES.map(f => `<h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>`).join('') +
       '<h2>How to install</h2><ol>' + AK_STEPS.map(s => `<li>${esc(s)}</li>`).join('') + '</ol>' +
       '<h2>Questions</h2>' + AK_FAQ.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(''),
@@ -250,7 +250,7 @@ const ROUTES: Route[] = [
         '@type': 'SoftwareApplication', '@id': SITE + '/aksharam#app', name: AK.name, url: SITE + '/aksharam',
         applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS 12 or later', softwareVersion: AK.version,
         description: PAGE_META['/aksharam'].description, image: SITE + '/aksharam-ime/aksharam-icon.png', inLanguage: ['sa', 'en'],
-        offers: { '@type': 'Offer', price: String(AK.price), priceCurrency: 'INR', url: AK.buyUrl, availability: 'https://schema.org/InStock' },
+        offers: { '@type': 'AggregateOffer', lowPrice: '99', highPrice: '999', offerCount: 3, priceCurrency: 'INR', url: AK.buyUrl, availability: 'https://schema.org/InStock' },
         author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID },
       },
       faqPage(AK_FAQ),
