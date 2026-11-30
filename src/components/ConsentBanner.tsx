@@ -54,13 +54,13 @@ export const ConsentBanner: React.FC = () => {
       <div className="max-w-3xl mx-auto rounded-2xl border border-gold-mid bg-ground/95 backdrop-blur p-4 md:p-5 flex flex-col md:flex-row gap-4 md:items-center shadow-2xl">
         <p className="font-sans text-sm text-text-secondary leading-relaxed flex-1">
           May we measure which of our ads brings parents to this site? If you accept, Meta’s measurement tool runs while you browse.
-          We never send your name, number or your child’s details. Read the <Link to="/privacy" className="underline text-text-gold">Privacy Notice</Link>.
+          We never send your name, number or your child’s details. Read the <Link to="/privacy" className="underline text-text-gold inline-block py-2">Privacy Notice</Link>.
         </p>
         <div className="flex gap-3 shrink-0">
           <button type="button" onClick={() => choose('denied')}
-            className="px-5 py-3 rounded-lg border border-gold-dim text-text-primary font-mono text-[11px] tracking-widest uppercase hover:bg-surface-2">No thanks</button>
+            className="px-5 py-3 rounded-lg border border-gold-dim text-text-primary font-sans text-[14px] font-semibold hover:bg-surface-2">No thanks</button>
           <button type="button" onClick={() => choose('granted')}
-            className="px-5 py-3 rounded-lg bg-gradient-to-r from-gold-base to-gold-bright text-ground font-mono text-[11px] tracking-widest uppercase font-semibold hover:brightness-110">Accept</button>
+            className="px-5 py-3 rounded-lg bg-[#B8561A] text-white font-sans text-[14px] font-semibold font-semibold hover:bg-[#A84F12]">Accept</button>
         </div>
       </div>
     </div>

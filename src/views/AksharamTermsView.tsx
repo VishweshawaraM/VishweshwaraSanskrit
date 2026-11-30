@@ -9,7 +9,7 @@ export const AksharamTermsView: React.FC = () => (
     <div className="max-w-3xl mx-auto">
       <FadeInSection>
         <span className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-text-gold block mb-3">Aksharam IME</span>
-        <h1 className="font-serif font-bold text-[clamp(2.2rem,5vw,3.4rem)] text-text-primary leading-[1.05]">
+        <h1 className="font-sans font-bold text-[clamp(2.2rem,5vw,3.4rem)] text-text-primary leading-[1.05]">
           Terms, Licence <span className="italic font-semibold text-text-gold">&amp; Refunds</span>
         </h1>
         <p className="font-sans text-sm text-text-tertiary mt-4">Version {TERMS_VERSION} · Updated {TERMS_UPDATED}</p>
@@ -29,7 +29,7 @@ export const AksharamTermsView: React.FC = () => (
       <div className="mt-12 space-y-10">
         {TERMS_SECTIONS.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-28">
-            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-text-primary mb-3">{i + 1}. {s.title}</h2>
+            <h2 className="font-sans text-2xl md:text-3xl font-semibold text-text-primary mb-3">{i + 1}. {s.title}</h2>
             {s.paragraphs?.map((p, k) => (
               <p key={k} className="font-sans text-base text-text-secondary leading-relaxed mb-3">{p}</p>
             ))}

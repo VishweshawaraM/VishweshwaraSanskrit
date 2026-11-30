@@ -725,3 +725,54 @@ footer .wrap.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr 1f
 .gd-note{font-size:15px;color:var(--stone);margin:20px 0 0}
 .res-c .badge{background:none;padding:0;box-shadow:none}
 @media (max-width:640px){.pil{min-height:220px}.out,.pil,.jr li,.com,.res-c{padding:26px}.cmp-row{padding:16px 20px}.gd-list{padding:6px 22px 22px}.gd-row{flex-direction:column;gap:4px}}
+
+/* ===== Design system v1 (30 Nov 2026): tokens + accessibility + consistency layer ===== */
+:root{
+  /* colour roles */
+  --kesari-btn:#B8561A;      /* saffron for buttons: white text 4.8:1 */
+  --kesari-deep:#A84F12;     /* saffron for small text on ivory/paper: 4.9:1 */
+  --text-muted:#6E665B;      /* secondary text on light: 5:1 */
+  /* type scale (display to caption) */
+  --t-display:clamp(52px,9vw,144px);--t-h1:clamp(48px,7vw,112px);--t-h2:clamp(40px,5vw,80px);--t-h3:clamp(24px,2.4vw,32px);
+  --t-lead:clamp(19px,1.6vw,22px);--t-body:18px;--t-small:16px;--t-meta:14px;--t-label:13px;
+  /* 8-point spacing */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  /* radius */
+  --r-pill:999px;--r-xl:32px;--r-lg:24px;--r-md:16px;--r-sm:8px;
+  /* motion */
+  --d-fast:.2s;--d-base:.4s;--d-slow:.8s;
+}
+/* skip link */
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--ivory);font:600 15px/1 var(--body);text-decoration:none;transition:top var(--d-fast) var(--ease)}
+.skip:focus{top:calc(16px + env(safe-area-inset-top,0px))}
+/* one focus style everywhere */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--kes2);outline-offset:3px}
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
+/* buttons: contrast, press feedback */
+.btn-k,.begin{background:var(--kesari-btn)}
+.btn-k:hover,.begin:hover{background:var(--kesari-deep)}
+.btn{min-height:48px;transition:transform var(--d-base) var(--ease),background var(--d-fast),color var(--d-fast),box-shadow var(--d-base) var(--ease)}
+.btn:active,.begin:active,.bk-seat:active{transform:scale(.97)}
+.badge{background:var(--kesari-btn)}
+/* small saffron text on light grounds */
+.eb,.tag,.stars,.lab,.mnum,.soon.live,.who .n,.card .n,.pstep .lab,.badge.o,.way .go,.bk-state,.bk-hint,.bk-agree a{color:var(--kesari-deep)}
+.dark-sec .card .n,.dark-sec .lab,.dark-sec .pstep .lab,.dark-sec .mnum,.dark-sec .tag,.dark-sec .badge.o,.final .eb,.hero .eb,.phero .eb{color:var(--kes2)}
+.mbar a:first-child,.seg button.on,.bk-seat.is-picked,.arrow{background:var(--kesari-btn)}
+.soon.live{box-shadow:inset 0 0 0 1px rgba(168,79,18,.45)}
+/* readable sizes: nothing under 13px */
+.tag,.soon,.badge{font-size:var(--t-label)}
+.bk-none{font-size:var(--t-meta)}
+.drop small{font-size:var(--t-meta)}
+/* schedule: booked and unavailable times stay readable */
+.bk-seat.is-booked .bk-time,.bk-seat.is-blocked .bk-time,.bk-seat.is-booked .bk-state,.bk-seat.is-blocked .bk-state{color:#5E574D}
+/* muted text on dark */
+.dark-sec .dur,.dark-sec .soon{color:var(--mist)}
+/* touch targets */
+.menu-btn{min-width:44px;min-height:44px;justify-content:center}
+details summary{cursor:pointer;min-height:44px}
+@media (max-width:760px){.foot-grid a{padding:11px 0}}
+/* reading comfort */
+.prose p,.why-story .prose p,.gd-lead{max-width:62ch}
+.prose a,.faq details p a{text-decoration-thickness:1px;text-underline-offset:3px}
+/* calm motion for everyone who asks for less */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.line>span,.fadeup{opacity:1!important;transform:none!important;filter:none!important}}
