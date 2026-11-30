@@ -943,3 +943,8 @@ details summary{cursor:pointer;min-height:44px}
 .pp-trust .pp-cta{margin-top:20px}
 @media (max-width:900px){.pp-plans{grid-template-columns:1fr;gap:28px}.pp-best{transform:none;order:-1}.pp-levels ol{grid-template-columns:1fr}}
 .pp-trust a.btn{color:#fff}
+.pp-was{display:flex;align-items:center;gap:10px;min-height:28px;margin-bottom:-6px}
+.pp-was s{font-size:18px;color:var(--text-muted);text-decoration-thickness:1.5px}
+.pp-off{font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(47,107,58,.12);color:#2F6B3A}
+.pp-best .pp-was s{color:#A39A8A}.pp-best .pp-off{background:rgba(127,192,138,.18);color:#9AD7A5}
+@media (max-width:900px){.pp-was-none{display:none}}
