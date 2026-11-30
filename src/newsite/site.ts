@@ -64,13 +64,13 @@ if(!reduce){$$('.pil-grid').forEach(g=>{const cards=[...g.children];const sec=g.
 function pilFrame(vh){pdecks.forEach(({sec,cards,stage,glow,count})=>{const need=Math.max(...cards.map(c=>c.scrollHeight));if(need>stage.clientHeight+1)stage.style.height=need+'px';
   const r=sec.getBoundingClientRect();const n=cards.length;const t=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
   const f=-.7+t*(n-1+.7+.35);let lit=0;
-  cards.forEach((c,i)=>{let d=f-i;if(i===n-1)d=Math.min(d,0);let y=0,sc=1,op=1,rx=0,fl='none';
+  cards.forEach((c,i)=>{let d=f-i;if(i===n-1)d=Math.min(d,0);const dir=i%2?-1:1;let x0=0,y=0,sc=1,op=1,rx=0,ry=0,rz=0,fl='none';
     if(d<-1){y=115;op=0}
-    else if(d<0){const e=d+1,k=1-Math.pow(1-e,3);y=(1-k)*115;op=Math.min(1,e*4);rx=-(1-k)*18;lit=Math.max(lit,k)}
-    else if(d<1){const x=d;sc=1-.08*x;y=-7*x;fl=x>.02?`brightness(${(1-.55*x).toFixed(2)}) blur(${(x*2.5).toFixed(1)}px)`:'none';if(x<.3)lit=1}
-    else if(d<1.5){const x=(d-1)/.5;sc=.92;y=-7-x*40;op=1-x;fl=`brightness(.45) blur(${(2.5+x*4).toFixed(1)}px)`}
+    else if(d<0){const e=d+1,k=1-Math.pow(1-e,3),q=1-k;y=q*115;x0=q*38*dir;op=Math.min(1,e*4);rx=-q*14;ry=q*42*dir;rz=-q*16*dir;lit=Math.max(lit,k)}
+    else if(d<1){const x=d;sc=1-.08*x;y=-7*x;rz=x*3*dir;fl=x>.02?`brightness(${(1-.55*x).toFixed(2)}) blur(${(x*2.5).toFixed(1)}px)`:'none';if(x<.3)lit=1}
+    else if(d<1.5){const x=(d-1)/.5;sc=.92-.1*x;y=-7-x*40;x0=-x*30*dir;ry=-x*36*dir;rz=3*dir+x*12*dir;op=1-x;fl=`brightness(.45) blur(${(2.5+x*4).toFixed(1)}px)`}
     else{y=-50;op=0}
-    c.style.transform=`translateY(${y}%) rotateX(${rx}deg) scale(${sc})`;c.style.opacity=String(Math.max(0,op));c.style.filter=fl;c.style.zIndex=String(10+i);c.style.pointerEvents=d>-.15&&d<.5?'auto':'none';});
+    c.style.transform=`translate(${x0}%,${y}%) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;c.style.opacity=String(Math.max(0,op));c.style.filter=fl;c.style.zIndex=String(10+i);c.style.pointerEvents=d>-.15&&d<.5?'auto':'none';});
   glow.style.opacity=String(.35+.65*lit);
   const a=Math.min(n,Math.max(1,Math.floor(f+.5)+1));count.innerHTML=`<b>${String(a).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')}`;});}
 function deckFrame(vh){decks.forEach(({deck,cards,count,stage})=>{const need=Math.max(...cards.map(c=>c.scrollHeight));if(need>stage.clientHeight+1)stage.style.height=need+'px';const r=deck.getBoundingClientRect();const n=cards.length;
