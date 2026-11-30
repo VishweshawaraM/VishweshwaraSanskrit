@@ -798,3 +798,25 @@ details summary{cursor:pointer;min-height:44px}
 .legal-toc ol{list-style:decimal;padding-left:1.4em}
 .legal-toc li::marker{color:var(--kesari-deep);font-weight:600}
 ::selection{background:rgba(201,98,28,.22);color:inherit}
+
+/* ===== Isometric keyboard (Aksharam page): 3D keys that type live ===== */
+.kb-stage{position:relative;height:clamp(250px,40vw,340px);display:flex;align-items:center;justify-content:center;perspective:1400px;overflow:hidden;margin:4px 0 -4px}
+.kb-fit{width:600px;height:250px;flex:none;transform:scale(var(--kbs,1));transform-origin:center center}
+.kb-board{position:relative;width:600px;height:250px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);border-radius:18px;background:linear-gradient(145deg,#2A2520,#1A1713);box-shadow:0 0 0 1px rgba(245,240,230,.07),-14px 18px 40px rgba(0,0,0,.55)}
+.kb-board::before{content:"";position:absolute;inset:0;border-radius:18px;transform:translateZ(-14px);background:#0A0908;filter:blur(1px)}
+.k{position:absolute;display:block;width:44px;height:44px;border-radius:9px;transform-style:preserve-3d;transform:translateZ(14px);transition:transform .09s ease-out,background .12s;background:linear-gradient(160deg,#3A342C,#2B261F);color:var(--ivory);box-shadow:inset 0 1px 0 rgba(245,240,230,.14)}
+.k b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px var(--body);letter-spacing:.04em;color:rgba(245,240,230,.78);font-style:normal}
+.k::before{content:"";position:absolute;left:0;top:100%;width:100%;height:14px;transform-origin:top;transform:rotateX(-90deg);background:#17130F;border-radius:0 0 6px 6px}
+.k::after{content:"";position:absolute;left:0;top:0;width:14px;height:100%;transform-origin:left;transform:rotateY(90deg);background:#100D0A;border-radius:6px 0 0 6px}
+.k-sh,.k-en{background:linear-gradient(160deg,#B8561A,#8F3F0E)}
+.k-sh b,.k-en b,.k-sp b{font-size:12px}
+.k-sp{background:linear-gradient(160deg,#322C24,#262019)}
+.k-sp b{font:500 20px var(--deva);letter-spacing:0;color:var(--kes2)}
+.k.dn{transform:translateZ(3px);background:linear-gradient(160deg,#F0A15E,#E08A4A);box-shadow:0 0 22px rgba(224,138,74,.75)}
+.k.dn b{color:#1B1712}
+.k-sh.dn,.k-en.dn{background:linear-gradient(160deg,#FFB878,#E08A4A)}
+.kb-glow{position:absolute;left:50%;bottom:6%;width:70%;height:40%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,98,28,.28),transparent);pointer-events:none}
+.kb-note{font-size:13px;color:#9A9183;text-align:center;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.k{transition:none}}
+.typer .out{background:var(--ink3);border-radius:16px;padding:10px 22px;display:block;gap:0;box-shadow:inset 0 0 0 1px rgba(245,240,230,.12)}
+@media (max-width:520px){.kb-stage{height:200px;margin:0}.typer small{font-size:12px;letter-spacing:.04em}}

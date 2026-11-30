@@ -140,18 +140,62 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     };
     root.addEventListener('click', onClick);
 
-    // Aksharam live typing demo (real keyboard rules)
+    // Aksharam live typing demo (real keyboard rules) with the isometric keyboard
     const tin = root.querySelector<HTMLInputElement>('#tin');
     const tout = root.querySelector<HTMLElement>('#tout');
+    let stopDemo: (() => void) | null = null;
     if (tin && tout) {
       let script: 'sa' | 'kn' = 'sa';
       const render = () => { tout.textContent = script === 'sa' ? transliterate(tin.value) : transliterateKannada(tin.value); };
+      const stage = root.querySelector<HTMLElement>('#kbstage');
+      const fit = stage?.querySelector<HTMLElement>('.kb-fit') || null;
+      const keyEl = (k: string) => stage?.querySelector<HTMLElement>(`[data-k="${k === ' ' ? ' ' : k}"]`) || null;
+      const press = (ch: string) => {
+        const lower = ch.toLowerCase();
+        const k = /[a-z]/.test(lower) ? keyEl(lower) : ch === ' ' ? keyEl(' ') : null;
+        if (!k) return;
+        const upper = /[A-Z]/.test(ch);
+        const sh = upper ? keyEl('shift') : null;
+        k.classList.add('dn'); sh?.classList.add('dn');
+        setTimeout(() => { k.classList.remove('dn'); sh?.classList.remove('dn'); }, 140);
+      };
+      // fit the keyboard to its box
+      let ro: ResizeObserver | null = null;
+      if (stage && fit) {
+        const size = () => fit.style.setProperty('--kbs', String(Math.min(1, (stage.clientWidth - 8) / 660)));
+        size();
+        ro = new ResizeObserver(size); ro.observe(stage);
+      }
+      // auto-typing loop until the visitor touches anything
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const words = ['saMskRitam', 'OM namaH shivAya', 'kRiShNaH', 'satyaM vada'];
+      let wi = 0, ci = 0, timer = 0, auto = !reduce && !!stage, visible = false;
+      const stopAuto = () => { auto = false; clearTimeout(timer); };
+      const tick = () => {
+        if (!auto || !visible) return;
+        const w = words[wi];
+        if (ci < w.length) {
+          const ch = w[ci++]; tin.value = w.slice(0, ci); press(ch); render();
+          timer = window.setTimeout(tick, 90 + Math.random() * 90);
+        } else {
+          timer = window.setTimeout(() => { ci = 0; wi = (wi + 1) % words.length; tin.value = ''; render(); timer = window.setTimeout(tick, 350); }, 1700);
+        }
+      };
+      let io: IntersectionObserver | null = null;
+      if (auto && stage) {
+        io = new IntersectionObserver(es => { visible = es[0].isIntersecting; clearTimeout(timer); if (visible && auto) tick(); }, { threshold: 0.35 });
+        io.observe(stage);
+      }
+      tin.addEventListener('focus', stopAuto);
+      tin.addEventListener('pointerdown', stopAuto);
+      tin.addEventListener('keydown', e => { stopAuto(); if (e.key.length === 1) press(e.key); });
       tin.addEventListener('input', render);
-      root.querySelectorAll<HTMLElement>('[data-ex]').forEach(el => el.addEventListener('click', () => { tin.value = el.dataset.ex || ''; render(); }));
+      root.querySelectorAll<HTMLElement>('[data-ex]').forEach(el => el.addEventListener('click', () => { stopAuto(); tin.value = el.dataset.ex || ''; render(); }));
       root.querySelectorAll<HTMLButtonElement>('[data-script]').forEach(b => b.addEventListener('click', () => {
+        stopAuto();
         script = b.dataset.script === 'kn' ? 'kn' : 'sa';
         root.querySelectorAll('[data-script]').forEach(x => x.classList.toggle('on', x === b));
-        if (script === 'kn' && tin.value === 'saMskRitam') tin.value = 'kannaDa';
+        if (script === 'kn' && (tin.value === 'saMskRitam' || words.some(w => w.startsWith(tin.value) && tin.value))) tin.value = 'kannaDa';
         render();
       }));
       root.querySelector('#tcopy')?.addEventListener('click', e => {
@@ -159,6 +203,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
         navigator.clipboard?.writeText(tout.textContent || '').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy text'), 1500); }, () => {});
       });
       render();
+      stopDemo = () => { stopAuto(); io?.disconnect(); ro?.disconnect(); };
     }
 
     if (window.location.hash) {
@@ -169,6 +214,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
       root.removeEventListener('click', onPay, true);
       rzpForm?.remove();
       alive = false;
+      stopDemo?.();
       destroy();
       const br = bookRoot; if (br) setTimeout(() => br.unmount(), 0);
       const lr = legalRoot; if (lr) setTimeout(() => lr.unmount(), 0);
