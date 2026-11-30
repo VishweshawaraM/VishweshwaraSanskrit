@@ -53,6 +53,26 @@ if(!reduce){$$('.rv-grid').forEach(g=>{const cards=[...g.children];if(cards.leng
   cards.forEach(c=>{c.classList.add('in');stage.appendChild(c)});pin.appendChild(stage);pin.appendChild(count);deck.appendChild(pin);g.replaceWith(deck);
   const fit=()=>{stage.style.height='';const h=Math.max(...cards.map(c=>c.scrollHeight));if(h>stage.clientHeight)stage.style.height=h+'px';};fit();on(window,'resize',fit);if(document.fonts)document.fonts.ready.then(fit);
   decks.push({deck,cards,count,stage});});}
+/* four pillars: the section holds still, each pillar rises into place, stands, then leaves upward as the next arrives */
+const pdecks=[];
+if(!reduce){$$('.pil-grid').forEach(g=>{const cards=[...g.children];const sec=g.closest('section');const wrap=g.parentElement;if(cards.length<2||!sec||!wrap)return;
+  sec.classList.add('pil-sec');sec.style.height=`calc(${cards.length*85+100}svh)`;wrap.classList.add('pil-pin');
+  const stage=document.createElement('div');stage.className='pil-stage';const glow=document.createElement('div');glow.className='pil-glow';stage.appendChild(glow);
+  cards.forEach(c=>{c.classList.add('in');stage.appendChild(c)});
+  const count=document.createElement('div');count.className='deck-count pil-count';g.replaceWith(stage);stage.after(count);
+  pdecks.push({sec,cards,stage,glow,count});});}
+function pilFrame(vh){pdecks.forEach(({sec,cards,stage,glow,count})=>{const need=Math.max(...cards.map(c=>c.scrollHeight));if(need>stage.clientHeight+1)stage.style.height=need+'px';
+  const r=sec.getBoundingClientRect();const n=cards.length;const t=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
+  const f=-.7+t*(n-1+.7+.35);let lit=0;
+  cards.forEach((c,i)=>{let d=f-i;if(i===n-1)d=Math.min(d,0);let y=0,sc=1,op=1,rx=0,fl='none';
+    if(d<-1){y=115;op=0}
+    else if(d<0){const e=d+1,k=1-Math.pow(1-e,3);y=(1-k)*115;op=Math.min(1,e*4);rx=-(1-k)*18;lit=Math.max(lit,k)}
+    else if(d<1){const x=d;sc=1-.08*x;y=-7*x;fl=x>.02?`brightness(${(1-.55*x).toFixed(2)}) blur(${(x*2.5).toFixed(1)}px)`:'none';if(x<.3)lit=1}
+    else if(d<1.5){const x=(d-1)/.5;sc=.92;y=-7-x*40;op=1-x;fl=`brightness(.45) blur(${(2.5+x*4).toFixed(1)}px)`}
+    else{y=-50;op=0}
+    c.style.transform=`translateY(${y}%) rotateX(${rx}deg) scale(${sc})`;c.style.opacity=String(Math.max(0,op));c.style.filter=fl;c.style.zIndex=String(10+i);c.style.pointerEvents=d>-.15&&d<.5?'auto':'none';});
+  glow.style.opacity=String(.35+.65*lit);
+  const a=Math.min(n,Math.max(1,Math.floor(f+.5)+1));count.innerHTML=`<b>${String(a).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')}`;});}
 function deckFrame(vh){decks.forEach(({deck,cards,count,stage})=>{const need=Math.max(...cards.map(c=>c.scrollHeight));if(need>stage.clientHeight+1)stage.style.height=need+'px';const r=deck.getBoundingClientRect();const n=cards.length;
   const t=Math.min(1,Math.max(0,-r.top/(r.height-vh)));const f=t*(n-1);
   cards.forEach((c,i)=>{const d=i-f,ad=Math.abs(d);
@@ -105,6 +125,7 @@ function onScroll(){
   if(method){let idx=-1;if(innerWidth>900){const m=method.getBoundingClientRect();const p=(vh*.6-m.top)/(vh*.9);idx=Math.min(steps.length-1,Math.floor(p*steps.length));}else{steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.62)idx=i});}steps.forEach((s,i)=>s.classList.toggle('on',i<=idx));bars.forEach((b,i)=>b.style.setProperty('--p',i<=idx?1:0));}
   if(pimg&&!reduce){const pr=pimg.parentElement.getBoundingClientRect();if(pr.top<vh&&pr.bottom>0)pimg.style.transform=`translateY(${((pr.top+pr.height/2-vh/2)/vh)*-8}%)`;}
   if(decks.length)deckFrame(vh);
+  if(pdecks.length)pilFrame(vh);
   heroVis=y<vh*1.1;scrollP=Math.min(1,y/vh);
   if(mbar){const fr=finalSec?finalSec.getBoundingClientRect().top:1e9;mbar.classList.toggle('show',y>vh*.7&&fr>vh*.85);}
 }
