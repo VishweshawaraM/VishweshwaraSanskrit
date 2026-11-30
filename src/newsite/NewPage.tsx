@@ -68,7 +68,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     let alive = true;
     loadContent().then(fresh => {
       if (!alive || JSON.stringify(fresh) === JSON.stringify(first)) return;
-      if (window.scrollY < 200 && !root.querySelector('#book-app,#tin')) { // still at the top: rebuild quietly with the new content
+      if (window.scrollY < 200 && !root.querySelector('#book-app,#tin,#legal-app')) { // still at the top: rebuild quietly with the new content
         destroy(); root.innerHTML = html; applyContent(root, fresh); destroy = initSite(root);
       } else { // already reading: update numbers and dates in place only
         const tmp = document.createElement('div'); tmp.innerHTML = html; applyContent(tmp, fresh);
