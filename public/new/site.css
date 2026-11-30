@@ -951,3 +951,34 @@ details summary{cursor:pointer;min-height:44px}
 .price-pill{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;color:var(--ivory);font-size:15px;background:rgba(224,138,74,.14);box-shadow:inset 0 0 0 1px rgba(224,138,74,.45)}
 .price-pill b{font:800 20px/1 var(--head);color:var(--kes2)}
 .price-pill:hover{background:rgba(224,138,74,.22)}
+
+/* ===== Aksharam features: every card shows keys becoming Sanskrit ===== */
+.fx-grid{gap:20px}
+.fx-card{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#FFFDF8;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -44px rgba(70,45,20,.4);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.fx-card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(201,98,28,.4),0 40px 70px -40px rgba(120,60,20,.45)}
+.fx-demo{position:relative;min-height:190px;margin:10px;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;color:var(--ivory);background:radial-gradient(90% 90% at 85% 10%,rgba(224,138,74,.26),transparent 60%),linear-gradient(160deg,#241E17,#100D0A);overflow:hidden}
+.fx-demo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(245,240,230,.07)}
+.fx-row{display:flex;align-items:center;gap:12px;min-width:0}
+.fx-keys{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.fx-keys kbd{display:inline-grid;place-items:center;min-width:24px;height:28px;padding:0 6px;border-radius:7px;font:600 13px/1 var(--body);color:rgba(245,240,230,.88);background:linear-gradient(180deg,#3A342C,#2A251F);box-shadow:0 3px 0 #120F0C,inset 0 1px 0 rgba(245,240,230,.14);transition:transform .15s,box-shadow .15s,background .15s}
+.fx-card:hover .fx-keys kbd{animation:fxPress 1.6s var(--ease) infinite}
+.fx-card:hover .fx-keys kbd:nth-child(2){animation-delay:.08s}.fx-card:hover .fx-keys kbd:nth-child(3){animation-delay:.16s}.fx-card:hover .fx-keys kbd:nth-child(4){animation-delay:.24s}.fx-card:hover .fx-keys kbd:nth-child(5){animation-delay:.32s}.fx-card:hover .fx-keys kbd:nth-child(6){animation-delay:.4s}.fx-card:hover .fx-keys kbd:nth-child(7){animation-delay:.48s}.fx-card:hover .fx-keys kbd:nth-child(8){animation-delay:.56s}.fx-card:hover .fx-keys kbd:nth-child(9){animation-delay:.64s}.fx-card:hover .fx-keys kbd:nth-child(10){animation-delay:.72s}
+@keyframes fxPress{0%,30%,100%{transform:none;box-shadow:0 3px 0 #120F0C,inset 0 1px 0 rgba(245,240,230,.14)}10%{transform:translateY(3px);box-shadow:0 0 0 #120F0C,0 0 14px rgba(224,138,74,.6);background:linear-gradient(180deg,#F0A15E,#E08A4A);color:#1B1712}}
+.fx-arr{color:rgba(224,138,74,.8);font-size:18px;flex:none}
+.fx-out{font-family:var(--deva);font-size:34px;line-height:1.2;color:var(--kes2);text-shadow:0 0 24px rgba(224,138,74,.35);white-space:nowrap}
+.fx-out[lang="kn"]{font-family:'Noto Sans Kannada',var(--body)}
+.fx-one{align-items:flex-start}
+.fx-one .fx-row{flex-direction:column;align-items:flex-start;gap:10px}
+.fx-one .fx-arr{transform:rotate(90deg)}
+.fx-one .fx-out{font-size:clamp(44px,4.4vw,60px)}
+.fx-pairs{display:grid;grid-template-columns:1fr;gap:6px}
+.fx-pairs .fx-out{font-size:26px}
+.fx-pairs .fx-row{display:grid;grid-template-columns:auto 20px 1fr;gap:10px}
+.fx-lock{display:flex;align-items:center;gap:18px;color:var(--kes2)}
+.fx-lock b{display:block;font:800 40px/1 var(--head);color:var(--ivory);letter-spacing:-.03em}
+.fx-lock span{color:var(--mist);font-size:14px}
+.fx-body{padding:14px 30px 30px;display:flex;flex-direction:column;gap:8px}
+.fx-body .n{font:600 13px/1 var(--head);letter-spacing:.2em;color:var(--kesari-deep)}
+.fx-body h3{font:700 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.02em;margin:0}
+.fx-body p{margin:0;color:var(--soft);font-size:16px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.fx-card:hover .fx-keys kbd{animation:none}}
