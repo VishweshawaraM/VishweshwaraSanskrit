@@ -52,7 +52,8 @@
   {
    "keys": [
     "U",
-    "oo"
+    "oo",
+    "uu"
    ],
    "letter": "ಊ",
    "sign": "ೂ",
@@ -205,8 +206,7 @@
   {
    "keys": [
     "c",
-    "ch",
-    "C"
+    "ch"
    ],
    "letter": "ಚ",
    "name": "ca"
@@ -214,7 +214,8 @@
   {
    "keys": [
     "chh",
-    "Ch"
+    "Ch",
+    "C"
    ],
    "letter": "ಛ",
    "name": "cha"
@@ -427,7 +428,8 @@
   },
   {
    "keys": [
-    "Gy"
+    "Gy",
+    "X"
    ],
    "letter": "ಜ್ಞ",
    "name": "jña"
@@ -490,7 +492,8 @@
   },
   {
    "keys": [
-    ".a"
+    ".a",
+    "Z"
    ],
    "text": "ಽ",
    "name": "avagraha"

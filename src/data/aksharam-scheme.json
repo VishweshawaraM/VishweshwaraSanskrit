@@ -14,7 +14,7 @@
     { "keys": ["i"],          "letter": "इ", "sign": "ि", "name": "i" },
     { "keys": ["I", "ee"],    "letter": "ई", "sign": "ी", "name": "ī" },
     { "keys": ["u"],          "letter": "उ", "sign": "ु", "name": "u" },
-    { "keys": ["U"],          "letter": "ऊ", "sign": "ू", "name": "ū" },
+    { "keys": ["U", "uu"],    "letter": "ऊ", "sign": "ू", "name": "ū" },
     { "keys": ["Ri"],         "letter": "ऋ", "sign": "ृ", "name": "ṛ" },
     { "keys": ["RI"],         "letter": "ॠ", "sign": "ॄ", "name": "ṝ" },
     { "keys": ["LRi"],        "letter": "ऌ", "sign": "ॢ", "name": "ḷ" },
@@ -74,7 +74,7 @@
     { "keys": ["L"],          "letter": "ळ", "name": "ḻa" },
 
     { "keys": ["x"],          "letter": "क्ष", "name": "kṣa" },
-    { "keys": ["z"],          "letter": "ज्ञ", "name": "jña" }
+    { "keys": ["z", "X"],     "letter": "ज्ञ", "name": "jña" }
   ],
 
   "svaras": {
@@ -89,7 +89,7 @@
   "symbols": [
     { "keys": ["|"],  "text": "।", "name": "daṇḍa" },
     { "keys": ["||"], "text": "॥", "name": "double daṇḍa" },
-    { "keys": ["'"],  "text": "ऽ", "name": "avagraha" },
+    { "keys": ["'", "Z"], "text": "ऽ", "name": "avagraha" },
     { "keys": ["OM"], "text": "ॐ", "name": "Om" }
   ],
 

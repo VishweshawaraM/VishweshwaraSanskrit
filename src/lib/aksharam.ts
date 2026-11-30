@@ -8,7 +8,7 @@ import kannadaScheme from '../data/aksharam-scheme-kannada.json';
 type Entry =
   | { type: 'vowel'; letter: string; sign: string }
   | { type: 'consonant'; letter: string }
-  | { type: 'append'; text: string }
+  | { type: 'append'; text: string; mark?: boolean }
   | { type: 'digit'; native: string };
 
 interface SchemeFile {
@@ -30,7 +30,8 @@ function makeEngine(scheme: SchemeFile) {
   const add = (key: string, e: Entry) => { table.set(key, e); maxKey = Math.max(maxKey, [...key].length); };
   for (const v of scheme.vowels) for (const k of v.keys) add(k, { type: 'vowel', letter: v.letter, sign: v.sign });
   for (const c of scheme.consonants) for (const k of c.keys) add(k, { type: 'consonant', letter: c.letter });
-  for (const m of [...scheme.marks, ...scheme.symbols]) for (const k of m.keys) add(k, { type: 'append', text: m.text });
+  for (const m of scheme.marks) for (const k of m.keys) add(k, { type: 'append', text: m.text, mark: true });
+  for (const m of scheme.symbols) for (const k of m.keys) add(k, { type: 'append', text: m.text });
   for (const [d, native] of Object.entries(scheme.digits)) add(d, { type: 'digit', native });
   const svaras = new Map<string, string>();
   for (const m of scheme.svaras.marks) for (const k of m.keys) svaras.set(k, m.text);
@@ -59,9 +60,9 @@ function makeEngine(scheme: SchemeFile) {
       const c = ch[i];
       if (c === ESCAPE) { consonantOpen = false; push(i + 1 < ch.length ? ch[i + 1] : c); i += i + 1 < ch.length ? 2 : 1; continue; }
       if (c === SVARA) {
-        consonantOpen = false;
         const mark = i + 1 < ch.length ? svaras.get(ch[i + 1]) : undefined;
-        if (mark) { push(mark); i += 2; } else { push(c); i += 1; }
+        if (mark) { if (consonantOpen) out.length -= VIRAMA.length; push(mark); i += 2; } else { push(c); i += 1; }
+        consonantOpen = false;
         continue;
       }
       if (c === BREAK) { consonantOpen = false; i += 1; continue; }
@@ -85,7 +86,7 @@ function makeEngine(scheme: SchemeFile) {
           }
         }
         if (!done) { push(e.letter); push(scheme.virama); consonantOpen = true; }
-      } else if (e.type === 'append') { push(e.text); consonantOpen = false; }
+      } else if (e.type === 'append') { if (e.mark && consonantOpen) out.length -= VIRAMA.length; push(e.text); consonantOpen = false; }
       else { push(e.native); consonantOpen = false; }
       i += len;
     }
