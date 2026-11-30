@@ -52,8 +52,7 @@
   {
    "keys": [
     "U",
-    "oo",
-    "uu"
+    "oo"
    ],
    "letter": "ಊ",
    "sign": "ೂ",
@@ -162,6 +161,13 @@
    ],
    "text": "ಁ",
    "name": "candrabindu"
+  },
+  {
+   "keys": [
+    "X"
+   ],
+   "text": "ᳲ",
+   "name": "ardhavisarga"
   }
  ],
  "consonants": [
@@ -428,8 +434,7 @@
   },
   {
    "keys": [
-    "Gy",
-    "X"
+    "Gy"
    ],
    "letter": "ಜ್ಞ",
    "name": "jña"

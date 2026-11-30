@@ -23,6 +23,7 @@ interface SchemeFile {
 }
 
 export type NasalRule = 'anusvara' | 'panchama';
+const isTone = (ch: string) => { const c = ch.codePointAt(0)!; return (c >= 0x951 && c <= 0x954) || (c >= 0x1CD0 && c <= 0x1CE8) || c === 0x1CED || c === 0x1CF4 || (c >= 0x1CF8 && c <= 0x1CF9) || (c >= 0xA8E0 && c <= 0xA8F1); };
 
 function makeEngine(scheme: SchemeFile) {
   const table = new Map<string, Entry>();
@@ -86,7 +87,15 @@ function makeEngine(scheme: SchemeFile) {
           }
         }
         if (!done) { push(e.letter); push(scheme.virama); consonantOpen = true; }
-      } else if (e.type === 'append') { if (e.mark && consonantOpen) out.length -= VIRAMA.length; push(e.text); consonantOpen = false; }
+      } else if (e.type === 'append') {
+        if (e.mark && consonantOpen) out.length -= VIRAMA.length;
+        if (e.mark) {   // ं ः ँ before Vedic tone marks (त + ं + ᳚), whatever the typing order
+          const tones: string[] = [];
+          while (out.length && isTone(out[out.length - 1])) tones.unshift(out.pop()!);
+          push(e.text); out.push(...tones);
+        } else push(e.text);
+        consonantOpen = false;
+      }
       else { push(e.native); consonantOpen = false; }
       i += len;
     }
