@@ -50,7 +50,7 @@ export function applyContent(root: HTMLElement, c: SiteContent) {
   if (c.announcement.on && c.announcement.text.trim()) {
     const a = document.createElement(c.announcement.link ? 'a' : 'div');
     a.className = 'announce';
-    if (c.announcement.link && a instanceof HTMLAnchorElement) a.href = c.announcement.link;
+    if (c.announcement.link && a instanceof HTMLAnchorElement && /^(https:\/\/|\/)/.test(c.announcement.link.trim())) a.href = c.announcement.link.trim();
     a.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${esc(c.announcement.text.trim())}</span>${c.announcement.link ? '<span aria-hidden="true">→</span>' : ''}`;
     root.prepend(a);
   }

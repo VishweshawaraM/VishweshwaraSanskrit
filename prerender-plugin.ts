@@ -8,6 +8,7 @@ import { OO, OO_STAGES, OO_OUTCOMES, OO_HOW, OO_FAQ, OO_SHLOKAS, OO_MILESTONES }
 import { AK, AK_FEATURES, AK_STEPS, AK_FAQ } from './src/aksharam';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from './src/privacy';
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from './src/aksharamTerms';
+import { CLASS_TERMS_INTRO, CLASS_TERMS_SECTIONS, CLASS_TERMS_UPDATED } from './src/classTerms';
 import { ABOUT_STORY, ABOUT_STUDIES, ABOUT_DEGREES, ABOUT_FAQ } from './src/aboutContent';
 import { SUBJECTS_ITEMS, STATS_ITEMS, CREDENTIALS_ITEMS, TESTIMONIALS_ITEMS, TIMELINE_ITEMS, FAQ_ITEMS } from './src/data';
 
@@ -130,7 +131,11 @@ const ROUTES: Route[] = [
     path: '/', file: 'index.html',
     h1: 'Learn Sanskrit, Vedas & Bhagavad Gita Online with a Gurukula-Trained Acharya',
     body: () =>
-      `<p>${esc(PAGE_META['/'].description)}</p>` + stats() +
+      `<p>${esc(PAGE_META['/'].description)}</p>` +
+      '<h2>Our mission</h2><p>Reviving Indian Knowledge Systems through education, technology and innovation: Sanskrit, the Bhagavad Gita, Veda and Vedanta taught the traditional Gurukula way, live online, to children and adults worldwide.</p>' +
+      '<h2>How learning works</h2><ol><li>A short, free orientation conversation with the Acharya on WhatsApp or a call</li><li>The right learning path: subject, level and format</li><li>Live classes, one-to-one or in a small cohort</li><li>Daily practice between classes</li><li>A review at the end of each level</li><li>Advanced study of grammar, texts and commentaries</li></ol>' +
+      '<h2>Two ways to learn</h2><p>One-to-one: only you with the Acharya, at a time set to your week and time zone, twice a week. Cohort: a small group of up to 15 children aged 8 to 14, on fixed days and times.</p>' +
+      stats() +
       '<h2>Subjects taught</h2>' + subjects() + credentials() + faq(),
   },
   {
@@ -185,6 +190,16 @@ const ROUTES: Route[] = [
       '<p>Message the Acharya on WhatsApp to begin.</p>' +
       '<p><a href="https://wa.me/919482698612">WhatsApp</a> · <a href="mailto:acharya@vishweshwarasanskrit.com">acharya@vishweshwarasanskrit.com</a></p>' +
       faq(),
+  },
+  {
+    path: '/terms', file: 'terms.html',
+    h1: 'Terms, Guru Dakshina and Refunds for Classes',
+    schema: () => [breadcrumbs([['Home', '/'], ['Terms', '/terms']])],
+    body: () =>
+      `<p>Updated ${esc(CLASS_TERMS_UPDATED)}</p><p>${esc(CLASS_TERMS_INTRO)}</p>` +
+      CLASS_TERMS_SECTIONS.map(s =>
+        `<h2>${esc(s.title)}</h2>` + (s.paragraphs ?? []).map(p => `<p>${esc(p)}</p>`).join('') +
+        (s.points ? `<ul>${s.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')).join(''),
   },
   {
     path: '/privacy', file: 'privacy.html',

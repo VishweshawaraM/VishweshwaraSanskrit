@@ -1,18 +1,22 @@
 # Vishweshwara Sanskrit
 
-> Vishweshwara Sanskrit is an online Gurukula led by Acharya Vishweshwara M, a Sanskrit and Vedic Acharya based in Bengaluru, India. He studied for seven years (2018–2025) at Veda Vijnana Gurukulam, Bengaluru, and teaches Sanskrit, Krishna Yajurveda chanting, the Bhagavad Gita, Advaita Vedanta and stotras in live online classes to children and adults in India, the USA, Australia, the UAE and other countries.
+> Vishweshwara Sanskrit is an online Gurukula led by Acharya Vishweshwara M, a Sanskrit and Vedic Acharya based in Bengaluru, India. He studied for seven years (2018–2025) at Veda Vijnana Gurukulam, Bengaluru, and teaches Sanskrit, Krishna Yajurveda chanting, the Bhagavad Gita, Advaita Vedanta and stotras in live online classes to children and adults in India, the USA, the UK, the UAE, Australia and other countries. Its mission: reviving Indian Knowledge Systems through education, technology and innovation.
 
 ## Key pages
 - [Home](https://vishweshwarasanskrit.com/): overview of the Gurukula and how it teaches
 - [About Acharya Vishweshwara M](https://vishweshwarasanskrit.com/about): his Gurukula training, what he studied, and how he teaches
-- [All courses](https://vishweshwarasanskrit.com/teachings): the five subjects
-- [Samskrita Samskara Pravesha](https://vishweshwarasanskrit.com/samskara-pravesha): 18-month live Sanskrit programme for children 8–14 in Kannada and English; first batch (Dhruva cohort) starts 7 Dec 2026
+- [All courses](https://vishweshwarasanskrit.com/courses): the five subjects
+- [Samskrita Samskara Pravesha](https://vishweshwarasanskrit.com/samskara-pravesha): 18-month live Sanskrit programme for children 8–14 in Kannada and English; first cohort (the Dhruva cohort) starts 7 Dec 2026
 - [Sanskrit](https://vishweshwarasanskrit.com/courses/sanskrit): beginner to advanced; 18-month course for children aged 8–14
 - [Bhagavad Gita](https://vishweshwarasanskrit.com/courses/bhagavad-gita): word by word; stories for children, real-life application for adults
 - [Krishna Yajurveda](https://vishweshwarasanskrit.com/courses/krishna-yajurveda): traditional Vedic chanting following Shiksha; groups of 4–5 or one-to-one
 - [Advaita Vedanta](https://vishweshwarasanskrit.com/courses/advaita-vedanta): one-to-one only, from the Sanskrit texts in the tradition of Shankaracharya
 - [Stotras](https://vishweshwarasanskrit.com/courses/stotras): Vishnu Sahasranama, Lalita Sahasranama and other stotras
 - [Testimonials](https://vishweshwarasanskrit.com/testimonials): student and parent reviews, including verified Google reviews
+- [Class schedule](https://vishweshwarasanskrit.com/schedule): open weekly one-to-one class times to reserve
+- [Aksharam keyboard for Mac](https://vishweshwarasanskrit.com/aksharam): type Sanskrit and Kannada in every Mac app; free 7-day trial
+- [Terms and refunds for classes](https://vishweshwarasanskrit.com/terms): full refund if you cancel before the first class
+- [Privacy Notice](https://vishweshwarasanskrit.com/privacy): DPDP Act notice, children's data and parental consent
 - [Begin / enquiry](https://vishweshwarasanskrit.com/begin): WhatsApp and the WhatsApp Community
 
 ## Quick answers
@@ -21,7 +25,7 @@
 Acharya Vishweshwara M is a Gurukula-trained Sanskrit and Vedic Acharya based in Bengaluru, India. From 2018 to 2025 he lived and studied at Veda Vijnana Gurukulam in Bengaluru, learning Krishna Yajurveda (Taittiriya Samhita and Brahmana with svara), Vyakarana (Laghu Siddhanta Kaumudi and Siddhanta Kaumudi), Advaita Vedanta with Shankara Bhashya, Nyaya (Tarka Sangraha) and Mimamsa. He holds a Shastri (B.A.) degree with first class and an M.A. (Acharya). Today he teaches live online under the name Vishweshwara Sanskrit, to children and adults in India, the USA, Australia, the UAE and elsewhere. His teaching puts pronunciation first, reads texts word by word in the original, and keeps classes one-to-one or in small groups so every student is heard and corrected.
 
 ### How can I learn Sanskrit online from scratch?
-At Vishweshwara Sanskrit, students start with sounds and the Devanagari script, then build sentences, then learn noun forms (shabda rupa) and verb forms (dhatu rupa), then sandhi, samasa and karaka, and finally read the Laghu Siddhanta Kaumudi. The path has three levels (beginner, intermediate, advanced) across six stages and usually takes 18 to 24 months. Classes are live and online. Adults can learn one-to-one at their own pace; children aged 8 to 14 can join the 18-month Samskrita Foundation Program in a live batch. Every class corrects pronunciation on the spot, and students write Devanagari by hand.
+At Vishweshwara Sanskrit, students start with sounds and the Devanagari script, then build sentences, then learn noun forms (shabda rupa) and verb forms (dhatu rupa), then sandhi, samasa and karaka, and finally read the Laghu Siddhanta Kaumudi. The path has three levels (beginner, intermediate, advanced) across six stages and usually takes 18 to 24 months. Classes are live and online. Adults can learn one-to-one at their own pace; children aged 8 to 14 can join the 18-month Samskrita Samskara Pravesha programme in a live cohort. Every class corrects pronunciation on the spot, and students write Devanagari by hand.
 
 ### Where can my child learn Sanskrit or the Bhagavad Gita online?
 Acharya Vishweshwara M teaches children from about eight years old, live and online. The Samskrita Foundation Program is an 18-month Sanskrit course for ages 8 to 14 with shlokas, stories, everyday words and careful grammar. For the Bhagavad Gita, children learn through stories from the Mahabharata, chant the verses clearly and learn them by heart, while adults study the same text word by word and apply it to real situations. Classes are one-to-one or in small groups, and parents can contact the Acharya on WhatsApp to find the right fit.
@@ -41,3 +45,6 @@ Yes. Acharya Vishweshwara M teaches Advaita Vedanta one-to-one only, reading the
 - Students: India, USA, Australia, UAE and other countries
 - Contact: acharya@vishweshwarasanskrit.com · WhatsApp +91 94826 98612
 - Reviews: https://share.google/YJDHCZgoFpiePUgA6
+
+### How do I start?
+Book a short, free orientation conversation with the Acharya on WhatsApp (+91 94826 98612). He listens to your goals and suggests the right subject, level and format: one-to-one, or the small children's cohort.

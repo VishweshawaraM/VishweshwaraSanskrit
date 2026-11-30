@@ -3,8 +3,8 @@
 
 import { TRACKING_ENABLED } from './config/tracking';
 
-export const PRIVACY_VERSION = '2026-11-27';
-export const PRIVACY_UPDATED = '27 November 2026';
+export const PRIVACY_VERSION = '2026-11-30';
+export const PRIVACY_UPDATED = '30 November 2026';
 export const PRIVACY_EMAIL = 'acharya@vishweshwarasanskrit.com';
 
 export interface PrivacySection { id: string; title: string; paragraphs?: string[]; points?: string[] }
@@ -87,6 +87,17 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     ],
   },
   {
+    id: 'security',
+    title: 'How we keep it safe',
+    points: [
+      'The website is served only over a secure HTTPS connection.',
+      'Class bookings and enquiry records sit in a private Google Firebase database. Its rules let only the Acharya, signed in with his own account, open them; visitors can add a booking but never read anyone else\'s.',
+      'Payments happen on Razorpay\'s page. Card, UPI and bank details never reach this website or us.',
+      'We keep only what we need to teach, and delete it on the schedule below.',
+      'If a breach ever puts your information at risk, we will tell you and the Data Protection Board of India as the law requires.',
+    ],
+  },
+  {
     id: 'how-long',
     title: 'How long we keep your information',
     points: [
@@ -109,9 +120,10 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   },
   {
     id: 'contact',
-    title: 'Questions, correction and deletion',
+    title: 'Questions, correction, deletion and complaints (Grievance Officer)',
     paragraphs: [
       `Write to Acharya Vishweshwara M at ${PRIVACY_EMAIL} or message +91 94826 98612 on WhatsApp. Tell us what you would like us to do. We will confirm and act on your request within 30 days.`,
+      `Grievance Officer: Acharya Vishweshwara M, ${PRIVACY_EMAIL}, WhatsApp +91 94826 98612. We acknowledge every complaint within 48 hours.`,
     ],
   },
   {
