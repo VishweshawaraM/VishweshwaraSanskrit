@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/teachings', label: 'Courses' },
+  { to: '/courses', label: 'Courses' },
   { to: '/about', label: 'About the Acharya' },
   { to: '/begin', label: 'Begin' },
 ];

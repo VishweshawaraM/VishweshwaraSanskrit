@@ -882,3 +882,9 @@ details summary{cursor:pointer;min-height:44px}
 .out h3{margin-top:60px}
 .out:hover{box-shadow:inset 0 0 0 1px rgba(201,98,28,.45),0 30px 60px -34px rgba(120,60,20,.45)}
 .out:hover::before{opacity:1;left:0;right:0}
+
+/* ===== Audit fixes ===== */
+@media (prefers-reduced-motion:reduce){.statement .ht .w{opacity:1!important}}
+.cards:has(>:only-child){grid-template-columns:1fr}
+#book-app label small{font-size:13px}
+.vs:has(>.fcard:only-child){grid-template-columns:1fr}

@@ -36,7 +36,7 @@ const esc = (s: string) =>
 
 const nav =
   '<nav aria-label="Main"><a href="/">Home</a> · <a href="/about">About the Acharya</a> · ' +
-  '<a href="/teachings">Courses</a> · <a href="/testimonials">Testimonials</a> · ' +
+  '<a href="/courses">Courses</a> · <a href="/testimonials">Testimonials</a> · ' +
   COURSES.map(c => `<a href="/courses/${c.slug}">${c.title}</a> · `).join('') +
   '<a href="/dakshina">Guru Dakshina</a> · <a href="/begin">Begin</a></nav>';
 
@@ -163,11 +163,6 @@ const ROUTES: Route[] = [
     path: '/courses', file: 'courses.html',
     h1: 'Courses: Sanskrit, Bhagavad Gita & Vedic Studies',
     body: () => `<p>${esc(PAGE_META['/courses'].description)}</p>` + subjects(),
-  },
-  {
-    path: '/teachings', file: 'teachings.html',
-    h1: 'Courses: Sanskrit, Bhagavad Gita & Vedic Studies',
-    body: () => `<p>${esc(PAGE_META['/teachings'].description)}</p>` + subjects(),
   },
   {
     path: '/testimonials', file: 'testimonials.html',

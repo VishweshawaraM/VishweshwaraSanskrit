@@ -28,7 +28,6 @@ const NewCoursePage = () => {
 
 const HomeView = React.lazy(() => import('./views/HomeView').then(module => ({ default: module.HomeView })));
 const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({ default: module.AboutView })));
-const TeachingsView = React.lazy(() => import('./views/TeachingsView').then(module => ({ default: module.TeachingsView })));
 const DakshinaView = React.lazy(() => import('./views/DakshinaView').then(module => ({ default: module.DakshinaView })));
 const TestimonialsView = React.lazy(() => import('./views/TestimonialsView').then(module => ({ default: module.TestimonialsView })));
 const ProtectedAdminRoute = React.lazy(() => import('./components/ProtectedAdminRoute').then(module => ({ default: module.ProtectedAdminRoute })));
@@ -129,7 +128,9 @@ const AppContent = () => {
               <Routes location={location}>
                 <Route path="/" element={<NewPage name="index" pageId="home" />} />
                 <Route path="/about" element={<NewPage name="about" pageId="about" />} />
-                <Route path="/teachings" element={<TeachingsView onViewChange={handleViewChange} />} />
+                <Route path="/teachings" element={<Navigate to="/courses" replace />} />
+                <Route path="/courses/vedanta" element={<Navigate to="/courses/advaita-vedanta" replace />} />
+                <Route path="/courses/children" element={<Navigate to="/samskara-pravesha" replace />} />
                 <Route path="/dakshina" element={<NewPage name="dakshina" pageId="dakshina" />} />
                 <Route path="/testimonials" element={<NewPage name="testimonials" pageId="testimonials" />} />
                 <Route path="/courses" element={<NewPage name="courses" pageId="courses" />} />
