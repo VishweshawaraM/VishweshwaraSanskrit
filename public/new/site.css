@@ -776,3 +776,25 @@ details summary{cursor:pointer;min-height:44px}
 .prose a,.faq details p a{text-decoration-thickness:1px;text-underline-offset:3px}
 /* calm motion for everyone who asks for less */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.line>span,.fadeup{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* legal pages */
+.legal-meta{color:var(--text-muted);font-size:var(--t-meta);margin:0 0 var(--s3)}
+.legal-intro{font-size:var(--t-lead);line-height:1.55;color:var(--soft);max-width:62ch;margin:0 0 var(--s5)}
+.legal-toc{background:var(--paper);border-radius:var(--r-lg);padding:var(--s4);margin:0 0 var(--s6)}
+.legal-toc ol{margin:0;padding:0 0 0 1.2em;columns:2 260px;column-gap:var(--s5)}
+.legal-toc li{padding:6px 0;break-inside:avoid}
+.legal-toc a{color:var(--ink2);text-decoration:none;font-size:var(--t-small)}
+.legal-toc a:hover{color:var(--kesari-deep)}
+.legal-sec{max-width:72ch;padding:var(--s4) 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.legal-sec h2{font-family:var(--head);font-weight:700;font-size:var(--t-h3);letter-spacing:-.02em;line-height:1.2;margin:0 0 var(--s2)}
+.legal-sec p,.legal-sec li{font-size:var(--t-small);line-height:1.65;color:var(--soft);margin:0 0 12px}
+.legal-sec ul{padding-left:1.2em;margin:0}
+.legal-sec li::marker{color:var(--kesari-deep)}
+.legal-sec a,.legal-help a.lnk{color:var(--kesari-deep);text-underline-offset:3px}
+.legal-help{margin-top:var(--s6);background:var(--ink2);color:var(--ivory);border-radius:var(--r-xl);padding:var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}
+.legal-help p{margin:0;color:var(--mist)}
+.legal-help a.lnk{color:var(--kes2)}
+
+.legal-toc ol{list-style:decimal;padding-left:1.4em}
+.legal-toc li::marker{color:var(--kesari-deep);font-weight:600}
+::selection{background:rgba(201,98,28,.22);color:inherit}

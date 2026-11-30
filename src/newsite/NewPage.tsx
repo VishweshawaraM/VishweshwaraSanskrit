@@ -5,6 +5,7 @@ import { applyContent } from './applyContent';
 import { cachedContent, loadContent } from '../lib/content';
 import { createRoot, Root } from 'react-dom/client';
 import { BookingWidget } from './BookingWidget';
+import { LegalBody } from './LegalBody';
 import { transliterate, transliterateKannada } from '../lib/aksharam';
 
 // Page bodies generated from the approved design (scratchpad gen.py), one file per page.
@@ -78,6 +79,9 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     let bookRoot: Root | null = null;
     const bookEl = root.querySelector('#book-app');
     if (bookEl) { bookRoot = createRoot(bookEl); bookRoot.render(<BookingWidget />); }
+    let legalRoot: Root | null = null;
+    const legalEl = root.querySelector<HTMLElement>('#legal-app');
+    if (legalEl) { legalRoot = createRoot(legalEl); legalRoot.render(<LegalBody doc={legalEl.dataset.doc || 'privacy'} />); }
 
     // Guru Dakshina: our own button opens Razorpay's payment window via a hidden official Razorpay button
     let rzpForm: HTMLFormElement | null = null;
@@ -167,6 +171,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
       alive = false;
       destroy();
       const br = bookRoot; if (br) setTimeout(() => br.unmount(), 0);
+      const lr = legalRoot; if (lr) setTimeout(() => lr.unmount(), 0);
       document.body.style.background = prevBg;
       clipped.forEach(([el, x, y]) => { el.style.overflowX = x; el.style.overflowY = y; });
     };

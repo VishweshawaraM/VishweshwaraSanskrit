@@ -18,7 +18,7 @@ import { track, wireClickTracking } from './lib/track';
 import { useParams } from 'react-router-dom';
 
 // Pages that use the new light design (they carry their own header and footer).
-const NEW_DESIGN_PATHS = ['/', '/about', '/courses', '/samskara-pravesha', '/one-on-one', '/testimonials', '/dakshina', '/begin', '/aksharam', '/schedule'];
+const NEW_DESIGN_PATHS = ['/', '/about', '/courses', '/samskara-pravesha', '/one-on-one', '/testimonials', '/dakshina', '/begin', '/aksharam', '/schedule', '/privacy', '/aksharam/terms'];
 const NEW_COURSES = ['sanskrit', 'bhagavad-gita', 'krishna-yajurveda', 'advaita-vedanta', 'stotras'];
 const isNewDesign = (p: string) => NEW_DESIGN_PATHS.includes(p.replace(/\/$/, '') || '/') || NEW_COURSES.some(c => p.replace(/\/$/, '') === `/courses/${c}`);
 const NewCoursePage = () => {
@@ -38,9 +38,7 @@ const OneOnOneView = React.lazy(() => import('./views/OneOnOneView').then(module
 const FreeClassView = React.lazy(() => import('./views/FreeClassView').then(module => ({ default: module.FreeClassView })));
 const SamskaraPraveshaView = React.lazy(() => import('./views/SamskaraPraveshaView').then(module => ({ default: module.SamskaraPraveshaView })));
 const AksharamView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamView })));
-const AksharamTermsView = React.lazy(() => import('./views/AksharamTermsView').then(module => ({ default: module.AksharamTermsView })));
 const AksharamDownloadView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamDownloadView })));
-const PrivacyView = React.lazy(() => import('./views/PrivacyView').then(module => ({ default: module.PrivacyView })));
 const CourseView = React.lazy(() => import('./views/CourseView').then(module => ({ default: module.CourseView })));
 const LandingView = React.lazy(() => import('./views/LandingView').then(module => ({ default: module.LandingView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
@@ -141,8 +139,8 @@ const AppContent = () => {
                 <Route path="/one-on-one" element={<NewPage name="one-on-one" pageId="courses" />} />
                 <Route path="/aksharam" element={<NewPage name="aksharam" pageId="aksharam" />} />
                 <Route path="/aksharam/download-e21259fdf0" element={<AksharamDownloadView />} />
-                <Route path="/aksharam/terms" element={<AksharamTermsView />} />
-                <Route path="/privacy" element={<PrivacyView />} />
+                <Route path="/aksharam/terms" element={<NewPage name="aksharam-terms" pageId="aksharam" />} />
+                <Route path="/privacy" element={<NewPage name="privacy" pageId="privacy" />} />
                 <Route path="/begin" element={<NewPage name="begin" pageId="begin" />} />
                 <Route path="/schedule" element={<NewPage name="book" pageId="book" />} />
                 <Route path="/book" element={<Navigate to="/schedule" replace />} />

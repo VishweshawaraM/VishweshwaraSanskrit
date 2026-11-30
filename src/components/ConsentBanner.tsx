@@ -51,16 +51,16 @@ export const ConsentBanner: React.FC = () => {
   return (
     <div role="dialog" aria-label="Measurement choice" aria-live="polite"
       className="fixed inset-x-0 bottom-0 z-[9999] p-3 md:p-4" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))' }}>
-      <div className="max-w-3xl mx-auto rounded-2xl border border-gold-mid bg-ground/95 backdrop-blur p-4 md:p-5 flex flex-col md:flex-row gap-4 md:items-center shadow-2xl">
-        <p className="font-sans text-sm text-text-secondary leading-relaxed flex-1">
+      <div className="max-w-3xl mx-auto rounded-2xl border border-gold-mid bg-ground/95 backdrop-blur p-3.5 md:p-5 flex flex-col md:flex-row gap-3 md:gap-4 md:items-center shadow-2xl">
+        <p className="font-sans text-[13px] md:text-sm text-text-secondary leading-relaxed flex-1">
           May we measure which of our ads brings parents to this site? If you accept, Meta’s measurement tool runs while you browse.
           We never send your name, number or your child’s details. Read the <Link to="/privacy" className="underline text-text-gold inline-block py-2">Privacy Notice</Link>.
         </p>
         <div className="flex gap-3 shrink-0">
           <button type="button" onClick={() => choose('denied')}
-            className="px-5 py-3 rounded-lg border border-gold-dim text-text-primary font-sans text-[14px] font-semibold hover:bg-surface-2">No thanks</button>
+            className="px-5 py-2.5 md:py-3 rounded-full flex-1 md:flex-none border border-gold-dim text-text-primary font-sans text-[14px] font-semibold hover:bg-surface-2">No thanks</button>
           <button type="button" onClick={() => choose('granted')}
-            className="px-5 py-3 rounded-lg bg-[#B8561A] text-white font-sans text-[14px] font-semibold font-semibold hover:bg-[#A84F12]">Accept</button>
+            className="px-5 py-2.5 md:py-3 rounded-full flex-1 md:flex-none bg-[#B8561A] text-white font-sans text-[14px] font-semibold font-semibold hover:bg-[#A84F12]">Accept</button>
         </div>
       </div>
     </div>
