@@ -83,7 +83,8 @@
     "marks": [
       { "keys": ["a"], "text": "॒", "name": "anudātta" },
       { "keys": ["s"], "text": "॑", "name": "svarita" },
-      { "keys": ["d"], "text": "᳚", "name": "dīrgha svarita" }
+      { "keys": ["d"], "text": "॑॑", "name": "dīrgha svarita" },
+      { "keys": ["D"], "text": "᳚", "name": "dīrgha svarita (U+1CDA, web)" }
     ]
   },
 

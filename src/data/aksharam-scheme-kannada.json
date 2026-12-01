@@ -475,8 +475,15 @@
     "keys": [
      "d"
     ],
-    "text": "᳚",
+    "text": "॑॑",
     "name": "dīrgha svarita"
+   },
+   {
+    "keys": [
+     "D"
+    ],
+    "text": "᳚",
+    "name": "dīrgha svarita (U+1CDA, web)"
    }
   ]
  },
