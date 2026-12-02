@@ -55,7 +55,7 @@ export function MetaTagsManager() {
           description: 'This page could not be found. Explore Sanskrit, Bhagavad Gita and Vedic courses with Acharya Vishweshwara M.',
         };
     const currentUrl = `${APP_URL}${pathname}`;
-    const defaultImage = 'https://vishweshwarasanskrit.com/og-image.jpg';
+    const defaultImage = 'https://vishweshwarasanskrit.com/og-image-v2.jpg';
     const image = meta.image || defaultImage;
 
     // 1. Title
