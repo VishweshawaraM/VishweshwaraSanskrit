@@ -101,7 +101,7 @@ export const ContentAdmin: React.FC<{ tab: ContentTab }> = ({ tab }) => {
           <h3 className="font-semibold text-lg text-[#F5F0E6]">Aksharam passes (₹)</h3>
           <div className="grid grid-cols-3 gap-4">
             {(['quarterly', 'yearly', 'lifetime'] as const).map(k => (
-              <div key={k}><label className={label}>{k[0].toUpperCase() + k.slice(1)}</label><input inputMode="numeric" className={field} value={c.aksharam[k]} onChange={e => up(d => { d.aksharam[k] = e.target.value.replace(/[^\d,]/g, ''); })} /></div>))}
+              <div key={k}><label className={label}>{({ quarterly: '1 month', yearly: '3 months', lifetime: '5 years' })[k]}</label><input inputMode="numeric" className={field} value={c.aksharam[k]} onChange={e => up(d => { d.aksharam[k] = e.target.value.replace(/[^\d,]/g, ''); })} /></div>))}
           </div>
           <p className={hint}>Changes the prices on the Aksharam page. Samskara Pravesha prices stay as written for now.</p>
         </div>
