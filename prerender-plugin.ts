@@ -272,7 +272,7 @@ const ROUTES: Route[] = [
         '@type': 'SoftwareApplication', '@id': SITE + '/aksharam#app', name: AK.name, url: SITE + '/aksharam',
         applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS 12 or later', softwareVersion: AK.version,
         description: PAGE_META['/aksharam'].description, image: SITE + '/aksharam-ime/aksharam-icon.png', inLanguage: ['sa', 'en'],
-        offers: { '@type': 'AggregateOffer', lowPrice: '99', highPrice: '999', offerCount: 3, priceCurrency: 'INR', url: AK.buyUrl, availability: 'https://schema.org/InStock' },
+        offers: { '@type': 'AggregateOffer', lowPrice: '99', highPrice: '1499', offerCount: 4, priceCurrency: 'INR', url: AK.buyUrl, availability: 'https://schema.org/InStock' },
         author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID },
       },
       faqPage(AK_FAQ),
