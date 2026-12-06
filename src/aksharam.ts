@@ -13,10 +13,10 @@ export const AK = {
   trialUrl: '/aksharam-ime/Aksharam-IME-1.2.1.pkg',
   downloadApi: 'https://aksharam-download.vishweshwarasanskrit.workers.dev',
   requirements: 'macOS 12 Monterey or later · Apple Silicon and Intel Macs',
-  video: '/aksharam-ime/aksharam-install-v110.mp4',
+  video: '/aksharam-ime/aksharam-install-2026.mp4',
   kannadaVideo: '/aksharam-ime/aksharam-kannada-promo.mp4',
   kannadaPoster: '/aksharam-ime/aksharam-kannada-promo.jpg',
-  poster: '/aksharam-ime/aksharam-install-v110.jpg',
+  poster: '/aksharam-ime/aksharam-install-2026.jpg',
 };
 
 export const AK_EXAMPLES = [
