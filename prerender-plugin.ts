@@ -260,6 +260,12 @@ const ROUTES: Route[] = [
     schema: () => [person(), breadcrumbs([['Home', '/'], ['Free class', '/free-class']])],
   },
   {
+    path: '/svara-guide', file: 'svara-guide.html',
+    h1: 'Svara Guide: Vedic svaras in colour',
+    body: () => `<p>${esc(PAGE_META['/svara-guide'].description)}</p><p>Single volume from ₹199, Mobile Set ₹899, Complete Set with printing ₹999. <a href="https://rzp.io/rzp/zkXj3bd">Buy</a>.</p>`,
+    schema: () => [breadcrumbs([['Home', '/'], ['Svara Guide', '/svara-guide']])],
+  },
+  {
     path: '/aksharam', file: 'aksharam.html',
     h1: 'Aksharam IME: type Sanskrit on your Mac the way you say it',
     body: () =>
