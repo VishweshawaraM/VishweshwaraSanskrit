@@ -18,7 +18,7 @@ import { track, wireClickTracking } from './lib/track';
 import { useParams } from 'react-router-dom';
 
 // Pages that use the new light design (they carry their own header and footer).
-const NEW_DESIGN_PATHS = ['/', '/about', '/courses', '/samskara-pravesha', '/one-on-one', '/testimonials', '/dakshina', '/begin', '/aksharam', '/svara-guide', '/schedule', '/privacy', '/aksharam/terms', '/terms'];
+const NEW_DESIGN_PATHS = ['/', '/about', '/courses', '/samskara-pravesha', '/one-on-one', '/testimonials', '/dakshina', '/begin', '/aksharam', '/svara-guide', '/products', '/schedule', '/privacy', '/aksharam/terms', '/terms'];
 const NEW_COURSES = ['sanskrit', 'bhagavad-gita', 'krishna-yajurveda', 'advaita-vedanta', 'stotras'];
 const isNewDesign = (p: string) => NEW_DESIGN_PATHS.includes(p.replace(/\/$/, '') || '/') || NEW_COURSES.some(c => p.replace(/\/$/, '') === `/courses/${c}`);
 const NewCoursePage = () => {
@@ -138,6 +138,7 @@ const AppContent = () => {
                 <Route path="/samskara-pravesha" element={<NewPage name="samskara-pravesha" pageId="courses" />} />
                 <Route path="/free-class" element={<FreeClassView />} />
                 <Route path="/one-on-one" element={<NewPage name="one-on-one" pageId="courses" />} />
+                <Route path="/products" element={<NewPage name="products" pageId="aksharam" />} />
                 <Route path="/svara-guide" element={<NewPage name="svara-guide" pageId="aksharam" />} />
                 <Route path="/aksharam" element={<NewPage name="aksharam" pageId="aksharam" />} />
                 <Route path="/aksharam/download-e21259fdf0" element={<AksharamDownloadView />} />

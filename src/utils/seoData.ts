@@ -49,6 +49,10 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
     title: 'Free Sanskrit Class for Children | Vishweshwara Sanskrit',
     description: 'Register for a free live online Sanskrit class for children aged 8 to 14, in Kannada and English, with Acharya Vishweshwara M.',
   },
+  '/products': {
+    title: 'Products: Svara Guide and Aksharam Keyboard | Vishweshwara Sanskrit',
+    description: 'Tools for learning Sanskrit made by Acharya Vishweshwara: the Svara Guide with every Vedic svara in colour, and the Aksharam Sanskrit and Kannada keyboard for Mac.',
+  },
   '/svara-guide': {
     title: 'Svara Guide: Vedic Svaras in Colour | Vishweshwara Sanskrit',
     description: 'Every Vedic svara marked in colour, Krishna Yajurveda Gurumukha tradition: Gayatri, Shanti mantras, Suktas, Shikshavalli and more, in Devanagari, Kannada and English. From ₹199.',

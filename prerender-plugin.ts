@@ -260,6 +260,12 @@ const ROUTES: Route[] = [
     schema: () => [person(), breadcrumbs([['Home', '/'], ['Free class', '/free-class']])],
   },
   {
+    path: '/products', file: 'products.html',
+    h1: 'Products for learning Sanskrit',
+    body: () => `<p>${esc(PAGE_META['/products'].description)}</p><p><a href="/svara-guide">Svara Guide</a> · <a href="/aksharam">Aksharam keyboard</a></p>`,
+    schema: () => [breadcrumbs([['Home', '/'], ['Products', '/products']])],
+  },
+  {
     path: '/svara-guide', file: 'svara-guide.html',
     h1: 'Svara Guide: Vedic svaras in colour',
     body: () => `<p>${esc(PAGE_META['/svara-guide'].description)}</p><p>Single volume from ₹199, Mobile Set ₹899, Complete Set with printing ₹999. <a href="https://rzp.io/rzp/zkXj3bd">Buy</a>.</p>`,
