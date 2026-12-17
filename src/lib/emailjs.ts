@@ -11,6 +11,12 @@ export const sendNotificationEmail = async (data: any) => {
     return;
   }
 
+  // Reply-To: the student's email when it looks valid, otherwise the admin inbox,
+  // so pressing Reply in Gmail goes to the student. The EmailJS template's
+  // "Reply To" field must be set to {{reply_to}}.
+  const studentEmail = (data.email || '').trim();
+  const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail) ? studentEmail : adminEmail;
+
   try {
     await emailjs.send(
       serviceId,
@@ -19,6 +25,7 @@ export const sendNotificationEmail = async (data: any) => {
         to_email: adminEmail,
         from_name: data.name || 'Unknown',
         from_email: data.email || 'No email provided',
+        reply_to: replyTo,
         phone: data.phone || 'N/A',
         subject: data.subject || 'New Inquiry',
         timezone: data.timezone || 'Unknown',
