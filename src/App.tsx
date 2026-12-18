@@ -34,12 +34,10 @@ const ProtectedAdminRoute = React.lazy(() => import('./components/ProtectedAdmin
 const NotFoundView = React.lazy(() => import('./views/NotFoundView').then(module => ({ default: module.NotFoundView })));
 const BeginView = React.lazy(() => import('./views/BeginView').then(module => ({ default: module.BeginView })));
 const OneOnOneView = React.lazy(() => import('./views/OneOnOneView').then(module => ({ default: module.OneOnOneView })));
-const FreeClassView = React.lazy(() => import('./views/FreeClassView').then(module => ({ default: module.FreeClassView })));
 const SamskaraPraveshaView = React.lazy(() => import('./views/SamskaraPraveshaView').then(module => ({ default: module.SamskaraPraveshaView })));
 const AksharamView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamView })));
 const AksharamDownloadView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamDownloadView })));
 const CourseView = React.lazy(() => import('./views/CourseView').then(module => ({ default: module.CourseView })));
-const LandingView = React.lazy(() => import('./views/LandingView').then(module => ({ default: module.LandingView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 
 const ScrollToTop = () => {
@@ -81,11 +79,10 @@ const AppContent = () => {
     return viewName;
   }, [location.pathname]);
 
-  const isLandingView = currentView === 'landing';
   const isBeginView = currentView === 'begin';
   const isAdminView = currentView === 'admin';
   const newDesign = isNewDesign(location.pathname);
-  const showStandardChrome = !isLandingView && !isBeginView && !isAdminView && !newDesign;
+  const showStandardChrome = !isBeginView && !isAdminView && !newDesign;
 
   return (
     <div className="bg-ground min-h-screen text-text-primary selection:bg-gold-base selection:text-ground flex flex-col justify-between overflow-x-hidden w-full">
@@ -136,7 +133,7 @@ const AppContent = () => {
                 <Route path="/courses" element={<NewPage name="courses" pageId="courses" />} />
                 <Route path="/courses/:slug" element={<NewCoursePage />} />
                 <Route path="/samskara-pravesha" element={<NewPage name="samskara-pravesha" pageId="courses" />} />
-                <Route path="/free-class" element={<FreeClassView />} />
+                <Route path="/free-class" element={<Navigate to="/samskara-pravesha" replace />} />
                 <Route path="/one-on-one" element={<NewPage name="one-on-one" pageId="courses" />} />
                 <Route path="/products" element={<NewPage name="products" pageId="aksharam" />} />
                 <Route path="/svara-guide" element={<NewPage name="svara-guide" pageId="aksharam" />} />
@@ -148,7 +145,7 @@ const AppContent = () => {
                 <Route path="/begin" element={<NewPage name="begin" pageId="begin" />} />
                 <Route path="/schedule" element={<NewPage name="book" pageId="book" />} />
                 <Route path="/book" element={<Navigate to="/schedule" replace />} />
-                <Route path="/landing" element={<LandingView onViewChange={handleViewChange} />} />
+                <Route path="/landing" element={<Navigate to="/" replace />} />
                 <Route path="/admin" element={<ProtectedAdminRoute><AdminView onViewChange={handleViewChange} /></ProtectedAdminRoute>} />
                 <Route path="*" element={<NotFoundView />} />
               </Routes>
@@ -171,7 +168,7 @@ const AppContent = () => {
       )}
 
       {/* 5. Mobile Bottom Sticky bar */}
-      {!isLandingView && !isAdminView && !newDesign && (
+      {!isAdminView && !newDesign && (
         <MobileBottomBar onViewChange={handleViewChange} />
       )}
 
