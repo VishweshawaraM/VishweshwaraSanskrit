@@ -133,7 +133,6 @@ const AppContent = () => {
                 <Route path="/courses" element={<NewPage name="courses" pageId="courses" />} />
                 <Route path="/courses/:slug" element={<NewCoursePage />} />
                 <Route path="/samskara-pravesha" element={<NewPage name="samskara-pravesha" pageId="courses" />} />
-                <Route path="/free-class" element={<Navigate to="/samskara-pravesha" replace />} />
                 <Route path="/one-on-one" element={<NewPage name="one-on-one" pageId="courses" />} />
                 <Route path="/products" element={<NewPage name="products" pageId="aksharam" />} />
                 <Route path="/svara-guide" element={<NewPage name="svara-guide" pageId="aksharam" />} />
@@ -145,7 +144,6 @@ const AppContent = () => {
                 <Route path="/begin" element={<NewPage name="begin" pageId="begin" />} />
                 <Route path="/schedule" element={<NewPage name="book" pageId="book" />} />
                 <Route path="/book" element={<Navigate to="/schedule" replace />} />
-                <Route path="/landing" element={<Navigate to="/" replace />} />
                 <Route path="/admin" element={<ProtectedAdminRoute><AdminView onViewChange={handleViewChange} /></ProtectedAdminRoute>} />
                 <Route path="*" element={<NotFoundView />} />
               </Routes>
