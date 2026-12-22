@@ -6,7 +6,7 @@ export const OO = {
   devanagari: 'संस्कृताध्ययनपरम्परा',
   months: '18 to 24 months',
   stagesCount: 6,
-  feeNote: 'Every class is live and one-to-one with the Acharya. Begin with a short, free conversation, and decide only when you are sure.',
+  feeNote: 'Every class is live and one-to-one with the Acharya. We begin with a 15-minute video call with the Acharya, and you decide only when you are sure.',
 };
 
 export const OO_STAGES = [
@@ -37,21 +37,20 @@ export const OO_HOW = [
 export const OO_FAQ = [
   { question: 'Who is this for?', answer: 'Children aged 8 to 14 whose parents want the full 18-month pathway with the Acharya\'s whole attention on their child, and older learners on request. No earlier Sanskrit is needed.' },
   { question: 'How long does it take?', answer: 'Eighteen months at the quickest, up to twenty-four. It depends on your pace and how much you practise between classes.' },
-  { question: 'What is the fee?', answer: 'There are three ways to pay. Monthly is ₹8,500 ($229 abroad) for 8 live classes. A single stage of 3 months is ₹22,500 ($599). The full 18-month journey is ₹1,20,000 ($3,200). A short first conversation is free.' },
-  { question: 'Can I begin with a trial?', answer: 'Yes. Write to the Acharya on WhatsApp and we will fix a first conversation. There is no obligation.' },
+  { question: 'What is the fee?', answer: 'There are three ways to pay. Monthly is ₹8,499 for 8 live classes. A single stage of 3 months (24 live classes) is ₹23,976. The full 18-month journey (144 live classes) is ₹1,29,999. You get a full refund if you ask before the first class begins. Before you pay, we talk on a 15-minute video call.' },
+  { question: 'Can I begin with a trial?', answer: 'Write to the Acharya on WhatsApp and we will fix a 15-minute video call first. There is no obligation, and a full refund is yours until the first class begins.' },
 ];
 
-// Guru Dakshina for the one-to-one pathway (approved 18 Nov 2026). Three tiers, middle one is the target.
+// Guru Dakshina for the one-to-one pathway. Approved 30 Nov 2026: monthly 8,499; one stage 23,976; full pathway 1,29,999. Rupees only (no dollar prices).
 // Monthly: 8 classes. Stage: 3 months, 24 classes. Full: 18 months, 144 classes.
-// Per class: 8,500 / 8 = 1,063; 22,500 / 24 = 938; 120,000 / 144 = 833.   USD: 229 / 8 = 29; 599 / 24 = 25; 3,200 / 144 = 22.
-// Against monthly x 3 = 25,500: a stage saves 3,000. Against monthly x 18 = 153,000: full saves 33,000. Against 6 stages = 135,000: full saves 15,000.
-// USD: monthly x 3 = 687, stage saves 88. Monthly x 18 = 4,122, full saves 922. 6 stages = 3,594, full saves 394.
+// Per class: 8,499 / 8 = 1,062; 23,976 / 24 = 999; 1,29,999 / 144 = 903.
+// Against monthly x 3 = 25,497: a stage saves 1,521. Against monthly x 18 = 1,52,982: full saves 22,983.
 export const OO_PRICES = [
-  { id: 'monthly', title: 'Monthly', inr: '₹8,500', usd: '$229', note: 'per month · 8 live classes', perClass: '₹1,063 per class', tag: '', points: ['Start with one month', 'Stop or pause with notice', 'Class timings fixed together'], emphasis: 'plain' },
-  { id: 'stage', title: 'Per stage', inr: '₹22,500', usd: '$599', note: '3 months · 24 live classes', perClass: '₹938 per class · save ₹3,000', tag: 'Most popular', points: ['One stage at a time, with a clear goal', 'Decide again after every stage', 'Lower cost per class than monthly'], emphasis: 'popular' },
-  { id: 'full', title: 'Full journey', inr: '₹1,20,000', usd: '$3,200', note: 'all six stages · 144 classes · 18 months', perClass: '₹833 per class · save ₹33,000', tag: 'Best value', points: ['Your hours held for the whole pathway', 'Lowest cost per class', 'One payment, nothing to remember'], emphasis: 'value' },
+  { id: 'monthly', title: 'Monthly', inr: '₹8,499', note: 'per month · 8 live classes', perClass: '₹1,062 per class', tag: '', points: ['Start with one month', 'Stop or pause with notice', 'Class timings fixed together'], emphasis: 'plain' },
+  { id: 'stage', title: 'Per stage', inr: '₹23,976', note: '3 months · 24 live classes', perClass: '₹999 per class · save ₹1,521', tag: 'Most popular', points: ['One stage at a time, with a clear goal', 'Decide again after every stage', 'Lower cost per class than monthly'], emphasis: 'popular' },
+  { id: 'full', title: 'Full journey', inr: '₹1,29,999', note: 'all six stages · 144 classes · 18 months', perClass: '₹903 per class · save ₹22,983', tag: 'Best value', points: ['Your hours held for the whole pathway', 'Lowest cost per class', 'One payment, nothing to remember'], emphasis: 'value' },
 ];
-export const OO_PRICE_NOTE = 'Fees are a Guru Dakshina for the Acharya\'s time and teaching. Indian students pay in rupees, students abroad in US dollars. Savings are shown against paying monthly. Every payment is arranged personally on WhatsApp.';
+export const OO_PRICE_NOTE = 'Fees are a Guru Dakshina for the Acharya\'s time and teaching, in rupees. Savings are shown against paying monthly. Full refund if you ask before the first class begins; once classes have begun, fees are not refunded. Every payment is arranged personally on WhatsApp.';
 
 // Shlokas taught alongside the Sanskrit stages. Source: Vishweshwara_Gita_Curriculum.pdf (Stage I and II).
 // Chapters chosen by the Acharya's delegation on 20 Nov 2026: Chapters 12 and 15 in full, key verses of Chapter 2.
