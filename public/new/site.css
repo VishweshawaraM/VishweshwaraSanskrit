@@ -993,3 +993,5 @@ details summary{cursor:pointer;min-height:44px}
 .pp-trust a.btn-o{color:var(--ink2)}
 .pp-trust a.btn-o:hover{color:var(--ivory)}
 @media (max-width:700px){.phero .hero-in{padding-top:104px}}
+.pp-plans.pp-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.pp-plans.pp-two{grid-template-columns:minmax(0,1fr)}}
