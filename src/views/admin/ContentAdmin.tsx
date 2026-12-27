@@ -90,6 +90,11 @@ export const ContentAdmin: React.FC<{ tab: ContentTab }> = ({ tab }) => {
     return (
       <div className="max-w-2xl space-y-8">
         <div className="space-y-5">
+          <h3 className="font-semibold text-lg text-[#F5F0E6]">Seats on the ten students page</h3>
+          <div className="grid sm:grid-cols-2 gap-4 mt-3 mb-8">
+            <div><label className={label}>Seats offered</label><input inputMode="numeric" className={field} value={c.intake.total} onChange={e => up(d => { d.intake.total = e.target.value.replace(/\D/g, ''); })} /></div>
+            <div><label className={label}>Students who have joined</label><input inputMode="numeric" className={field} value={c.intake.taken} onChange={e => up(d => { d.intake.taken = e.target.value.replace(/\D/g, ''); })} /><p className={hint}>Each one lights a lamp. Add 1 only after the Guru Dakshina is received.</p></div>
+          </div>
           <h3 className="font-semibold text-lg text-[#F5F0E6]">Next Samskara Pravesha cohort</h3>
           <div className="grid sm:grid-cols-2 gap-5">
             <div><label className={label}>Cohort name</label><input className={field} value={c.cohort.name} onChange={e => up(d => { d.cohort.name = e.target.value; })} /></div>

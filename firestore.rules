@@ -100,6 +100,14 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // People on the /learn page right now: a random id and a time, nothing else.
+    match /here/{id} {
+      allow create, update: if request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+      allow list: if true;
+      allow get, delete: if isAcharya();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
