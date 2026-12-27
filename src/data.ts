@@ -212,7 +212,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: 'faq6',
     question: 'How do I schedule a personal consultation?',
-    answer: 'You can request a free 15-minute consultation via WhatsApp or our web form on the "Begin" page. We will discuss your current background, interests, and select the optimal subject and level for you.'
+    answer: 'You can request a free 15-minute consultation on WhatsApp from the "Begin" page. We will discuss your current background, interests, and select the optimal subject and level for you.'
   },
   {
     id: 'faq7',

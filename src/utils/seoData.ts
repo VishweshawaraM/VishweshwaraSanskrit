@@ -35,7 +35,7 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/samskara-pravesha': {
     title: 'Kids’ Sanskrit in Kannada & English | Vishweshwara Sanskrit',
-    description: 'Samskrita Samskara Pravesha: 18-month live Sanskrit for children 8–14, with Gita and value shlokas, in Kannada and English. Free open classes in November.',
+    description: 'Samskrita Samskara Pravesha: 18-month live Sanskrit for children 8–14, with Gita and value shlokas, in Kannada and English. Begin with a short conversation with the Acharya.',
   },
   '/one-on-one': {
     title: 'One-to-One Sanskrit Course, 18 Months | Vishweshwara Sanskrit',

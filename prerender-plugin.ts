@@ -224,8 +224,8 @@ const ROUTES: Route[] = [
       `<p>Starts ${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months. ${esc(SP.breakNote)}</p>` +
       '<h2>What will my child gain?</h2>' + SP_GAINS.map(g => `<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`).join('') +
       '<h2>How do the live classes run?</h2>' + SP_HOW.map(h => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join('') +
-      '<h2>When are the free open classes?</h2><ul>' + SP_FREE_CLASSES.map(c => `<li>${esc(c.long)}</li>`).join('') + '</ul>' +
       '<h2>What is the Guru Dakshina?</h2><ul>' + SP_DAKSHINA.map(d => `<li>${esc(d.title)}: ${esc(d.amount)}${d.was ? ` (instead of ${esc(d.was)})` : ''}, ${esc(d.note)}</li>`).join('') + `<li>${esc(SP_COMMUNITY.note)}: ${esc(SP_COMMUNITY.amount)}</li></ul>` +
+      '<h2>Refunds</h2><p>You receive a full refund if you ask before the first class begins. Once classes have begun, fees are not refundable.</p>' +
       '<h2>Questions parents ask</h2>' + SP_FAQ.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(''),
     schema: () => [
       {

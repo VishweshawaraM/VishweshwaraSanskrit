@@ -21,11 +21,7 @@ export const SP = {
 };
 
 // zoom: the class's Zoom registration page (name + email, Zoom then emails the join link). Empty = not created yet; the page falls back to WhatsApp.
-export const SP_FREE_CLASSES = [
-  { id: 'mon-16-nov', label: 'Mon 16 Nov', long: 'Monday 16 November, 6 PM IST', at: '2026-11-16T18:00:00+05:30', zoom: 'https://us06web.zoom.us/meeting/register/Z9RZde4GQUS6jEyOVhtW3w' },
-  { id: 'fri-20-nov', label: 'Fri 20 Nov', long: 'Friday 20 November, 6 PM IST', at: '2026-11-20T18:00:00+05:30', zoom: '' },
-  { id: 'mon-23-nov', label: 'Mon 23 Nov', long: 'Monday 23 November, 6 PM IST', at: '2026-11-23T18:00:00+05:30', zoom: '' },
-];
+export const SP_FREE_CLASSES: { id: string; label: string; long: string; at: string; zoom: string }[] = [];
 
 // Free classes still open for booking. A class drops off the page 15 minutes before it starts,
 // so a past date is never offered. Evaluated in the visitor's browser, so no redeploy is needed.
@@ -87,7 +83,6 @@ export const SP_FAQ = [
   { question: 'Does my child need to know any Sanskrit already?', answer: 'No. Level 1 starts from the very first sounds and letters. Children who already know a few shlokas will simply move a little faster.' },
   { question: 'Which language are classes taught in?', answer: 'Sanskrit is taught with explanations in Kannada and English, so children from Kannada-medium and English-medium schools are equally comfortable.' },
   { question: 'How long is the programme?', answer: 'Six levels of 24 live classes each: 144 classes over about 18 months. Each level takes about three months, and you can decide level by level.' },
-  { question: 'What happens in the free open class?', answer: 'Your child joins a real class with the Acharya: sounds, a few words and a short shloka. You see exactly how classes run before deciding anything.' },
   { question: 'What does a child need for class?', answer: 'A laptop or tablet with a stable internet connection, a notebook and a pencil. A quiet corner at home helps a lot.' },
   { question: 'What are “Founding Shishyas”?', answer: 'The first 15 children to join, the Dhruva cohort. Their per-level Guru Dakshina stays fixed for all six levels, with no increase later, and they receive a Founding Batch certificate at the end of Level 1.' },
   { question: 'Why is the first batch called the Dhruva cohort?', answer: 'Every batch is named after a young hero from our tradition and keeps that name for all 18 months. Dhruva was a boy who sat steady until he reached his goal and became the Pole Star, the star that never moves. We hope our first batch learns with the same steadiness.' },
