@@ -30,6 +30,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
         : ['It does not use advertising trackers or analytics.']),
       'It counts visits anonymously so we know which pages are useful: the page opened, the site or app that sent you there, the type of device, the browser language and time zone, and taps on WhatsApp, payment and download buttons. It records no name, contact, IP address or exact location, and the counts are kept for up to 12 months.',
       'It remembers a few small things in your own browser, such as a random visit code and whether you have visited before.',
+      'On the page for the ten seats, your answers stay in your own browser until you send them yourself on WhatsApp. That page also shows how many people are visiting it. The number comes from a random code and a time for each visit, and nothing else.',
       'It is hosted on GitHub Pages, which may keep ordinary server logs (such as your IP address) for security.',
     ],
   },
