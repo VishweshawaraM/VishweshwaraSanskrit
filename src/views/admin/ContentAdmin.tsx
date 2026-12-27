@@ -94,6 +94,7 @@ export const ContentAdmin: React.FC<{ tab: ContentTab }> = ({ tab }) => {
           <div className="grid sm:grid-cols-2 gap-4 mt-3 mb-8">
             <div><label className={label}>Seats offered</label><input inputMode="numeric" className={field} value={c.intake.total} onChange={e => up(d => { d.intake.total = e.target.value.replace(/\D/g, ''); })} /></div>
             <div><label className={label}>Students who have joined</label><input inputMode="numeric" className={field} value={c.intake.taken} onChange={e => up(d => { d.intake.taken = e.target.value.replace(/\D/g, ''); })} /><p className={hint}>Add 1 only after the Guru Dakshina is received.</p></div>
+            <div><label className={label}>Last day to apply</label><input type="date" className={field} value={c.intake.closes} onChange={e => up(d => { d.intake.closes = e.target.value; })} /><p className={hint}>The countdown ends at midnight in India, and the page then offers the waiting list.</p></div>
           </div>
           <h3 className="font-semibold text-lg text-[#F5F0E6]">Next Samskara Pravesha cohort</h3>
           <div className="grid sm:grid-cols-2 gap-5">

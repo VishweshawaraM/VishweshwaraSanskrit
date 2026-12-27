@@ -10,7 +10,7 @@ export interface SiteContent {
   cohort: { name: string; start: string };          // start = 'YYYY-MM-DD'
   aksharam: { quarterly: string; yearly: string; lifetime: string };
   announcement: { on: boolean; text: string; link: string };
-  intake: { total: string; taken: string };          // /learn page: seats offered, seats filled
+  intake: { total: string; taken: string; closes: string };  // /learn page: seats offered, seats filled, last day to apply
   updatedAt?: unknown;
 }
 
@@ -25,7 +25,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   cohort: { name: 'Dhruva', start: '2026-12-07' },
   aksharam: { quarterly: '99', yearly: '299', lifetime: '999' },
   announcement: { on: false, text: '', link: '' },
-  intake: { total: '10', taken: '0' },
+  intake: { total: '10', taken: '0', closes: '2027-01-03' },
 };
 
 export const COUNTRIES: Record<string, string> = {
