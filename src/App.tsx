@@ -33,8 +33,6 @@ const TestimonialsView = React.lazy(() => import('./views/TestimonialsView').the
 const ProtectedAdminRoute = React.lazy(() => import('./components/ProtectedAdminRoute').then(module => ({ default: module.ProtectedAdminRoute })));
 const NotFoundView = React.lazy(() => import('./views/NotFoundView').then(module => ({ default: module.NotFoundView })));
 const BeginView = React.lazy(() => import('./views/BeginView').then(module => ({ default: module.BeginView })));
-const OneOnOneView = React.lazy(() => import('./views/OneOnOneView').then(module => ({ default: module.OneOnOneView })));
-const SamskaraPraveshaView = React.lazy(() => import('./views/SamskaraPraveshaView').then(module => ({ default: module.SamskaraPraveshaView })));
 const AksharamView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamView })));
 const AksharamDownloadView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamDownloadView })));
 const CourseView = React.lazy(() => import('./views/CourseView').then(module => ({ default: module.CourseView })));

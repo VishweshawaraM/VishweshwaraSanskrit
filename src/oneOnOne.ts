@@ -6,7 +6,7 @@ export const OO = {
   devanagari: 'संस्कृताध्ययनपरम्परा',
   months: '18 to 24 months',
   stagesCount: 6,
-  feeNote: 'Every class is live and one-to-one with the Acharya. We begin with a 15-minute video call with the Acharya, and you decide only when you are sure.',
+  feeNote: 'There is no fixed syllabus. After a 15-minute video call, the Acharya designs a three-month plan for your child from Sanskrit, Veda, shlokas, stotras and the Bhagavad Gita. Every class is live and one-to-one with him.',
 };
 
 export const OO_STAGES = [
@@ -35,22 +35,14 @@ export const OO_HOW = [
 ];
 
 export const OO_FAQ = [
-  { question: 'Who is this for?', answer: 'Children aged 8 to 14 whose parents want the full 18-month pathway with the Acharya\'s whole attention on their child, and older learners on request. No earlier Sanskrit is needed.' },
-  { question: 'How long does it take?', answer: 'Eighteen months at the quickest, up to twenty-four. It depends on your pace and how much you practise between classes.' },
-  { question: 'What is the fee?', answer: 'There are three ways to pay. Monthly is ₹8,499 for 8 live classes. A single stage of 3 months (24 live classes) is ₹23,976. The full 18-month journey (144 live classes) is ₹1,29,999. You get a full refund if you ask before the first class begins. Before you pay, we talk on a 15-minute video call.' },
+  { question: 'Who is this for?', answer: 'Children whose parents want learning made for their own child, and older learners on request. No earlier Sanskrit is needed.' },
+  { question: 'Can we choose what our child learns?', answer: 'Yes. Choose Sanskrit, Veda, shlokas, stotras or the Bhagavad Gita, or a blend of them. The Acharya meets your child first and then writes the plan.' },
+  { question: 'How long does it take?', answer: 'We plan three months at a time. The full Sanskrit road, up to reading traditional texts, takes about 18 to 24 months.' },
+  { question: 'What is the fee?', answer: 'The Acharya shares the Guru Dakshina personally on WhatsApp, after hearing your child\'s age and level. You get a full refund if you ask before the first class begins. Before you pay, we talk on a 15-minute video call.' },
   { question: 'Can I begin with a trial?', answer: 'Write to the Acharya on WhatsApp and we will fix a 15-minute video call first. There is no obligation, and a full refund is yours until the first class begins.' },
 ];
 
-// Guru Dakshina for the one-to-one pathway. Approved 30 Nov 2026: monthly 8,499; one stage 23,976; full pathway 1,29,999. Rupees only (no dollar prices).
-// Monthly: 8 classes. Stage: 3 months, 24 classes. Full: 18 months, 144 classes.
-// Per class: 8,499 / 8 = 1,062; 23,976 / 24 = 999; 1,29,999 / 144 = 903.
-// Against monthly x 3 = 25,497: a stage saves 1,521. Against monthly x 18 = 1,52,982: full saves 22,983.
-export const OO_PRICES = [
-  { id: 'monthly', title: 'Monthly', inr: '₹8,499', note: 'per month · 8 live classes', perClass: '₹1,062 per class', tag: '', points: ['Start with one month', 'Stop or pause with notice', 'Class timings fixed together'], emphasis: 'plain' },
-  { id: 'stage', title: 'Per stage', inr: '₹23,976', note: '3 months · 24 live classes', perClass: '₹999 per class · save ₹1,521', tag: 'Most popular', points: ['One stage at a time, with a clear goal', 'Decide again after every stage', 'Lower cost per class than monthly'], emphasis: 'popular' },
-  { id: 'full', title: 'Full journey', inr: '₹1,29,999', note: 'all six stages · 144 classes · 18 months', perClass: '₹903 per class · save ₹22,983', tag: 'Best value', points: ['Your hours held for the whole pathway', 'Lowest cost per class', 'One payment, nothing to remember'], emphasis: 'value' },
-];
-export const OO_PRICE_NOTE = 'Fees are a Guru Dakshina for the Acharya\'s time and teaching, in rupees. Savings are shown against paying monthly. Full refund if you ask before the first class begins; once classes have begun, fees are not refunded. Every payment is arranged personally on WhatsApp.';
+// Guru Dakshina is not shown on the website (Acharya's decision, 27 Dec 2026). It is shared on WhatsApp.
 
 // Shlokas taught alongside the Sanskrit stages. Source: Vishweshwara_Gita_Curriculum.pdf (Stage I and II).
 // Chapters chosen by the Acharya's delegation on 20 Nov 2026: Chapters 12 and 15 in full, key verses of Chapter 2.
@@ -73,3 +65,4 @@ export const OO_MILESTONES = [
   { by: 'Month 14 to 19', stage: 'V', can: 'Understands sandhi, compounds and the case roles, the formal grammar.' },
   { by: 'Month 18 to 24', stage: 'VI', can: 'Reads original texts, beginning with the Laghu Siddhanta Kaumudi.' },
 ];
+

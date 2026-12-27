@@ -3,7 +3,7 @@ import path from 'path';
 import type { Plugin } from 'vite';
 import { PAGE_META } from './src/utils/seoData';
 import { COURSES, ACHARYA_NAME, whatsappLink } from './src/courses';
-import { SP, SP_FREE_CLASSES, SP_GAINS, SP_HOW, SP_DAKSHINA, SP_COMMUNITY, SP_FAQ } from './src/samskaraPravesha';
+import { SP, SP_FREE_CLASSES, SP_GAINS, SP_HOW, SP_FAQ } from './src/samskaraPravesha';
 import { OO, OO_STAGES, OO_OUTCOMES, OO_HOW, OO_FAQ, OO_SHLOKAS, OO_MILESTONES } from './src/oneOnOne';
 import { AK, AK_FEATURES, AK_STEPS, AK_FAQ } from './src/aksharam';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from './src/privacy';
@@ -224,7 +224,7 @@ const ROUTES: Route[] = [
       `<p>${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months. ${esc(SP.breakNote)}</p>` +
       '<h2>What will my child gain?</h2>' + SP_GAINS.map(g => `<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`).join('') +
       '<h2>How do the live classes run?</h2>' + SP_HOW.map(h => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join('') +
-      '<h2>What is the Guru Dakshina?</h2><ul>' + SP_DAKSHINA.map(d => `<li>${esc(d.title)}: ${esc(d.amount)}${d.was ? ` (instead of ${esc(d.was)})` : ''}, ${esc(d.note)}</li>`).join('') + `<li>${esc(SP_COMMUNITY.note)}: ${esc(SP_COMMUNITY.amount)}</li></ul>` +
+      '<h2>What is the Guru Dakshina?</h2><p>The Acharya shares it personally on WhatsApp, with the plan that suits your family.</p>' +
       '<h2>Refunds</h2><p>You receive a full refund if you ask before the first class begins. Once classes have begun, fees are not refundable.</p>' +
       '<h2>Questions parents ask</h2>' + SP_FAQ.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(''),
     schema: () => [
@@ -242,7 +242,7 @@ const ROUTES: Route[] = [
   },
   {
     path: '/one-on-one', file: 'one-on-one.html',
-    h1: 'One-to-one Sanskrit: learn properly, live online',
+    h1: 'A Gurukula path made for your child, one to one',
     body: () =>
       `<p>${esc(PAGE_META['/one-on-one'].description)}</p><p>${esc(OO.feeNote)}</p>` +
       `<h2>${esc(OO_SHLOKAS.title)}</h2><p>${esc(OO_SHLOKAS.intro)}</p>` + OO_SHLOKAS.items.map(i => `<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>`).join('') +

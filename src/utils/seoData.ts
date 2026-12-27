@@ -38,8 +38,8 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
     description: 'Samskrita Samskara Pravesha: 18-month live Sanskrit for children 8–14, with Gita and value shlokas, in Kannada and English. Begin with a short conversation with the Acharya.',
   },
   '/one-on-one': {
-    title: 'One-to-One Sanskrit Course, 18 Months | Vishweshwara Sanskrit',
-    description: 'Learn Sanskrit properly, one to one and live online: six stages from the first sound to the Laghu Siddhanta Kaumudi, with Gurukula-trained Acharya Vishweshwara M.',
+    title: 'One-to-One Sanskrit, Veda & Gita for Your Child | Vishweshwara',
+    description: 'A Gurukula path made for your child: Sanskrit, Veda, shlokas, stotras and the Bhagavad Gita, one to one and live online with Acharya Vishweshwara M.',
   },
   '/products': {
     title: 'Products: Svara Guide and Aksharam Keyboard | Vishweshwara Sanskrit',

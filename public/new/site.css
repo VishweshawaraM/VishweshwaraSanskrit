@@ -988,3 +988,8 @@ details summary{cursor:pointer;min-height:44px}
 .allpass .per{font-size:18px;font-weight:500;letter-spacing:0;margin-left:6px;color:#9A9183}
 @media (max-width:820px){.allpass{grid-template-columns:1fr;gap:20px}}
 .allpass h3{line-height:1.05}
+
+/* Outline button inside the promise card keeps dark text; phone hero stays clear of the menu */
+.pp-trust a.btn-o{color:var(--ink2)}
+.pp-trust a.btn-o:hover{color:var(--ivory)}
+@media (max-width:700px){.phero .hero-in{padding-top:104px}}
