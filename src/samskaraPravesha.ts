@@ -5,8 +5,8 @@ export const SP = {
   devanagari: 'संस्कृतसंस्कारप्रवेशः',
   kannadaLine: 'ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಮೂಲಕ ಸಂಸ್ಕೃತ ಕಲಿಕೆ',
   ages: '8–14',
-  start: 'Monday 7 December 2026',
-  startShort: 'Mon 7 Dec',
+  start: 'Enrolling now',
+  startShort: 'Enrolling now',
   schedule: 'Mondays & Fridays, 6–7 PM IST',
   seats: 15,
   seatsLeft: 15, // update as children enrol; never show a number that isn't true

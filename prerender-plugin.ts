@@ -220,8 +220,8 @@ const ROUTES: Route[] = [
     path: '/samskara-pravesha', file: 'samskara-pravesha.html',
     h1: `${SP.name}: Sanskrit for children aged ${SP.ages}`,
     body: () =>
-      `<p lang="kn">${esc(SP.kannadaLine)}</p><p>${esc(SP.name)} is an 18-month live online Sanskrit programme for children aged 8 to 14, taught in Kannada and English, led by Acharya Vishweshwara M of Bengaluru. The first batch, the Dhruva cohort, starts on Monday 7 December 2026.</p><p>${esc(PAGE_META['/samskara-pravesha'].description)}</p>` +
-      `<p>Starts ${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months. ${esc(SP.breakNote)}</p>` +
+      `<p lang="kn">${esc(SP.kannadaLine)}</p><p>${esc(SP.name)} is an 18-month live online Sanskrit programme for children aged 8 to 14, taught in Kannada and English, led by Acharya Vishweshwara M of Bengaluru. The first batch, the Dhruva cohort, is enrolling now.</p><p>${esc(PAGE_META['/samskara-pravesha'].description)}</p>` +
+      `<p>${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months. ${esc(SP.breakNote)}</p>` +
       '<h2>What will my child gain?</h2>' + SP_GAINS.map(g => `<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`).join('') +
       '<h2>How do the live classes run?</h2>' + SP_HOW.map(h => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join('') +
       '<h2>What is the Guru Dakshina?</h2><ul>' + SP_DAKSHINA.map(d => `<li>${esc(d.title)}: ${esc(d.amount)}${d.was ? ` (instead of ${esc(d.was)})` : ''}, ${esc(d.note)}</li>`).join('') + `<li>${esc(SP_COMMUNITY.note)}: ${esc(SP_COMMUNITY.amount)}</li></ul>` +
@@ -233,7 +233,7 @@ const ROUTES: Route[] = [
         description: PAGE_META['/samskara-pravesha'].description, url: SITE + '/samskara-pravesha',
         inLanguage: ['kn', 'en', 'sa'], provider: { '@id': ORG_ID }, instructor: { '@id': PERSON_ID },
         audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Children aged 8–14' },
-        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', startDate: '2026-12-07', courseSchedule: { '@type': 'Schedule', byDay: ['https://schema.org/Monday', 'https://schema.org/Friday'], startTime: '18:00', endTime: '19:00', scheduleTimezone: 'Asia/Kolkata', repeatFrequency: 'P1W' }, instructor: { '@id': PERSON_ID } },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseSchedule: { '@type': 'Schedule', byDay: ['https://schema.org/Monday', 'https://schema.org/Friday'], startTime: '18:00', endTime: '19:00', scheduleTimezone: 'Asia/Kolkata', repeatFrequency: 'P1W' }, instructor: { '@id': PERSON_ID } },
       },
       person(),
       faqPage(SP_FAQ),
