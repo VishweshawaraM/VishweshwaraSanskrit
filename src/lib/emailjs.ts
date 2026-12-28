@@ -1,6 +1,7 @@
 import emailjs from '@emailjs/browser';
 
-export const sendNotificationEmail = async (data: any) => {
+/** Resolves true only when the email really went out. */
+export const sendNotificationEmail = async (data: any): Promise<boolean> => {
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -8,7 +9,7 @@ export const sendNotificationEmail = async (data: any) => {
 
   if (!serviceId || !templateId || !publicKey) {
     console.warn('EmailJS environment variables are missing. Skipping email notification.');
-    return;
+    return false;
   }
 
   // Reply-To: the student's email when it looks valid, otherwise the admin inbox,
@@ -34,7 +35,9 @@ export const sendNotificationEmail = async (data: any) => {
       },
       publicKey
     );
+    return true;
   } catch (error) {
     console.error('Failed to send email via EmailJS', error);
+    return false;
   }
 };

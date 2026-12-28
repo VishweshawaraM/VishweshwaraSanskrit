@@ -39,34 +39,34 @@ export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sa
 export const DAYS_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // The Acharya's weekly timetable (Nov 2026): teaching windows only, IST.
-// Student names stay inside admin; the public page only sees "Booked".
-type Seed = [number, string, string, SlotStatus, string?];
+// Never write student names here: this file is public. Names live only in slotNotes (admin).
+type Seed = [number, string, string, SlotStatus];
 const SEED: Seed[] = [
   // mornings with regular students
-  [0, '08:30', '09:30', 'booked', 'Kailash Ji'],
-  [4, '08:30', '09:30', 'booked', 'Kailash Ji'],
-  [5, '07:00', '08:00', 'booked', 'Bharath Ji'],
-  [6, '07:00', '08:00', 'booked', 'Bharath Ji'],
-  [5, '08:30', '09:30', 'booked', 'Avyukta'],
-  [6, '08:30', '09:30', 'booked', 'Avyukta'],
+  [0, '08:30', '09:30', 'booked'],
+  [4, '08:30', '09:30', 'booked'],
+  [5, '07:00', '08:00', 'booked'],
+  [6, '07:00', '08:00', 'booked'],
+  [5, '08:30', '09:30', 'booked'],
+  [6, '08:30', '09:30', 'booked'],
   // weekend flexible time, open to new students
   [5, '11:00', '12:00', 'open'], [6, '11:00', '12:00', 'open'],
   [5, '14:30', '15:30', 'open'], [6, '14:30', '15:30', 'open'],
   [5, '15:30', '16:30', 'open'], [6, '15:30', '16:30', 'open'],
   // late afternoon
-  [4, '17:00', '18:30', 'booked', 'Samyuktha'],
-  [5, '17:00', '17:45', 'booked', 'Samyuktha'],
-  [5, '17:45', '18:30', 'booked', 'Srujan'],
-  [6, '17:00', '17:45', 'booked', 'Srujan'],
-  [6, '17:45', '18:30', 'booked', 'Samyuktha'],
+  [4, '17:00', '18:30', 'booked'],
+  [5, '17:00', '17:45', 'booked'],
+  [5, '17:45', '18:30', 'booked'],
+  [6, '17:00', '17:45', 'booked'],
+  [6, '17:45', '18:30', 'booked'],
   // evenings
   [0, '19:30', '20:30', 'open'], [1, '19:30', '20:30', 'open'], [2, '19:30', '20:30', 'open'], [3, '19:30', '20:30', 'open'],
   [1, '20:30', '21:30', 'open'], [2, '20:30', '21:30', 'open'],
-  [4, '19:30', '20:30', 'booked', 'Agastyeshwara'],
-  [5, '19:30', '20:30', 'booked', 'Agastyeshwara'],
-  [6, '19:30', '20:30', 'booked', 'Agastyeshwara / Ashrith'],
-  [5, '20:30', '21:30', 'booked', 'Rohit'],
-  [6, '20:30', '21:30', 'booked', 'Rohit'],
+  [4, '19:30', '20:30', 'booked'],
+  [5, '19:30', '20:30', 'booked'],
+  [6, '19:30', '20:30', 'booked'],
+  [5, '20:30', '21:30', 'booked'],
+  [6, '20:30', '21:30', 'booked'],
 ];
 /** Preview data for /book?demo (no database): the timetable with one time shown as reserved. */
 export function demoSlots(): { slots: Slot[]; held: Set<string> } {
@@ -80,13 +80,14 @@ export const slotIdOf = (day: number, start: string) => `d${day}-${start.replace
 export function watchSlots(cb: (slots: Slot[], held: Set<string>) => void, onError: (e: unknown) => void) {
   let slots: Slot[] = [];
   let held = new Set<string>();
-  const emit = () => cb(slots, held);
+  let gotSlots = false, gotHolds = false; // wait for both, so a reserved time never shows as free for a moment
+  const emit = () => { if (gotSlots && gotHolds) cb(slots, held); };
   const u1 = onSnapshot(collection(db, 'slots'), s => {
     slots = s.docs.map(d => ({ id: d.id, ...(d.data() as Omit<Slot, 'id'>) }))
       .sort((a, b) => a.day - b.day || a.start.localeCompare(b.start));
-    emit();
+    gotSlots = true; emit();
   }, onError);
-  const u2 = onSnapshot(collection(db, 'holds'), s => { held = new Set(s.docs.map(d => d.id)); emit(); }, onError);
+  const u2 = onSnapshot(collection(db, 'holds'), s => { held = new Set(s.docs.map(d => d.id)); gotHolds = true; emit(); }, onError);
   return () => { u1(); u2(); };
 }
 
@@ -135,10 +136,8 @@ export function localLabel(day: number, t: string): string | null {
 // ---------- admin ----------
 export async function seedTimetable() {
   const batch = writeBatch(db);
-  SEED.forEach(([day, start, end, status, student]) => {
-    const id = slotIdOf(day, start);
-    batch.set(doc(db, 'slots', id), { day, start, end, status });
-    if (student) batch.set(doc(db, 'slotNotes', id), { student });
+  SEED.forEach(([day, start, end, status]) => {
+    batch.set(doc(db, 'slots', slotIdOf(day, start)), { day, start, end, status });
   });
   await batch.commit();
 }

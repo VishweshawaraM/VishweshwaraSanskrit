@@ -1,5 +1,5 @@
 // Public class-time booking: pick weekly slots like seats, see this month's classes, send a request.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { watchSlots, demoSlots, requestBooking, classesInMonth, fmt12, localLabel, DAYS, DAYS_SHORT, Slot } from '../lib/slots';
 import { sendNotificationEmail } from '../lib/emailjs';
 import { track } from '../lib/track';
@@ -11,6 +11,10 @@ const isoOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.
 const monthName = (iso: string) => new Date(iso + 'T00:00:00').toLocaleString('en-IN', { month: 'long', year: 'numeric' });
 const prettyDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleString('en-IN', { day: 'numeric', month: 'short' });
 
+const tomorrow = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); };
+const nextFirst = () => { const t = tomorrow(); return new Date(t.getFullYear(), t.getMonth() + 1, 1); };
+const weekLeftInMonth = () => Math.round((nextFirst().getTime() - tomorrow().getTime()) / 864e5) >= 7;
+
 type View = 'open' | 'held' | 'booked' | 'blocked';
 
 export const BookingWidget: React.FC = () => {
@@ -19,18 +23,23 @@ export const BookingWidget: React.FC = () => {
   // offline = the database can't be read yet (or has no times): show the weekly timetable and send requests by email + WhatsApp
   const [offline, setOffline] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
-  const [startKey, setStartKey] = useState<'now' | 'next'>('now');
+  // In the last week of a month many weekdays have no class left, so the month ahead is chosen first.
+  const [startKey, setStartKey] = useState<'now' | 'next'>(() => (weekLeftInMonth() ? 'now' : 'next'));
   const [form, setForm] = useState({ learner: '', age: '', level: 'Complete beginner', subject: 'Sanskrit', parent: '', whatsapp: '', email: '', note: '' });
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'failed'>('idle');
   const [note, setNote] = useState('');
+  const [mailed, setMailed] = useState(true); // offline requests travel by email: say so only if it really went
 
   const demo = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo');
   useEffect(() => {
     if (demo) { const d = demoSlots(); setSlots(d.slots); setHeld(d.held); return; }
     const fallback = () => { setOffline(true); setSlots(demoSlots().slots); setHeld(new Set()); };
     let off = () => {};
-    off = watchSlots((s, h) => { if (!s.length) { fallback(); return; } setOffline(false); setSlots(s); setHeld(h); }, () => { off(); fallback(); });
-    return () => off();
+    // Never leave a visitor on a blank picker: after 4 seconds show the timetable; live times replace it when they arrive.
+    const slow = window.setTimeout(fallback, 4000);
+    off = watchSlots((s, h) => { window.clearTimeout(slow); if (!s.length) { fallback(); return; } setOffline(false); setSlots(s); setHeld(h); },
+      () => { window.clearTimeout(slow); off(); fallback(); });
+    return () => { window.clearTimeout(slow); off(); };
   }, [demo]);
 
   const statusOf = (s: Slot): View => (s.status === 'blocked' ? 'blocked' : s.status === 'booked' ? 'booked' : held.has(s.id) ? 'held' : 'open');
@@ -40,14 +49,13 @@ export const BookingWidget: React.FC = () => {
     setPicked(p => p.filter(id => { const s = slots.find(x => x.id === id); return s && statusOf(s) === 'open'; }));
   }, [slots, held]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const startDate = useMemo(() => {
-    const t = new Date();
-    if (startKey === 'now') { t.setDate(t.getDate() + 1); return isoOf(t); }
-    return isoOf(new Date(t.getFullYear(), t.getMonth() + 1, 1));
-  }, [startKey]);
-  const nextMonthLabel = useMemo(() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth() + 1, 1).toLocaleString('en-IN', { month: 'long' }); }, []);
   const pickedSlots = (slots || []).filter(s => picked.includes(s.id));
+  const soon = isoOf(tomorrow()), next = isoOf(nextFirst());
+  // "This week" with no class day left before the month ends: begin on the 1st instead of offering 0 classes.
+  const rolled = startKey === 'now' && pickedSlots.length === PER_WEEK && classesInMonth(pickedSlots, soon).count === 0;
+  const startDate = startKey === 'next' || rolled ? next : soon;
   const { count, dates } = classesInMonth(pickedSlots, startDate);
+  const ready = pickedSlots.length === PER_WEEK;
 
   const dayTaken = (s: Slot) => !picked.includes(s.id) && (slots || []).some(x => picked.includes(x.id) && x.day === s.day);
   const toggle = (s: Slot) => {
@@ -81,11 +89,12 @@ export const BookingWidget: React.FC = () => {
         note: form.note.trim().slice(0, 600), timezone: tz.slice(0, 60), slotIds: picked, startMonth: startDate.slice(0, 7), startDate,
       });
       const times = pickedSlots.map(s => `${DAYS[s.day]} ${fmt12(s.start)}–${fmt12(s.end)} IST`).join(', ');
-      sendNotificationEmail({
+      const mail = sendNotificationEmail({
         name: form.learner, email: form.email, phone: form.whatsapp, subject: `New class booking request: ${form.subject}`, timezone: tz,
         background: `Age ${form.age || '—'} · ${form.level}${form.parent ? ' · Parent: ' + form.parent : ''}${isChild ? ' · Parent/guardian consent given' : ''}`,
         message: `Times: ${times}\nStarting: ${prettyDate(startDate)} (${count} classes in ${monthName(startDate)})\n${form.note}\n\nConfirm or decline in Admin → Class slots.`,
-      }).catch(() => {});
+      }).catch(() => false);
+      if (offline) setMailed(await Promise.race([mail, new Promise<boolean>(ok => setTimeout(() => ok(false), 8000))]));
       track('reserve');
       setState('done');
     } catch {
@@ -99,14 +108,16 @@ export const BookingWidget: React.FC = () => {
 
   if (state === 'done') {
     const times = pickedSlots.map(s => `${DAYS[s.day]} ${fmt12(s.start)}`).join(', ');
-    const msg = `Hari Om Acharya ji, I have reserved class times on the website for ${form.learner}: ${times} (IST), starting ${prettyDate(startDate)}.`;
+    const msg = offline
+      ? `Hari Om Acharya ji, I would like to book class times for ${form.learner} (age ${form.age}, ${form.subject}, ${form.level}): ${times} (IST), starting ${prettyDate(startDate)}.${form.parent ? ` Parent: ${form.parent}.` : ''}`
+      : `Hari Om Acharya ji, I have reserved class times on the website for ${form.learner}: ${times} (IST), starting ${prettyDate(startDate)}.`;
     return (
       <div className="bk-msg bk-done">
-        <p className="eb">{offline ? 'Request sent' : 'Reserved'}</p>
-        <h3>{offline ? <>Your request for {form.learner || 'you'} is sent. Please also tap below to send it on WhatsApp.</> : <>Your class times are held for {form.learner || 'you'}.</>}</h3>
+        <p className="eb">{!offline ? 'Reserved' : mailed ? 'Request sent' : 'One step left'}</p>
+        <h3>{offline ? (mailed ? <>Your request for {form.learner || 'you'} is sent. Please also tap below to send it on WhatsApp.</> : <>Please send your request on WhatsApp. It is already written for you.</>) : <>Your class times are held for {form.learner || 'you'}.</>}</h3>
         <p>{pickedSlots.map(s => `${DAYS[s.day]} · ${fmt12(s.start)}–${fmt12(s.end)} IST`).join('  ·  ')}</p>
         <p>The Acharya will review the learner's age and level, confirm the times and share the Guru Dakshina for {monthName(startDate)} ({count} {count === 1 ? 'class' : 'classes'}) on WhatsApp{form.email ? ' and email' : ''}, usually within a day. You pay only after that.</p>
-        <a className="btn btn-k" href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener">Tell the Acharya on WhatsApp</a>
+        <a className="btn btn-k" href={`${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener">{offline && !mailed ? 'Send on WhatsApp' : 'Tell the Acharya on WhatsApp'}</a>
       </div>);
   }
 
@@ -145,15 +156,18 @@ export const BookingWidget: React.FC = () => {
         <div className="bk-sum">
           <p className="eb">Step 2</p><h3>When do you want to begin?</h3>
           <div className="seg bk-seg" role="group" aria-label="Start">
-            <button type="button" className={startKey === 'now' ? 'on' : ''} onClick={() => setStartKey('now')}>This month</button>
-            <button type="button" className={startKey === 'next' ? 'on' : ''} onClick={() => setStartKey('next')}>From 1 {nextMonthLabel}</button>
+            <button type="button" className={startKey === 'now' ? 'on' : ''} onClick={() => setStartKey('now')}>From {prettyDate(soon)}</button>
+            <button type="button" className={startKey === 'next' ? 'on' : ''} onClick={() => setStartKey('next')}>From {prettyDate(next)}</button>
           </div>
-          <div className="bk-count">
-            <b>{count}</b>
-            <span>{count === 1 ? 'class' : 'classes'} in {monthName(startDate)}<br />from {prettyDate(startDate)}{picked.length ? ` · ${picked.length} a week` : ''}</span>
-          </div>
-          {dates.length > 0 && <p className="bk-dates">{dates.slice(0, 14).map(prettyDate).join(' · ')}{dates.length > 14 ? ' …' : ''}</p>}
-          <p className="bk-dak"><b>Guru Dakshina</b> is set by the Acharya for each learner, after a look at age and level. You will receive the amount for {count === 1 ? 'this class' : `these ${count} classes`} on WhatsApp{form.email ? ' and email' : ''}, and pay only after the times are confirmed.</p>
+          {ready ? (<>
+            <div className="bk-count">
+              <b>{count}</b>
+              <span>{count === 1 ? 'class' : 'classes'} in {monthName(startDate)}<br />{dates[0] ? `first class ${prettyDate(dates[0])}` : `from ${prettyDate(startDate)}`} · 2 a week</span>
+            </div>
+            {rolled && <p className="bk-dates">These days have no class left in {monthName(soon)}, so your classes begin in {monthName(next)}.</p>}
+            <p className="bk-dates">{dates.slice(0, 14).map(prettyDate).join(' · ')}</p>
+          </>) : <p className="bk-dates">Choose your two class times above, and your class dates will appear here.</p>}
+          <p className="bk-dak"><b>Guru Dakshina</b> is set by the Acharya for each learner, after a look at age and level. You will receive the amount {!ready ? '' : count === 1 ? 'for this class ' : `for these ${count} classes `}on WhatsApp{form.email ? ' and email' : ''}, and pay only after the times are confirmed.</p>
         </div>
 
         <div className="bk-form">
