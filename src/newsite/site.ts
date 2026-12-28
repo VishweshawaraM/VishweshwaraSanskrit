@@ -1,5 +1,6 @@
 // Runtime for every page: header, reveals, the subject show on Home, the review ring and scroll motion.
 // @ts-nocheck
+import Lenis from 'lenis';
 export function initSite(host: HTMLElement): () => void {
   const D = document, $ = (s: string, r: any = host) => r.querySelector(s) as any, $$ = (s: string, r: any = host) => [...r.querySelectorAll(s)] as any[];
   const offs: (() => void)[] = [];
@@ -7,7 +8,9 @@ export function initSite(host: HTMLElement): () => void {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = matchMedia('(hover:hover)').matches;
   let dead = false, raf = 0;
   host.classList.add('js');
-  D.body.classList.add('ready');
+  D.body.classList.add('ready'); delete host.dataset.g;
+  on(D, 'touchstart', () => {}, { passive: true }); // lets iPhones show the press
+  const len = !still && hover ? new Lenis({ autoRaf: true, lerp: .115 }) : null; if (len) offs.push(() => len.destroy());
 
   /* ---- header: a pill that opens into the course menu */
   const isl = $('#island'), cb = $('#coursesBtn'), mb = $('#menuBtn'), wide = matchMedia('(min-width:901px)');
@@ -49,17 +52,18 @@ export function initSite(host: HTMLElement): () => void {
 
   /* ---- things arrive as they are reached; cards in a row arrive one after another */
   $$('.cards,.vs,.sg,.stats,.tools,.ways').forEach(g => { let i = 0; [...g.children].forEach(c => c.style.setProperty('--dl', (i++ % 4) * .09 + 's')); });
-  const count = (b: any) => {
-    const m = b && b.textContent.trim().match(/^([\d,]+)(\+?)$/); if (!m || still || b.dataset.on) return; b.dataset.on = '1';
-    const end = +m[1].replace(/,/g, ''), t0 = performance.now();
-    const go = (n: number) => { if (dead) return; const p = Math.min(1, (n - t0) / 1500); b.textContent = p < 1 ? Math.round(end * (1 - (1 - p) ** 4)).toLocaleString('en-US') + m[2] : m[0]; if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go);
+  const count = (b: any) => { // each digit pops in on its own beat
+    if (!b || still || b.dataset.on || b.children.length) return; b.dataset.on = '1'; const v = b.textContent.trim(); b.setAttribute('aria-label', v);
+    b.replaceChildren(...[...v].map((c: string, i: number) => { const s = D.createElement('span'); s.className = 'dg go2'; s.style.setProperty('--i', String(i)); s.textContent = c; return s; }));
   };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const t: any = e.target; io.unobserve(t); t.classList.add('in');
     if (t.matches('.stat,.kf')) count(t.querySelector('b'));
     setTimeout(() => t.style.setProperty('--dl', '0s'), 1500);
   }), { rootMargin: '0px 0px 20px 0px' });
-  $$('.rv,.split,.stat,.kf').forEach(x => io.observe(x)); offs.push(() => io.disconnect());
+  $$('.rv,.split,.stat,.kf,.wm').forEach(x => io.observe(x)); offs.push(() => io.disconnect());
+
+  $$('.cards').forEach(g => [...g.children].forEach((c: any, i) => c.style.setProperty('--n', String(i)))); $$('.dl>a').forEach((a, i) => a.style.setProperty('--i', String(i)));
 
   /* ---- cards lean toward the pointer, buttons pull toward it */
   if (hover && !still) {
@@ -112,7 +116,7 @@ export function initSite(host: HTMLElement): () => void {
     let at = 0, paused = still, hold = false, timer: any = 0, sx: any = null;
     const go = (k: number) => { k = (k + n) % n; if (k === at) return; const was = at; at = k;
       oj.forEach((o, i) => { o.classList.toggle('on', i === at); o.classList.toggle('off', i === was); if (i !== at && i !== was) o.classList.remove('off'); if (i === at) { o.removeAttribute('tabindex'); o.removeAttribute('aria-hidden'); } else { o.tabIndex = -1; o.setAttribute('aria-hidden', 'true'); } });
-      [bw, nm].forEach(l => l.forEach((x, i) => x.classList.toggle('on', i === at))); th.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at))); };
+      [bw, nm].forEach(l => l.forEach((x, i) => x.classList.toggle('on', i === at))); th.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at))); show.closest('.hero').dataset.h = oj[at].dataset.h; };
     const sched = () => { clearInterval(timer); if (!paused && !hold) timer = setInterval(() => { if (!D.hidden && scrollY < innerHeight) go(at + 1); }, 3200); };
     const face = () => { ps.firstElementChild.innerHTML = paused ? '<path d="M7 4l13 8-13 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; ps.setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
     th.forEach((b, i) => { b.onclick = () => { go(i); sched(); }; }); ps.onclick = () => { paused = !paused; face(); sched(); };
@@ -126,13 +130,15 @@ export function initSite(host: HTMLElement): () => void {
   const mq = $('#marq'); if (mq) for (let i = 0; i < 3; i++) mq.append(mq.firstElementChild.cloneNode(true));
 
   /* ---- one loop for everything that answers to scrolling and to the pointer */
-  const pgs = $('.pgs'), bar = $('#mbar'), fin = $('.final'), jr = $('#jr'), jl = jr ? [...jr.children] : [], steps = $$('#method .step'), bars = $$('#bar i'), par = $$('.sc>img,.fqi,.final .bg'), wheel = $$('.ob.gita'), top = $('.hero,.phero'), sun = $('.phero .ob .sun'), pic = $('.hero .objs,.phero .ob .mv');
+  const pgs = $('.pgs'), bar = $('#mbar'), fin = $('.final'), jr = $('#jr'), jl = jr ? [...jr.children] : [], steps = $$('#method .step'), bars = $$('#bar i'), par = $$('.sc>img,.fqi,.final .bg,.panel>img,.gdp>img'), wheel = $$('.ob.gita'), top = $('.hero,.phero'), sun = $('.phero .ob .sun'), pic = $('.hero .objs,.phero .ob .mv');
   let px = 0, py = 0, tx = 0, ty = 0, oy = scrollY, vel = 0, mx = 0, last = 0;
   if (hover && top) top.addEventListener('pointermove', (e: any) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
   const mid = (e: any) => { const b = e.getBoundingClientRect(); return b.bottom < -300 || b.top > innerHeight + 300 ? null : Math.max(-1, Math.min(1, (b.top + b.height / 2 - innerHeight / 2) / (innerHeight * .62))); };
+  const grounds = $$('main>section').map(s => [s, s.dataset.g ?? (s.matches('.dark-sec,.method,.reviews,.final') || s.querySelector(':scope>.wrap>:is(.panel,.gdp)') ? 'ink' : '')]);
   const state = () => {
     const y = scrollY, vh = innerHeight;
     isl.classList.toggle('small', y > 40); pgs?.style.setProperty('--pg', (y / Math.max(1, D.documentElement.scrollHeight - vh)).toFixed(4));
+    let g = ''; for (const [s, k] of grounds) { if (s.getBoundingClientRect().top < vh * .56) g = k; else break; } if ((host.dataset.g || '') !== g) { if (g) host.dataset.g = g; else delete host.dataset.g; }
     if (words.length) { const r = wEl.getBoundingClientRect(), n = Math.round(Math.min(1, Math.max(0, (vh * .9 - r.top) / (r.height + vh * .3))) * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); }
     if (jl.length) { if (innerWidth > 560) { const r = jr.getBoundingClientRect(), f = (vh * .8 - r.top) / (r.height + vh * .1); jl.forEach((l, i) => l.classList.toggle('on', still || f >= i / jl.length)); } else jl.forEach(l => l.classList.toggle('on', still || l.getBoundingClientRect().top < vh * .7)); }
     if (steps.length) { let at = -1; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .72) at = i; }); if (still) at = steps.length; steps.forEach((s, i) => s.classList.toggle('on', i <= at)); bars.forEach((b, i) => b.style.setProperty('--p', i <= at ? 1 : 0)); }

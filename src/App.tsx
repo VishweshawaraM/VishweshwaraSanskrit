@@ -112,10 +112,10 @@ const AppContent = () => {
       <div className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
+            key={newDesign ? 'pages' : location.pathname} // pages of the new design change with their own transition (see NewPage)
+            initial={newDesign ? false : { opacity: 0, y: 15 }}
+            animate={newDesign ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={newDesign ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0, y: -15 }}
             transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
             className={showStandardChrome ? "pb-12" : ""}
           >
@@ -187,7 +187,7 @@ const AppContent = () => {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <AppContent />
     </BrowserRouter>
   );

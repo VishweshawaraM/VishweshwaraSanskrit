@@ -4,6 +4,7 @@ import { initSite } from './site';
 import { applyContent } from './applyContent';
 import { cachedContent, loadContent } from '../lib/content';
 import { createRoot, Root } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import { BookingWidget } from './BookingWidget';
 import { LegalBody } from './LegalBody';
 import { transliterate, transliterateKannada } from '../lib/aksharam';
@@ -27,7 +28,7 @@ function useHeadLink(href: string, id: string) {
       el.href = href;
       document.head.appendChild(el);
     }
-    return () => { el?.remove(); };
+    return () => { setTimeout(() => { if (!document.querySelector('.ns-root')) el?.remove(); }, 0); }; // kept while another page of this design is open
   }, [href, id]);
 }
 
@@ -50,7 +51,8 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     const css = document.getElementById('ns-css') as HTMLLinkElement | null;
     root.style.opacity = '0';
     const show = () => { root.style.transition = 'opacity .3s ease'; root.style.opacity = '1'; };
-    if (!css || css.sheet) show(); else { css.addEventListener('load', show, { once: true }); css.addEventListener('error', show, { once: true }); setTimeout(show, 2500); }
+    if (document.documentElement.classList.contains('vt') && css?.sheet) { root.style.transition = 'none'; root.style.opacity = '1'; }
+    else if (!css || css.sheet) show(); else { css.addEventListener('load', show, { once: true }); css.addEventListener('error', show, { once: true }); setTimeout(show, 2500); }
     const prevBg = document.body.style.background;
     document.body.style.background = '#EDECE8';
     // overflow:hidden on any ancestor breaks position:sticky (used by the review deck);
@@ -78,6 +80,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
         tmp.querySelectorAll('[data-cms]').forEach(n => { const k = n.getAttribute('data-cms'); root.querySelectorAll(`[data-cms="${k}"]`).forEach(o => { o.textContent = n.textContent; }); });
       }
     });
+    window.dispatchEvent(new Event('vs-page'));
     // interactive React islands inside the static page
     let bookRoot: Root | null = null;
     const bookEl = root.querySelector('#book-app');
@@ -139,7 +142,29 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
         document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
         return;
       }
-      navRef.current(href);
+      goTo(a, e, href);
+    };
+    // From page to page: the next page opens as a circle from the tap, and the picture inside the link travels to its new place
+    const goTo = (a: HTMLAnchorElement, e: MouseEvent, href: string) => {
+      const d = document as Document & { startViewTransition?: (f: () => Promise<void>) => { finished: Promise<void> } };
+      const go = () => navRef.current(href);
+      if (!d.startViewTransition || href.split('#')[0] === window.location.pathname || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+      const de = d.documentElement, r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+      de.style.setProperty('--vx', x + 'px'); de.style.setProperty('--vy', y + 'px');
+      de.style.setProperty('--vr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20 + 'px');
+      const from = [...a.querySelectorAll<HTMLImageElement>('img')].find(i => /learn-img|inkpot|portrait/.test(i.src)), src = from?.src;
+      let to: HTMLImageElement | undefined;
+      if (from) { from.style.setProperty('view-transition-name', 'obj'); from.style.animation = 'none'; }
+      de.classList.add('vt');
+      const t = d.startViewTransition(() => new Promise<void>(res => {
+        let called = false;
+        const ready = () => { if (called) return; called = true; window.removeEventListener('vs-page', ready); window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          to = src ? [...document.querySelectorAll<HTMLImageElement>('.phero .ob .pic')].find(i => i.src === src) : undefined;
+          if (to) { to.style.animation = 'none'; to.style.setProperty('view-transition-name', 'obj'); }
+          res(); };
+        window.addEventListener('vs-page', ready); setTimeout(ready, 1500); flushSync(go);
+      }));
+      t.finished.finally(() => { de.classList.remove('vt'); to?.style.removeProperty('view-transition-name'); });
     };
     root.addEventListener('click', onClick);
 
