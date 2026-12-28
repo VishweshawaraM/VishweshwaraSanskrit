@@ -1,4 +1,4 @@
-// Runtime for every page: header, reveals, the turning mala, the review ring and scroll motion.
+// Runtime for every page: header, reveals, the subject show on Home, the review ring and scroll motion.
 // @ts-nocheck
 export function initSite(host: HTMLElement): () => void {
   const D = document, $ = (s: string, r: any = host) => r.querySelector(s) as any, $$ = (s: string, r: any = host) => [...r.querySelectorAll(s)] as any[];
@@ -105,25 +105,28 @@ export function initSite(host: HTMLElement): () => void {
     face(); turn(0);
   });
 
-  /* ---- home: the Sanskrit alphabet circles the student, behind him and then in front */
-  const stg = $('#stage'), ob = $('#ob'), of = $('#of'); let ls: any[] = [], RX = 300, ang = 1.25, age = 0, grab: any = null, ring = (_: number) => {};
-  if (stg && ob && of) {
-    ls = [...'अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह'].map(c => { const s = D.createElement('span'); s.lang = 'sa'; s.textContent = c; if (c === 'अ') s.className = 'gu'; ob.append(s); return s; });
-    const im = $('.st1', stg);
-    ring = dt => { age += dt; ang += dt * .00037 * (1 + 5 * Math.exp(-age / 900)); const tilt = -.07 + Math.sin(age * .00045) * .045, ct = Math.cos(tilt), sn = Math.sin(tilt);
-      ls.forEach((s, i) => { const t = ang + i / ls.length * 6.28318, x = Math.cos(t) * RX, z = Math.sin(t), y = z * RX * .24, p = z > 0 ? of : ob, k = .6 + .46 * (z + 1) / 2; if (s.parentNode !== p) p.append(s); s.style.transform = `translate(${(x * ct - y * sn).toFixed(1)}px,${(x * sn + y * ct).toFixed(1)}px) scale(${k.toFixed(3)})`; s.style.zIndex = String(Math.round((z + 1) * 50)); }); };
-    const size = () => { const w = innerWidth, cover = w <= 760 ? 46 : 72, h = im.offsetHeight; RX = Math.min(w <= 760 ? 255 : 999, stg.clientWidth * (w <= 760 ? .47 : .475)); stg.style.setProperty('--mid', (cover + (h - cover) * .47).toFixed(0) + 'px'); ring(0); };
-    im.addEventListener('load', size); on(window, 'resize', size); size();
-    stg.onpointerdown = (e: any) => { grab = e.clientX; stg.setPointerCapture(e.pointerId); };
-    stg.onpointermove = (e: any) => { if (grab === null) return; ang -= (e.clientX - grab) / RX; grab = e.clientX; if (still) ring(0); };
-    stg.onpointerup = stg.onpointercancel = () => { grab = null; };
+  /* ---- home: the five subjects take turns; it waits while someone points, tabs or has paused it */
+  const show = $('#show');
+  if (show) {
+    const oj = $$('.oj', show), bw = $$('.bw', show), nm = $$('.nm b', show), th = $$('.th button:not(.ps)', show), ps = $('.ps', show), n = oj.length;
+    let at = 0, paused = still, hold = false, timer: any = 0, sx: any = null;
+    const go = (k: number) => { k = (k + n) % n; if (k === at) return; const was = at; at = k;
+      oj.forEach((o, i) => { o.classList.toggle('on', i === at); o.classList.toggle('off', i === was); if (i !== at && i !== was) o.classList.remove('off'); if (i === at) { o.removeAttribute('tabindex'); o.removeAttribute('aria-hidden'); } else { o.tabIndex = -1; o.setAttribute('aria-hidden', 'true'); } });
+      [bw, nm].forEach(l => l.forEach((x, i) => x.classList.toggle('on', i === at))); th.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at))); };
+    const sched = () => { clearInterval(timer); if (!paused && !hold) timer = setInterval(() => { if (!D.hidden && scrollY < innerHeight) go(at + 1); }, 3200); };
+    const face = () => { ps.firstElementChild.innerHTML = paused ? '<path d="M7 4l13 8-13 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; ps.setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
+    th.forEach((b, i) => { b.onclick = () => { go(i); sched(); }; }); ps.onclick = () => { paused = !paused; face(); sched(); };
+    show.addEventListener('pointerenter', (e: any) => { if (e.pointerType === 'mouse') { hold = true; sched(); } }); show.addEventListener('pointerleave', () => { hold = false; sched(); });
+    show.addEventListener('focusin', (e: any) => { if (e.target.matches(':focus-visible')) { hold = true; sched(); } }); show.addEventListener('focusout', () => { hold = false; sched(); });
+    show.addEventListener('touchstart', (e: any) => { sx = e.touches[0].clientX; }, { passive: true }); show.addEventListener('touchend', (e: any) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 45) { go(at + (d < 0 ? 1 : -1)); sched(); } }, { passive: true });
+    face(); sched(); offs.push(() => clearInterval(timer));
   }
 
   /* ---- the orange band */
   const mq = $('#marq'); if (mq) for (let i = 0; i < 3; i++) mq.append(mq.firstElementChild.cloneNode(true));
 
   /* ---- one loop for everything that answers to scrolling and to the pointer */
-  const pgs = $('.pgs'), bar = $('#mbar'), fin = $('.final'), jr = $('#jr'), jl = jr ? [...jr.children] : [], steps = $$('#method .step'), bars = $$('#bar i'), par = $$('.sc>img,.fqi,.final .bg'), wheel = $$('.ob.gita'), top = $('.hero,.phero'), sun = $('.hero .sun,.phero .ob .sun'), pic = $('.hero .st1,.phero .ob .mv');
+  const pgs = $('.pgs'), bar = $('#mbar'), fin = $('.final'), jr = $('#jr'), jl = jr ? [...jr.children] : [], steps = $$('#method .step'), bars = $$('#bar i'), par = $$('.sc>img,.fqi,.final .bg'), wheel = $$('.ob.gita'), top = $('.hero,.phero'), sun = $('.phero .ob .sun'), pic = $('.hero .objs,.phero .ob .mv');
   let px = 0, py = 0, tx = 0, ty = 0, oy = scrollY, vel = 0, mx = 0, last = 0;
   if (hover && top) top.addEventListener('pointermove', (e: any) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
   const mid = (e: any) => { const b = e.getBoundingClientRect(); return b.bottom < -300 || b.top > innerHeight + 300 ? null : Math.max(-1, Math.min(1, (b.top + b.height / 2 - innerHeight / 2) / (innerHeight * .62))); };
@@ -139,7 +142,6 @@ export function initSite(host: HTMLElement): () => void {
   const frame = (n: number) => {
     if (dead) return; const dt = last ? Math.min(n - last, 60) : 16; last = n; const y = scrollY; vel += ((y - oy) / dt - vel) * .12; oy = y; px += (tx - px) * .07; py += (ty - py) * .07;
     if (y < innerHeight * 1.2) {
-      if (ls.length) { ring(grab === null ? dt * (1 + Math.min(Math.abs(vel) * 3, 7)) : 0); [ob, of].forEach(o => { o.style.translate = `${(px * 52).toFixed(1)}px ${(py * 26).toFixed(1)}px`; }); }
       if (sun) { sun.style.translate = `${(px * -34).toFixed(1)}px ${(py * -22 + y * .14).toFixed(1)}px`; sun.style.scale = (1 + y * .0003).toFixed(4); }
       if (pic) pic.style.setProperty('margin-left', `${(px * 24).toFixed(1)}px`);
       wheel.forEach(w => w.style.setProperty('--rt', (n * .004 + y * .12).toFixed(1) % 360 + 'deg'));
