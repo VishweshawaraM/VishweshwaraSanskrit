@@ -151,6 +151,7 @@ export const BookingWidget: React.FC = () => {
           </div>))}
       </div>
       <p className="bk-hint" aria-live="polite">{picked.length === 0 ? 'Choose your first class time.' : picked.length === 1 ? 'Now choose your second class time, on a different day.' : 'Two classes a week chosen. Tap another time to change.'}</p>
+      <p className="bk-sub">Living abroad, and none of these suit your family? <a href={`${WA}?text=${encodeURIComponent('Hari Om Acharya ji, I live in (city). Which class times would suit us?')}`} target="_blank" rel="noopener"><b>Ask the Acharya for another time</b></a></p>
 
       <div className="bk-two">
         <div className="bk-sum">
