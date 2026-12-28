@@ -1,11 +1,10 @@
-import React, { useLayoutEffect as useEffect, useRef } from 'react';
+import React, { Suspense, useLayoutEffect as useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { initSite } from './site';
 import { applyContent } from './applyContent';
 import { cachedContent, loadContent } from '../lib/content';
 import { createRoot, Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { BookingWidget } from './BookingWidget';
 import { LegalBody } from './LegalBody';
 import { transliterate, transliterateKannada } from '../lib/aksharam';
 
@@ -13,6 +12,9 @@ import { transliterate, transliterateKannada } from '../lib/aksharam';
 import topHtml from './partials/top.html?raw';
 import bottomHtml from './partials/bottom.html?raw';
 const pages = import.meta.glob('./pages/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const BookingWidget = React.lazy(() => import('./BookingWidget').then(m => ({ default: m.BookingWidget })));
+const BookingLoading = <div className="bk-loading" aria-busy="true"><span /><span /><span /></div>;
 
 declare const __BUILD_ID__: string;
 const RZP_BUTTON = 'pl_TuMHNIL8VVm7oe';
@@ -84,7 +86,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     // interactive React islands inside the static page
     let bookRoot: Root | null = null;
     const bookEl = root.querySelector('#book-app');
-    if (bookEl) { bookRoot = createRoot(bookEl); bookRoot.render(<BookingWidget />); }
+    if (bookEl) { bookRoot = createRoot(bookEl); bookRoot.render(<Suspense fallback={BookingLoading}><BookingWidget /></Suspense>); }
     let legalRoot: Root | null = null;
     const legalEl = root.querySelector<HTMLElement>('#legal-app');
     if (legalEl) { legalRoot = createRoot(legalEl); legalRoot.render(<LegalBody doc={legalEl.dataset.doc || 'privacy'} />); }

@@ -696,3 +696,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   .ns-root *,.ns-root *::before,.ns-root *::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
   .js .rv,.js .rv.l,.js .rv.r{opacity:1;translate:none;scale:none;rotate:none}.js .split .wd>span{translate:none;rotate:none}.statement .w{opacity:1}.btn-k::before,.btn-wa::before{display:none}.lets{display:none}
 }
+
+/* audit, 28 Dec 2026: comfortable tap sizes, readable small print, long addresses wrap on small phones */
+.crumb a{min-height:44px;display:inline-flex;align-items:center}
+.bk-fields small{font-size:14px}.bk-seg button{min-height:46px}.bk-agree{padding:6px 0}.bk-agree input{width:24px;height:24px}
+.legal-sec p,.legal-sec li,.legal-help p,.legal-help .lnk{overflow-wrap:anywhere}
+.rv-top .glogo:first-child{margin-left:0}
+.sg-faq summary,.sg details summary{min-height:46px}

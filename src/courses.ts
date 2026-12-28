@@ -73,9 +73,9 @@ export const COURSES: Course[] = [
     audiences: [
       {
         label: 'For children',
-        title: 'Samskrita Foundation Program',
+        title: 'Samskara Pravesha',
         text: 'An 18-month course for children aged 8 to 14. Shlokas, stories and everyday words, with the same careful grammar underneath, at a pace a child enjoys.',
-        points: ['Live classes in a small batch', 'Pronunciation and Devanagari writing from day one', 'Steady progress parents can see'],
+        points: ['Live classes in a small cohort', 'Pronunciation and Devanagari writing from day one', 'Steady progress parents can see'],
       },
       {
         label: 'For adults',
@@ -113,10 +113,10 @@ export const COURSES: Course[] = [
       oneToOne('Sanskrit', ['For children and adults, any level']),
       {
         kind: 'group',
-        title: 'Group: children’s batch',
-        text: 'The Samskrita Foundation Program is taught in a live batch. Children learn together, recite together, and keep each other going.',
-        points: ['18-month course for ages 8 to 14', 'Live online classes in a batch', 'Ask me about the next batch'],
-        message: 'Hari Om Acharya ji, I would like to know about the Samskrita Foundation Program (group batch) for my child.',
+        title: 'Group: children’s cohort',
+        text: 'Samskara Pravesha is taught in a live cohort. Children learn together, recite together, and keep each other going.',
+        points: ['18-month course for ages 8 to 14', 'Live online classes in a cohort', 'Ask me about the next cohort'],
+        message: 'Hari Om Acharya ji, I would like to know about the Samskara Pravesha cohort for my child.',
       },
     ],
     meta: {
@@ -185,7 +185,7 @@ export const COURSES: Course[] = [
     devanagari: 'वेदः',
     tagline: 'Vedic chanting the traditional way, with every svara and every akshara in its place.',
     intro: [
-      'The Vedas were kept alive for thousands of years by mouth and ear, from teacher to student. That’s how I learnt Krishna Yajurveda in seven years of Gurukula study, and that’s how I teach it.',
+      'The Vedas were kept alive for thousands of years by mouth and ear, from guru to student. That’s how I learnt Krishna Yajurveda in seven years of Gurukula study, and that’s how I teach it.',
       'You hear a line, you repeat it, I correct it, and we repeat it again until it’s right. Nothing is skipped and nothing is rushed.',
     ],
     methodTitle: 'How I teach the Veda',

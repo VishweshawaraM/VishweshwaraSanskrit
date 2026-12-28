@@ -17,7 +17,7 @@ const BREADCRUMBS: Record<string, Array<{ name: string; item: string }>> = {
   ],
   '/teachings': [
     { name: 'Home', item: APP_URL + '/' },
-    { name: 'Courses', item: APP_URL + '/teachings' },
+    { name: 'Courses', item: APP_URL + '/courses' },
   ],
   '/begin': [
     { name: 'Home', item: APP_URL + '/' },
@@ -33,7 +33,7 @@ const BREADCRUMBS: Record<string, Array<{ name: string; item: string }>> = {
   ],
   ...Object.fromEntries(COURSES.map(c => [`/courses/${c.slug}`, [
     { name: 'Home', item: APP_URL + '/' },
-    { name: 'Courses', item: APP_URL + '/teachings' },
+    { name: 'Courses', item: APP_URL + '/courses' },
     { name: c.title, item: `${APP_URL}/courses/${c.slug}` },
   ]])),
 };

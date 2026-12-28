@@ -3,14 +3,14 @@
 
 import { TRACKING_ENABLED } from './config/tracking';
 
-export const PRIVACY_VERSION = '2026-11-30';
-export const PRIVACY_UPDATED = '30 November 2026';
+export const PRIVACY_VERSION = '2026-12-28';
+export const PRIVACY_UPDATED = '28 December 2026';
 export const PRIVACY_EMAIL = 'acharya@vishweshwarasanskrit.com';
 
 export interface PrivacySection { id: string; title: string; paragraphs?: string[]; points?: string[] }
 
 export const PRIVACY_INTRO =
-  'This website does not collect your personal details. There are no sign-up or enquiry forms. If you want to talk to us, you message the Acharya on WhatsApp. This notice explains what that means for your information.';
+  'This website asks for your details in one place only: the page where you book a class time. Everywhere else, if you want to talk to us, you message the Acharya on WhatsApp. This notice explains what that means for your information.';
 
 export const PRIVACY_SECTIONS: PrivacySection[] = [
   {
@@ -24,7 +24,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'website',
     title: 'This website',
     points: [
-      'The only form is on the Schedule page, where you reserve class times. It asks for the learner’s first name and age, the subject and level, a parent’s name for children, a WhatsApp number, an optional email and note, and the chosen times. We use these only to confirm the classes and tell you the Guru Dakshina, and delete them when classes end or you ask us to.',
+      'The only form is on the Schedule page, where you reserve class times. It asks for the learner’s first name and age, the subject and level, a parent’s name for children, a WhatsApp number, an optional email and note, and the chosen times. They are kept in our private Google Firebase database and sent to the Acharya by email through a mailing service, EmailJS. We use them only to confirm the classes and tell you the Guru Dakshina, and delete them when classes end or you ask us to.',
       ...(TRACKING_ENABLED
         ? ['It uses Meta’s measurement tool (the Meta Pixel) only if you tap “Accept” on the message at the bottom of the page. If you tap “No thanks”, or your browser sends a “do not track” signal, it never loads.']
         : ['It does not use advertising trackers or analytics.']),

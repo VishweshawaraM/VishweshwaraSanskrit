@@ -168,7 +168,7 @@ export const BookingWidget: React.FC = () => {
             {rolled && <p className="bk-dates">These days have no class left in {monthName(soon)}, so your classes begin in {monthName(next)}.</p>}
             <p className="bk-dates">{dates.slice(0, 14).map(prettyDate).join(' · ')}</p>
           </>) : <p className="bk-dates">Choose your two class times above, and your class dates will appear here.</p>}
-          <p className="bk-dak"><b>Guru Dakshina</b> is set by the Acharya for each learner, after a look at age and level. You will receive the amount {!ready ? '' : count === 1 ? 'for this class ' : `for these ${count} classes `}on WhatsApp{form.email ? ' and email' : ''}, and pay only after the times are confirmed.</p>
+          <p className="bk-dak"><b>Guru Dakshina</b> begins at ₹1,000 a class. The Acharya looks at the learner’s age and level and sends you the amount {!ready ? '' : count === 1 ? 'for this class ' : `for these ${count} classes `}on WhatsApp{form.email ? ' and email' : ''}. You pay only after the times are confirmed.</p>
         </div>
 
         <div className="bk-form">

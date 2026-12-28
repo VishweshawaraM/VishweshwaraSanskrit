@@ -1,7 +1,7 @@
 // Website content the Acharya edits from Admin: numbers, reviews, cohort date, prices, announcement.
 // Stored in one Firestore document (site/content). Pages fall back to their built-in text.
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from './firebase';
+// the database code is asked for only when needed, so it never holds up the first view
+const store = () => Promise.all([import('firebase/firestore'), import('./db')]);
 
 export interface Review { name: string; place: string; country: string; quote: string; source: 'Google' | 'WhatsApp' | 'Email'; hidden?: boolean }
 export interface SiteContent {
@@ -17,9 +17,9 @@ export interface SiteContent {
 export const DEFAULT_CONTENT: SiteContent = {
   numbers: { years: '7+', hours: '1,000+', countries: '5', countriesList: 'India, USA, UK, UAE, Australia' },
   reviews: [
-    { name: 'Manohar', place: 'Parent of two · Florida, USA', country: 'us', source: 'Google', quote: "He has been teaching our two children, ages 7 and 10, and we've been very impressed. He is exceptionally dedicated, patient, and genuinely cares about sharing cultural and traditional values." },
-    { name: 'Nagaraj', place: 'Parent · Abu Dhabi, UAE', country: 'ae', source: 'Google', quote: 'Your ability to break down complex mantras and shlokas into accessible yet deeply insightful explanations has fostered a sense of discipline and spiritual connection.' },
-    { name: 'K V Bharath', place: 'Parent · Bengaluru', country: 'in', source: 'Google', quote: 'Myself and my 8-year-old son are taking Mantra & Shloka classes from Guruji. I was able to understand in-depth about the Mantras and Sookthas with meaning.' },
+    { name: 'Manohar', place: 'Parent of two · Florida, USA', country: 'us', source: 'WhatsApp', quote: "He has been teaching our two children, ages 7 and 10, and we've been very impressed. He is exceptionally dedicated, patient, and genuinely cares about sharing cultural and traditional values." },
+    { name: 'Nagaraj', place: 'Parent · Abu Dhabi, UAE', country: 'ae', source: 'WhatsApp', quote: 'Your ability to break down complex mantras and shlokas into accessible yet deeply insightful explanations has fostered a sense of discipline and spiritual connection.' },
+    { name: 'K V Bharath', place: 'Parent · Bengaluru', country: 'in', source: 'WhatsApp', quote: 'Myself and my 8-year-old son are taking Mantra & Shloka classes from Guruji. I was able to understand in-depth about the Mantras and Sookthas with meaning.' },
     { name: 'Marlene', place: 'Sanskrit student · Italy', country: 'it', source: 'Google', quote: "I've really enjoyed my lessons so far. He is very kind, patient, and always willing to help. I really appreciate his gentle and respectful way of teaching. I would definitely recommend him to anyone who wants to learn Sanskrit online." },
   ],
   cohort: { name: 'Dhruva', start: '2026-12-07' },
@@ -57,6 +57,7 @@ export function cachedContent(): SiteContent {
 /** Fresh copy from the database (falls back to cache/defaults on any error). */
 export async function loadContent(): Promise<SiteContent> {
   try {
+    const [{ doc, getDoc }, { db }] = await store();
     const snap = await getDoc(doc(db, 'site', 'content'));
     memo = merge(snap.exists() ? (snap.data() as Partial<SiteContent>) : undefined);
     try { localStorage.setItem(KEY, JSON.stringify(memo)); } catch { /* ignore */ }
@@ -72,6 +73,7 @@ export async function saveContent(c: SiteContent) {
     reviews: c.reviews.map(r => ({ name: r.name.trim(), place: r.place.trim(), country: r.country, quote: r.quote.trim(), source: r.source, hidden: !!r.hidden })),
     cohort: c.cohort, aksharam: c.aksharam, announcement: c.announcement, intake: c.intake,
   };
+  const [{ doc, setDoc, serverTimestamp }, { db }] = await store();
   await setDoc(doc(db, 'site', 'content'), { ...clean, updatedAt: serverTimestamp() });
   memo = merge(clean);
   try { localStorage.setItem(KEY, JSON.stringify(memo)); } catch { /* ignore */ }

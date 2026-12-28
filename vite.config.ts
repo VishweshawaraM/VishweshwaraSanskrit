@@ -4,11 +4,13 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {prerenderPlugin} from './prerender-plugin';
 
+const buildId = Date.now().toString(36);
+
 export default defineConfig(() => {
   return {
     base: '/',
-    define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
-    plugins: [react(), tailwindcss(), prerenderPlugin()],
+    define: { __BUILD_ID__: JSON.stringify(buildId) },
+    plugins: [react(), tailwindcss(), prerenderPlugin(buildId)],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

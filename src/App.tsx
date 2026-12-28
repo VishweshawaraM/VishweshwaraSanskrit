@@ -17,25 +17,16 @@ import { NewPage } from './newsite/NewPage';
 import { track, wireClickTracking } from './lib/track';
 import { useParams } from 'react-router-dom';
 
-// Pages that use the new light design (they carry their own header and footer).
-const NEW_DESIGN_PATHS = ['/', '/about', '/courses', '/samskara-pravesha', '/one-on-one', '/testimonials', '/dakshina', '/begin', '/aksharam', '/svara-guide', '/products', '/schedule', '/privacy', '/aksharam/terms', '/terms'];
+// Every page uses the new design (with its own header and footer) except the admin and the private download page.
 const NEW_COURSES = ['sanskrit', 'bhagavad-gita', 'krishna-yajurveda', 'advaita-vedanta', 'stotras'];
-const isNewDesign = (p: string) => NEW_DESIGN_PATHS.includes(p.replace(/\/$/, '') || '/') || NEW_COURSES.some(c => p.replace(/\/$/, '') === `/courses/${c}`);
+const isNewDesign = (p: string) => !/^\/(admin|aksharam\/download-)/.test(p);
 const NewCoursePage = () => {
   const { slug = '' } = useParams();
-  return NEW_COURSES.includes(slug) ? <NewPage key={slug} name={`course-${slug}`} pageId="courses" /> : <CourseView />;
+  return NEW_COURSES.includes(slug) ? <NewPage key={slug} name={`course-${slug}`} pageId="courses" /> : <NewPage name="not-found" pageId="none" />;
 };
 
-const HomeView = React.lazy(() => import('./views/HomeView').then(module => ({ default: module.HomeView })));
-const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({ default: module.AboutView })));
-const DakshinaView = React.lazy(() => import('./views/DakshinaView').then(module => ({ default: module.DakshinaView })));
-const TestimonialsView = React.lazy(() => import('./views/TestimonialsView').then(module => ({ default: module.TestimonialsView })));
 const ProtectedAdminRoute = React.lazy(() => import('./components/ProtectedAdminRoute').then(module => ({ default: module.ProtectedAdminRoute })));
-const NotFoundView = React.lazy(() => import('./views/NotFoundView').then(module => ({ default: module.NotFoundView })));
-const BeginView = React.lazy(() => import('./views/BeginView').then(module => ({ default: module.BeginView })));
-const AksharamView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamView })));
 const AksharamDownloadView = React.lazy(() => import('./views/AksharamView').then(module => ({ default: module.AksharamDownloadView })));
-const CourseView = React.lazy(() => import('./views/CourseView').then(module => ({ default: module.CourseView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 
 const ScrollToTop = () => {
@@ -143,7 +134,7 @@ const AppContent = () => {
                 <Route path="/schedule" element={<NewPage name="book" pageId="book" />} />
                 <Route path="/book" element={<Navigate to="/schedule" replace />} />
                 <Route path="/admin" element={<ProtectedAdminRoute><AdminView onViewChange={handleViewChange} /></ProtectedAdminRoute>} />
-                <Route path="*" element={<NotFoundView />} />
+                <Route path="*" element={<NewPage name="not-found" pageId="none" />} />
               </Routes>
             </Suspense>
             {showStandardChrome && (

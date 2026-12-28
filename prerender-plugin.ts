@@ -3,14 +3,14 @@ import path from 'path';
 import type { Plugin } from 'vite';
 import { PAGE_META } from './src/utils/seoData';
 import { COURSES, ACHARYA_NAME, whatsappLink } from './src/courses';
-import { SP, SP_FREE_CLASSES, SP_GAINS, SP_HOW, SP_FAQ } from './src/samskaraPravesha';
+import { SP, SP_GAINS, SP_HOW, SP_FAQ } from './src/samskaraPravesha';
 import { OO, OO_STAGES, OO_OUTCOMES, OO_HOW, OO_FAQ, OO_SHLOKAS, OO_MILESTONES } from './src/oneOnOne';
 import { AK, AK_FEATURES, AK_STEPS, AK_FAQ } from './src/aksharam';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from './src/privacy';
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from './src/aksharamTerms';
 import { CLASS_TERMS_INTRO, CLASS_TERMS_SECTIONS, CLASS_TERMS_UPDATED } from './src/classTerms';
 import { ABOUT_STORY, ABOUT_STUDIES, ABOUT_DEGREES, ABOUT_FAQ } from './src/aboutContent';
-import { SUBJECTS_ITEMS, STATS_ITEMS, CREDENTIALS_ITEMS, TESTIMONIALS_ITEMS, TIMELINE_ITEMS, FAQ_ITEMS } from './src/data';
+import { STATS_ITEMS, CREDENTIALS_ITEMS, TESTIMONIALS_ITEMS, TIMELINE_ITEMS, FAQ_ITEMS } from './src/data';
 
 /**
  * Static page shells for crawlers.
@@ -45,10 +45,8 @@ const faq = (count?: number) =>
   FAQ_ITEMS.slice(0, count).map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
 
 const subjects = () =>
-  SUBJECTS_ITEMS.map(s =>
-    `<h3>${esc(s.title)} (${esc(s.devanagari)})</h3><p>${esc(s.description)}</p>` +
-    `<p>${esc(s.duration)} · ${esc(s.frequency)}</p>` +
-    `<ul>${s.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
+  COURSES.map(c =>
+    `<h3><a href="/courses/${c.slug}">${esc(c.title)}</a> (${esc(c.devanagari)})</h3><p>${esc(c.meta.description)}</p>`
   ).join('');
 
 const credentials = () =>
@@ -171,11 +169,10 @@ const ROUTES: Route[] = [
   },
   {
     path: '/dakshina', file: 'dakshina.html',
-    h1: 'Guru Dakshina: the tradition of self-determined offering',
+    h1: 'Guru Dakshina: an offering, not a fee',
     body: () =>
       `<p>${esc(PAGE_META['/dakshina'].description)}</p>` +
-      '<p>Lineage wisdom cannot be packaged as a commercial commodity. Classes are offered without upfront commercial fees, ' +
-      'continuing the ancient tradition of self-determined, capability-based Guru Dakshina.</p>' + faq(4),
+      '<p>In the Gurukula, learning is not a product. The Guru Dakshina is an offering that supports the Acharya and honours the knowledge. One-to-one classes begin at ₹1,000 a class; for the children’s cohort the Acharya shares it personally on WhatsApp.</p>' + faq(4),
   },
   {
     path: '/begin', file: 'begin.html',
@@ -220,12 +217,12 @@ const ROUTES: Route[] = [
     path: '/samskara-pravesha', file: 'samskara-pravesha.html',
     h1: `${SP.name}: Sanskrit for children aged ${SP.ages}`,
     body: () =>
-      `<p lang="kn">${esc(SP.kannadaLine)}</p><p>${esc(SP.name)} is an 18-month live online Sanskrit programme for children aged 8 to 14, taught in Kannada and English, led by Acharya Vishweshwara M of Bengaluru. The first batch, the Dhruva cohort, is enrolling now.</p><p>${esc(PAGE_META['/samskara-pravesha'].description)}</p>` +
-      `<p>${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months. ${esc(SP.breakNote)}</p>` +
+      `<p lang="kn">${esc(SP.kannadaLine)}</p><p>${esc(SP.name)} is an 18-month live online Sanskrit programme for children aged 8 to 14, taught in Kannada and English, led by Acharya Vishweshwara M of Bengaluru. The first cohort, the Dhruva cohort, is enrolling now.</p>` +
+      `<p>${esc(SP.start)} · ${esc(SP.schedule)} · ${SP.levels} levels × ${SP.sessionsPerLevel} classes · ${SP.months} months.</p>` +
       '<h2>What will my child gain?</h2>' + SP_GAINS.map(g => `<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`).join('') +
       '<h2>How do the live classes run?</h2>' + SP_HOW.map(h => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join('') +
       '<h2>What is the Guru Dakshina?</h2><p>The Acharya shares it personally on WhatsApp, with the plan that suits your family.</p>' +
-      '<h2>Refunds</h2><p>You receive a full refund if you ask before the first class begins. Once classes have begun, fees are not refundable.</p>' +
+      '<h2>Refunds</h2><p>You receive a full refund if you ask before the first class begins. Once classes have begun, the Guru Dakshina is not refunded.</p>' +
       '<h2>Questions parents ask</h2>' + SP_FAQ.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(''),
     schema: () => [
       {
@@ -262,7 +259,7 @@ const ROUTES: Route[] = [
   {
     path: '/svara-guide', file: 'svara-guide.html',
     h1: 'Svara Guide: Vedic svaras in colour',
-    body: () => `<p>${esc(PAGE_META['/svara-guide'].description)}</p><p>Single volume from ₹199, Mobile Set ₹899, Complete Set with printing ₹999. <a href="https://rzp.io/rzp/zkXj3bd">Buy</a>.</p>`,
+    body: () => `<p>${esc(PAGE_META['/svara-guide'].description)}</p><p>Basic, one volume, from ₹199. Standard, all four volumes, ₹899. Premium, with printing, ₹999. <a href="https://rzp.io/rzp/zkXj3bd">Buy</a>.</p>`,
     schema: () => [breadcrumbs([['Home', '/'], ['Svara Guide', '/svara-guide']])],
   },
   {
@@ -311,10 +308,11 @@ const ROUTES: Route[] = [
 const setMeta = (html: string, attr: 'name' | 'property', name: string, value: string) =>
   html.replace(new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`), (_m, a, b) => a + esc(value) + b);
 
-function render(template: string, route: Route): string {
+function render(template: string, route: Route, buildId: string): string {
   const meta = PAGE_META[route.path];
   const url = SITE + route.path;
   let html = template;
+
   html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(meta.title)}</title>`);
   html = setMeta(html, 'name', 'title', meta.title);
   html = setMeta(html, 'name', 'description', meta.description);
@@ -334,14 +332,17 @@ function render(template: string, route: Route): string {
     html = html.replace('</head>', () => `    <script type="application/ld+json">${ld}</script>\n  </head>`);
   }
 
+  // the design's stylesheet is asked for at once, together with the app, instead of after it
+  html = html.replace('</head>', () => `    <link rel="preload" as="style" href="/new/site.css?v=${buildId}" />\n  </head>`);
+
   const shell =
-    '<style>#prerender{max-width:860px;margin:0 auto;padding:96px 20px 48px;line-height:1.65;color:#FAF6EE}' +
-    '#prerender a{color:#E0A32E}#prerender h1,#prerender h2,#prerender h3{font-weight:500;line-height:1.25}</style>' +
+    '<style>#prerender{max-width:860px;margin:0 auto;padding:96px 20px 48px;line-height:1.65;color:#11100E;background:#EDECE8}' +
+    '#prerender a{color:#A83E00}#prerender h1,#prerender h2,#prerender h3{font-weight:500;line-height:1.25}</style>' +
     `<main id="prerender">${nav}<h1>${esc(route.h1)}</h1>${route.body()}</main>`;
   return html.replace('<div id="root"></div>', () => `<div id="root">${shell}</div>`);
 }
 
-export function prerenderPlugin(): Plugin {
+export function prerenderPlugin(buildId: string): Plugin {
   let outDir = 'dist';
   return {
     name: 'vishweshwara-prerender',
@@ -361,7 +362,7 @@ export function prerenderPlugin(): Plugin {
         for (const route of ROUTES) {
           const file = path.join(outDir, route.file);
           fs.mkdirSync(path.dirname(file), { recursive: true });
-          fs.writeFileSync(file, render(template, route));
+          fs.writeFileSync(file, render(template, route, buildId));
         }
         console.log(`[prerender] wrote ${ROUTES.length} static page shells`);
       } catch (err) {

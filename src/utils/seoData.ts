@@ -23,19 +23,19 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/dakshina': {
     title: 'Guru Dakshina | Vishweshwara Sanskrit',
-    description: 'The ancient tradition of Guru Dakshina — a self-determined offering in gratitude for authentic knowledge. Learn how this sacred practice works at Vishweshwara Sanskrit.',
+    description: 'Guru Dakshina is the student’s offering to the Acharya in gratitude for what is learnt. How it works at Vishweshwara Sanskrit, and how to offer it securely online.',
   },
   '/testimonials': {
     title: 'Student Testimonials | Vishweshwara Sanskrit',
     description: 'Read what students from India, USA, Australia, UAE, UK and more say about learning Sanskrit and Vedanta with Acharya Vishweshwara M.',
   },
   '/begin': {
-    title: 'Book a Free Sanskrit Class Consultation | Vishweshwara Sanskrit',
-    description: 'Request a free consultation for online Sanskrit, Bhagavad Gita or Vedic chanting classes. Students join live from India, the USA, UK, Australia and the UAE.',
+    title: 'Begin: Talk to the Sanskrit Acharya | Vishweshwara Sanskrit',
+    description: 'Begin with a short conversation on WhatsApp, or book a one-to-one class time: Sanskrit, Bhagavad Gita, Veda chanting, Vedanta and stotras, live from anywhere.',
   },
   '/samskara-pravesha': {
     title: 'Kids’ Sanskrit in Kannada & English | Vishweshwara Sanskrit',
-    description: 'Samskrita Samskara Pravesha: 18-month live Sanskrit for children 8–14, with Gita and value shlokas, in Kannada and English. Begin with a short conversation with the Acharya.',
+    description: 'Samskrita Samskara Pravesha: 18-month live Sanskrit for children 8–14, with Gita and value shlokas, in Kannada and English. The Dhruva cohort is enrolling now.',
   },
   '/one-on-one': {
     title: 'One-to-One Sanskrit, Veda & Gita for Your Child | Vishweshwara',
@@ -47,11 +47,11 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/svara-guide': {
     title: 'Svara Guide: Vedic Svaras in Colour | Vishweshwara Sanskrit',
-    description: 'Every Vedic svara marked in colour, Krishna Yajurveda Gurumukha tradition: Gayatri, Shanti mantras, Suktas, Shikshavalli and more, in Devanagari, Kannada and English. From ₹199.',
+    description: 'Every Vedic svara marked in colour: Gayatri, Shanti mantras, Suktas, Rudra, Chamaka and more, in Devanagari, Kannada and English. Free samples. From ₹199.',
   },
   '/aksharam': {
     title: 'Aksharam IME: Sanskrit & Kannada Keyboard for Mac | Vishweshwara Sanskrit',
-    description: 'Type Sanskrit and Kannada on your Mac the way you say it: saMskRitam → संस्कृतम्, kannaDa → ಕನ್ನಡ. Baraha-style keys, Vedic svaras. Free 7-day trial, then ₹99 once.',
+    description: 'Type Sanskrit and Kannada on your Mac the way you say it: saMskRitam → संस्कृतम्, kannaDa → ಕನ್ನಡ. Baraha-style keys, Vedic svaras. Free 7-day trial, then passes from ₹99.',
     image: '/aksharam-ime/aksharam-icon.png',
   },
   '/aksharam/download-e21259fdf0': {
@@ -60,7 +60,7 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/aksharam/terms': {
     title: 'Aksharam IME: Terms, Licence & Refunds | Vishweshwara Sanskrit',
-    description: 'What you get for ₹99, the personal licence for up to 2 Macs, the 7-day free trial and the 7-day refund if Aksharam does not work on your Mac.',
+    description: 'What an Aksharam pass gives you, the personal licence for up to 2 Macs, the 7-day free trial and the 7-day refund if Aksharam does not work on your Mac.',
   },
   '/terms': {
     title: 'Terms, Guru Dakshina and Refunds for Classes | Vishweshwara Sanskrit',
@@ -68,7 +68,7 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
   },
   '/privacy': {
     title: 'Privacy Notice | Vishweshwara Sanskrit',
-    description: 'This website collects no personal details. How WhatsApp enquiries, payments and children’s information are handled, and how to ask for deletion.',
+    description: 'What this website collects when you book a class time, how WhatsApp enquiries, payments and children’s information are handled, and how to ask for deletion.',
   },
   ...Object.fromEntries(COURSES.map(c => [`/courses/${c.slug}`, c.meta])),
   '/admin': {

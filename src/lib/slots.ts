@@ -5,7 +5,7 @@ import {
   collection, doc, onSnapshot, writeBatch, serverTimestamp, getDocs, query, orderBy,
   setDoc, deleteDoc, updateDoc, Timestamp,
 } from 'firebase/firestore';
-import { db } from './firebase';
+import { db } from './db';
 
 export type SlotStatus = 'open' | 'booked' | 'blocked';
 export interface Slot {

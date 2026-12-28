@@ -1,8 +1,9 @@
 // Anonymous, first-party visit tracker (Firestore 'visits').
 // No names, numbers, emails or IP addresses: only the page, where the visit came from,
 // device type, language, time zone, a random per-visit id and a few key clicks.
-import { addDoc, collection, serverTimestamp, getDocs, query, where, orderBy, limit, Timestamp } from 'firebase/firestore';
-import { db } from './firebase';
+import type { Timestamp } from 'firebase/firestore';
+
+const store = () => Promise.all([import('firebase/firestore'), import('./db')]); // loaded when first needed
 
 export type TrackEvent = 'view' | 'whatsapp' | 'pay' | 'reserve' | 'download' | 'pass';
 export interface Visit { id: string; e: TrackEvent; p: string; r: string; src: string; dev: string; tz: string; lang: string; s: string; nv: boolean; at?: Timestamp }
@@ -50,11 +51,12 @@ export function track(e: TrackEvent, page = location.pathname) {
   if (firstSrc === null) firstSrc = source();
   if (isNewVisitor === null) isNewVisitor = isNew();
   const dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : /iPad|Tablet/i.test(navigator.userAgent) ? 'tablet' : 'computer';
-  addDoc(collection(db, 'visits'), {
+  const visit = {
     e, p: page.slice(0, 80), r: firstSrc, src: firstSrc, dev,
     tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40),
-    lang: (navigator.language || '').slice(0, 10), s: session(), nv: isNewVisitor, at: serverTimestamp(),
-  }).catch(() => { /* never disturb the visitor */ });
+    lang: (navigator.language || '').slice(0, 10), s: session(), nv: isNewVisitor,
+  };
+  store().then(([{ addDoc, collection, serverTimestamp }, { db }]) => addDoc(collection(db, 'visits'), { ...visit, at: serverTimestamp() })).catch(() => { /* never disturb the visitor */ });
 }
 
 let wired = false;
@@ -74,6 +76,7 @@ export function wireClickTracking() {
 
 // ---------- admin ----------
 export async function loadVisits(days: number): Promise<Visit[]> {
+  const [{ Timestamp, getDocs, query, collection, where, orderBy, limit }, { db }] = await store();
   const since = Timestamp.fromDate(new Date(Date.now() - days * 864e5));
   const s = await getDocs(query(collection(db, 'visits'), where('at', '>=', since), orderBy('at', 'desc'), limit(8000)));
   return s.docs.map(d => ({ id: d.id, ...(d.data() as Omit<Visit, 'id'>) }));

@@ -46,7 +46,7 @@ export const SP_GAINS = [
 export const SP_HOW = [
   { title: 'Live with the Acharyas', text: 'Every class is live. Children speak, chant and get corrected in the moment.' },
   { title: 'Kannada and English', text: 'Explanations in Kannada and English, so every child understands, whatever their school medium.' },
-  { title: 'A small batch', text: 'A small group, so every child is heard and corrected in every class.' },
+  { title: 'A small cohort', text: 'A small group of at most 15 children, so every child is heard and corrected in every class.' },
   { title: 'Twice a week', text: 'Mondays and Fridays, 6 to 7 PM IST. Short, regular classes build a real habit.' },
 ];
 
@@ -84,6 +84,5 @@ export const SP_FAQ = [
   { question: 'Which language are classes taught in?', answer: 'Sanskrit is taught with explanations in Kannada and English, so children from Kannada-medium and English-medium schools are equally comfortable.' },
   { question: 'How long is the programme?', answer: 'Six levels of 24 live classes each: 144 classes over about 18 months. Each level takes about three months, and you can decide level by level.' },
   { question: 'What does a child need for class?', answer: 'A laptop or tablet with a stable internet connection, a notebook and a pencil. A quiet corner at home helps a lot.' },
-  { question: 'What are “Founding Shishyas”?', answer: 'The first 15 children to join, the Dhruva cohort. Their per-level Guru Dakshina stays fixed for all six levels, with no increase later, and they receive a Founding Batch certificate at the end of Level 1.' },
-  { question: 'Why is the first batch called the Dhruva cohort?', answer: 'Every batch is named after a young hero from our tradition and keeps that name for all 18 months. Dhruva was a boy who sat steady until he reached his goal and became the Pole Star, the star that never moves. We hope our first batch learns with the same steadiness.' },
+  { question: 'Why is the first cohort called the Dhruva cohort?', answer: 'Every cohort is named after a young hero from our tradition and keeps that name for all 18 months. Dhruva was a boy who sat steady until he reached his goal and became the Pole Star, the star that never moves. We hope our first cohort learns with the same steadiness.' },
 ];

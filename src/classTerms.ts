@@ -2,8 +2,8 @@
 // Shared by the /terms page. Update the date and version when the meaning changes.
 import { PRIVACY_EMAIL } from './privacy';
 
-export const CLASS_TERMS_VERSION = '2026-11-30';
-export const CLASS_TERMS_UPDATED = '30 November 2026';
+export const CLASS_TERMS_VERSION = '2026-12-28';
+export const CLASS_TERMS_UPDATED = '28 December 2026';
 
 export interface ClassTermsSection { id: string; title: string; paragraphs?: string[]; points?: string[] }
 
@@ -31,8 +31,8 @@ export const CLASS_TERMS_SECTIONS: ClassTermsSection[] = [
     title: 'Guru Dakshina',
     points: [
       'Guru Dakshina is offered before classes begin, through Razorpay or as arranged with the Acharya on WhatsApp.',
-      'For the children\'s cohort, the Guru Dakshina for each option is shown on the website.',
-      'For one-to-one learning, the Acharya sets the Guru Dakshina with each learner by age, level and the time needed, and shares it personally.',
+      'For the children\'s cohort, the Acharya shares the Guru Dakshina personally on WhatsApp before you decide.',
+      'For one-to-one learning, the Guru Dakshina is shown on the one-to-one page and begins at ₹1,000 a class. The Acharya confirms the amount for your learner on WhatsApp before you pay.',
     ],
   },
   {

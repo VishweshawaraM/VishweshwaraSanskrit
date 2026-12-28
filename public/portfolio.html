@@ -478,7 +478,7 @@ footer .dev{font-size:22px;color:var(--ground)}
   <div><span class="eb">Right now</span><h2>Where I <em class="k">am</em> today.</h2><div class="clock" id="clock">--:--<small>in Bengaluru, India</small></div></div>
   <div>
     <div class="nowi"><i></i><div><b>Teaching learners in five countries</b><span>One-to-one classes for children and adults in India, the USA, the UK, the UAE and Australia.</span></div></div>
-    <div class="nowi"><i></i><div><b>Samskrita Foundation Program</b><span>An 18-month live Sanskrit programme for children aged 8 to 14; the first cohort, Dhruva, begins in December 2026.</span></div></div>
+    <div class="nowi"><i></i><div><b>Samskara Pravesha</b><span>An 18-month live Sanskrit programme for children aged 8 to 14; the first cohort, Dhruva, is enrolling now.</span></div></div>
     <div class="nowi"><i></i><div><b>Building Pragna, Aksharam and a Vedānta course</b><span>Software and digital courses for learning the śāstras well.</span></div></div>
     
     
@@ -548,7 +548,7 @@ const ST=[
  {y:'2024–25',t:'First students, first research',d:'Taught more than twenty students inside the Gurukula, and worked as research and editorial assistant at Veda Vijnana Shodha Samsthanam.'},
  {y:'M.A.',t:'Acharya (M.A.)',d:'The traditional master’s degree.'},
  {y:'2025→',t:'Vishweshwara Sanskrit',d:'An online Gurukula with live classes for children and adults in India, the USA, the UK, the UAE and Australia. More than 1,000 hours taught.'},
- {y:'Now',t:'Teaching, building, serving',d:'The Samskrita Foundation Program, Pragna and Aksharam.'}
+ {y:'Now',t:'Teaching, building, serving',d:'Samskara Pravesha, Pragna and Aksharam.'}
 ];
 const N=ST.length,journey=$('#journey'),jtrack=$('#jtrack');
 jtrack.insertAdjacentHTML('beforeend',ST.map((s,i)=>`<article class="jp"><span class="ghost" aria-hidden="true">${esc(s.y)}</span><span class="num">${String(i+1).padStart(2,'0')}</span><div class="clip"><span class="yr rl">${esc(s.y)}</span></div><div class="clip"><h3 class="rl">${esc(s.t)}</h3></div><div class="rl">${s.d?`<p>${esc(s.d)}</p>`:''}${s.l?`<ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s.todo?``:''}</div></article>`).join(''));

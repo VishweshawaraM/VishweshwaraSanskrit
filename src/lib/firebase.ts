@@ -1,14 +1,8 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, Timestamp, deleteDoc, doc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, orderBy, serverTimestamp, Timestamp, deleteDoc, doc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import { app, db } from './db';
 
-const app = initializeApp(firebaseConfig);
-// DATABASE FIX: this Firebase project has ONE Firestore database, named below
-// (created by AI Studio). There is no "(default)" database, so getFirestore(app)
-// pointed at a database that does not exist and every lead save/read failed.
-const FIRESTORE_DATABASE_ID = 'ai-studio-vishweshwarasans-efdc7654-2f2a-425c-adc3-80166c75f625';
-export const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+export { db };
 export const auth = getAuth(app);
 
 export interface Lead {

@@ -3,8 +3,8 @@
 import { AK } from './aksharam';
 import { PRIVACY_EMAIL } from './privacy';
 
-export const TERMS_VERSION = '2026-11-17';
-export const TERMS_UPDATED = '17 November 2026';
+export const TERMS_VERSION = '2026-12-28';
+export const TERMS_UPDATED = '28 December 2026';
 export const TERMS_WHATSAPP = '+91 94826 98612';
 
 export interface TermsSection { id: string; title: string; paragraphs?: string[]; points?: string[] }
@@ -25,7 +25,8 @@ export const TERMS_SECTIONS: TermsSection[] = [
     title: 'What you buy',
     points: [
       `A licence to use ${AK.name}: the Sanskrit (Devanagari) and Kannada keyboards for Mac. It needs ${AK.requirements}.`,
-      `Price: ₹${AK.price}, paid once. There is no subscription and no renewal.`,
+      'Passes for Mac: 1 month ₹99, 3 months ₹299 or 5 years ₹999. The All devices pass is ₹1,499 for 5 years. Each pass is paid once and never renews by itself.',
+      'If you bought the earlier ₹99 lifetime licence, it stays lifetime.',
       'Payment is made on Razorpay’s secure page (UPI, card or net banking). We never see your card, UPI or bank details.',
       'The price shown at checkout is the final price you pay.',
     ],
@@ -51,8 +52,8 @@ export const TERMS_SECTIONS: TermsSection[] = [
     title: 'Your licence',
     points: [
       'You get a personal licence to use Aksharam IME on up to 2 Macs that you own or use.',
-      '“Lifetime licence” means your licence has no expiry date and needs no further payment. It works on your Macs for as long as their macOS version supports it. We will try to keep Aksharam working on new macOS versions, but we cannot promise that every future macOS will support it.',
-      'Updates to version 1 of Aksharam IME are free for licence holders.',
+      'A pass works until its last day. The earlier “lifetime licence” has no expiry date and needs no further payment. Both work on your Macs for as long as their macOS version supports it. We will try to keep Aksharam working on new macOS versions, but we cannot promise that every future macOS will support it.',
+      'Updates to version 1 of Aksharam IME are free while your pass is active, and free for lifetime licence holders.',
       'The software is licensed to you, not sold. All rights stay with Vishweshwara M.',
       'Please do not share your licence key or the installer, resell them, or copy, change or take apart the software. A key that is shared publicly may be blocked from activating on more Macs.',
       'Changed your Mac? Message us and we will move your licence.',

@@ -91,58 +91,12 @@ export const SUBJECTS_ITEMS: SubjectItem[] = [
   }
 ];
 
+// Only what each person agreed to show, and never a child's name: this file is public.
 export const TESTIMONIALS_ITEMS: TestimonialItem[] = [
-  {
-    id: 'g1',
-    name: 'Marlene',
-    role: 'Sanskrit and Vedic chanting student',
-    location: 'Online student',
-    flag: '',
-    content: "I've really enjoyed my lessons so far. He is very kind, patient, and always willing to help. I really appreciate his gentle and respectful way of teaching. The lessons are very enjoyable, and I always feel comfortable asking questions or asking him to explain something again. What I appreciate most is his genuine passion for knowledge and teaching. This makes the lessons even more interesting and inspiring. I'm very happy with the lessons and grateful to have found such a kind and dedicated teacher. I would definitely recommend him to anyone who wants to learn Sanskrit online in a patient and supportive environment.",
-    subject: 'Samskrita',
-    featured: true,
-    source: 'google'
-  },
-  {
-    id: '1',
-    name: 'Nagaraj',
-    role: 'Parent of Agastheswara Sharma',
-    location: 'Abu Dhabi, UAE',
-    flag: '🇦🇪',
-    content: 'Deepest gratitude for the exceptional guidance provided to my son Agastheswara in learning the sacred Vedas. From the first session, it was evident that your profound knowledge and passionate teaching style ignited a genuine spark of curiosity and devotion in him. Your ability to break down complex mantras and shlokas into accessible yet deeply insightful explanations has fostered a sense of discipline and spiritual connection that permeates his daily life.',
-    subject: 'Veda',
-    featured: true
-  },
-  {
-    id: '2',
-    name: 'Manohar',
-    role: 'Parent of Children (Ages 7 & 10)',
-    location: 'Florida, USA',
-    flag: '🇺🇸',
-    content: "Vishweshwara is a wonderful Samskrutam teacher. Over the past three months, he has been teaching our two children, ages 7 and 10, and we've been very impressed. He is exceptionally dedicated, patient, and genuinely cares about sharing cultural and traditional values. As an honest and earnest student of the Vedic heritage, his passion shines through, and he's excellent at tailoring his style to each child's needs.",
-    subject: 'Samskrita',
-    featured: true
-  },
-  {
-    id: '3',
-    name: 'K V BHARATH',
-    role: 'Corporate Professional & Parent of Avyukta (8)',
-    location: 'Yashwanthpur, Bengaluru',
-    flag: '🇮🇳',
-    content: 'Myself and my 8-year-old son Avyukta are taking Mantra & Shloka classes from Guruji. I was able to understand in-depth about the Mantras and Sookthas with meaning. This is not only a new learning but also a great value addition coming out of corporate life pressure, especially with the personal attention given to each person by Guruji.',
-    subject: 'Stotra',
-    featured: true
-  },
-  {
-    id: 'g2',
-    name: 'Srujan Dudda',
-    role: 'Sanskrit student',
-    location: 'Online student',
-    flag: '',
-    content: 'I like the class because I am learning a lot and improving very well.',
-    subject: 'Samskrita',
-    source: 'google'
-  }
+  { id: 'g1', name: 'Marlene', role: 'Sanskrit student', location: 'Italy', flag: '', subject: 'Samskrita', featured: true, source: 'google', content: "I've really enjoyed my lessons so far. He is very kind, patient, and always willing to help. I really appreciate his gentle and respectful way of teaching. I would definitely recommend him to anyone who wants to learn Sanskrit online." },
+  { id: '1', name: 'Nagaraj', role: 'Parent', location: 'Abu Dhabi, UAE', flag: '', subject: 'Veda', featured: true, content: 'Your ability to break down complex mantras and shlokas into accessible yet deeply insightful explanations has fostered a sense of discipline and spiritual connection.' },
+  { id: '2', name: 'Manohar', role: 'Parent of two', location: 'Florida, USA', flag: '', subject: 'Samskrita', featured: true, content: "He has been teaching our two children, ages 7 and 10, and we've been very impressed. He is exceptionally dedicated, patient, and genuinely cares about sharing cultural and traditional values." },
+  { id: '3', name: 'K V Bharath', role: 'Parent', location: 'Bengaluru', flag: '', subject: 'Stotra', featured: true, content: 'Myself and my 8-year-old son are taking Mantra & Shloka classes from Guruji. I was able to understand in-depth about the Mantras and Sookthas with meaning.' },
 ];
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
@@ -187,7 +141,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: 'faq1',
     question: 'What is Guru Dakshina, and how does it work here?',
-    answer: 'Guru Dakshina is an ancient, sacred tradition. Instead of commercial, upfront fees, students make a self-determined offering (Dakshina) that honors the knowledge received and supports the Acharya’s livelihood. We do not turn away earnest seekers due to financial constraints.'
+    answer: 'Guru Dakshina is the student’s offering to the Acharya in gratitude for what is learnt. One-to-one Sanskrit is ₹1,000 a class (₹8,000 a month for 8 live classes); Sanskrit, shlokas and the Bhagavad Gita together is ₹1,500 a class. For the children’s cohort and other blends, the Acharya shares it personally on WhatsApp. It is refunded in full if you cancel before the first class.'
   },
   {
     id: 'faq2',
@@ -202,12 +156,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: 'faq4',
     question: 'What is the schedule and time commitment?',
-    answer: 'Most courses run 1 to 2 sessions per week, with each session lasting 60 minutes. We support slots for multiple global timezones, including India (IST), North America (EST/PST), and Europe (CET).'
-  },
-  {
-    id: 'faq5',
-    question: 'Do you offer certificates upon completion?',
-    answer: 'While our primary goal is transformation and genuine knowledge transmission rather than paper credentials, we can provide institutional certificates verifying your hours of traditional shastra study.'
+    answer: 'One-to-one classes are twice a week, 60 minutes each, at times fixed together with your family. The children’s cohort meets on Mondays and Fridays, 6 to 7 PM IST.'
   },
   {
     id: 'faq6',
@@ -217,7 +166,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: 'faq7',
     question: "Can children learn Sanskrit online?",
-    answer: "Yes. The Samskrita Foundation Program teaches children aged 8 to 14 in a small live online group, Monday and Friday, 6 to 7 PM IST. Children also learn shlokas and correct pronunciation in one-to-one classes."
+    answer: "Yes. The Samskara Pravesha programme teaches children aged 8 to 14 in a small live online group, Monday and Friday, 6 to 7 PM IST. Children also learn shlokas and correct pronunciation in one-to-one classes."
   },
   {
     id: 'faq8',

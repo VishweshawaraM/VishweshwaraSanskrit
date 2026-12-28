@@ -24,8 +24,8 @@ export const FLAGS: Record<string, string> = {
 
 export function reviewHTML(r: Review, i: number) {
   const src = r.source === 'Google' ? `<span class="glogo" title="Google review">${G}<span>Google</span></span>`
-    : r.source === 'WhatsApp' ? `<span class="glogo" title="Message on WhatsApp">${WA}<span>WhatsApp</span></span>` : '';
-  return `<figure class="review rv d${i % 3}"><div class="rv-top"><span class="stars" aria-label="5 stars">★★★★★</span>${src}</div>` +
+    : r.source === 'WhatsApp' ? `<span class="glogo" title="Message on WhatsApp">${WA}<span>Message on WhatsApp</span></span>` : '';
+  return `<figure class="review rv d${i % 3}"><div class="rv-top">${r.source === 'Google' ? '<span class="stars" role="img" aria-label="5 stars">★★★★★</span>' : ''}${src}</div>` +
     `<blockquote>“${esc(r.quote)}”</blockquote><figcaption><span class="av av-empty">${AV}</span><div><b>${esc(r.name)} ${FLAGS[r.country] || ''}</b><span>${esc(r.place)}</span></div></figcaption></figure>`;
 }
 
