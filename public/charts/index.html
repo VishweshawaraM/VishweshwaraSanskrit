@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanskrit Picture Charts | Vishweshwara Sanskrit</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Tiro";src:url(fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format("woff2")}
+:root{color-scheme:light;--ivory:#F5F0E6;--card:#FDFAF3;--ink:#161411;--stone:#6E665B;--kesari:#C9621C;--line:#E2D8C6;--gm:#1D4F91;--gmt:#DCE7F5;--gf:#B8246B;--gft:#F9DDE9;--gn:#6B4E00;--gnt:#FBDD6B;--dev:"Tiro","Tiro Devanagari Sanskrit",serif;--sh:0 2px 4px rgba(84,48,18,.07),0 12px 24px -12px rgba(84,48,18,.3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kesari);outline-offset:2px}
+.w{max-width:1280px;margin:0 auto;padding-inline:20px}
+.pic{display:block;aspect-ratio:8/7;background-repeat:no-repeat}
+.m{--g:var(--gm);--t:var(--gmt)}.f{--g:var(--gf);--t:var(--gft)}.n{--g:var(--gn);--t:var(--gnt)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:18px 0 6px}header .w{display:flex;align-items:center;gap:14px}header img{width:46px;height:46px;border-radius:12px}
+header b{font:400 21px/1.35 var(--dev);display:block}header span{color:var(--stone);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--ivory);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:1px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav button{flex:none;display:flex;align-items:center;gap:5px;height:48px;padding:0 11px 0 6px;border:0;border-radius:24px;background:none;font-weight:600;font-size:14.5px}
+nav .pic{width:35px}nav .lk{opacity:.62}nav .lk::after{content:"";width:11px;height:14px;background:currentColor;margin-left:1px;-webkit-mask:var(--lk) center/contain no-repeat;mask:var(--lk) center/contain no-repeat;--lk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 14'%3E%3Cpath d='M2 6V4a3.5 3.5 0 0 1 7 0v2h.6c.8 0 1.4.6 1.4 1.4v5.2c0 .8-.6 1.4-1.4 1.4H1.4C.6 14 0 13.4 0 12.6V7.400C0 6.600.6 6 1.400 6zm1.600 0h3.800V4a1.900 1.900 0 0 0-3.800 0z'/%3E%3C/svg%3E")}nav button:hover{background:#EDE5D5}nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:var(--ink);color:var(--ivory)}
+</style>
+<header><div class="w"><a href="/picture-charts" aria-label="About the picture charts"><img src="icon.png" alt=""></a><div><b lang="sa">संस्कृत संस्कार प्रवेशः</b><span>Sanskrit picture charts</span></div></div></header>
+<nav aria-label="Charts"><div class="w" id="tabs"></div></nav>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;padding-block:30px 20px}
+h1{margin:0;font:400 clamp(38px,6vw,60px)/1.3 var(--dev);-webkit-text-stroke:.6px currentColor}
+h1+p{margin:0;color:var(--stone)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.ctl [data-g]{font:400 18px/1 var(--dev);padding-top:5px;background:var(--t);border-color:transparent;color:var(--g)}.ctl [data-g][aria-pressed=true]{box-shadow:0 0 0 2.5px var(--g)}
+#hide[aria-pressed=true]{background:var(--kesari);border-color:var(--kesari);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(198px,1fr));gap:18px;padding-bottom:26px}
+#grid button{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 10px 14px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+#grid button:hover{transform:translateY(-4px)}#grid button:active{transform:scale(.98)}
+#grid .pic{width:min(100%,172px);margin-bottom:10px}
+.sa{font:400 27px/1.35 var(--dev);-webkit-text-stroke:.5px currentColor;color:var(--g);background:var(--t);border-radius:10px;padding:7px 13px 1px;text-align:center;overflow-wrap:anywhere}
+.long{font-size:22px}
+.en{color:var(--stone);font-size:15px;margin-top:7px;text-align:center}
+.ask::after{content:"";position:absolute;top:12px;right:12px;width:11px;height:11px;border-radius:50%;background:var(--kesari)}
+.hid .sa:not(.open),.hid .en:not(.open){visibility:hidden}
+#tree{overflow-x:auto;margin-inline:-20px;padding:2px 20px 22px;scrollbar-width:thin}#tree[hidden],#grid[hidden]{display:none}
+#tr{position:relative;min-width:1000px;display:grid;grid-template-rows:repeat(3,auto);row-gap:32px}#tr>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tr path{fill:none;stroke:#B9924A;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:dr .7s cubic-bezier(.65,0,.35,1) backwards}#tr .g1{animation-delay:.25s}#tr .g2{animation-delay:.65s}#tr .g3{animation-delay:.85s}#tr .still path{animation:none}@keyframes dr{from{stroke-dashoffset:1}}
+.gn{position:relative;height:var(--nh)}.nd{position:absolute;top:0;width:12.5%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;animation:up .5s cubic-bezier(.16,1,.3,1) backwards}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.nd>button:first-child{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;border-radius:16px;width:100%;transition:transform .25s cubic-bezier(.16,1,.3,1),opacity .2s}.nd>button:first-child:hover{transform:translateY(-4px) scale(1.03)}.nd>button:first-child:active{transform:scale(.98)}
+.nd .pic{width:clamp(78px,calc((100vh - 529px)*.381),150px);filter:drop-shadow(0 7px 7px rgba(70,40,15,.16))}.nd .sa{font-size:23px;padding:6px 11px 0;margin-top:3px;background:var(--t);box-shadow:0 0 0 4px var(--ivory)}.nd .en{font-size:14px;margin-top:3px;background:var(--ivory);padding-inline:4px;border-radius:6px;line-height:1.35}
+.nd.big{width:16%}.nd.big .pic{width:clamp(104px,calc((100vh - 529px)*.5),197px);margin-top:calc(clamp(78px,(100vh - 529px)*.381,150px)*.875 - clamp(104px,(100vh - 529px)*.5,197px)*.875);margin-bottom:0}.tr .top{padding-block:16px 12px}.tr h1{font-size:clamp(34px,4vw,46px)}.tr .key{padding-bottom:20px}.nd.dim>button:first-child{opacity:.22}.nd.n5 .sa::after{content:"✓";font:600 13px Inter;margin-left:7px;color:#4E7A28;-webkit-text-stroke:0}
+.nd input{width:128px;height:32px;margin-top:5px;border:1.5px dashed #B9924A;border-radius:9px;background:var(--card);text-align:center;font:400 17px var(--dev);display:none}.nms .nd input{display:block}.nms .nd input:not(:placeholder-shown){border-style:solid;border-color:transparent;font-size:18px}.nd input::placeholder{font:14px Inter;color:#857B6D}
+.sw{border:1px solid var(--line);background:var(--card);border-radius:13px;height:25px;padding:0 10px;font-size:13px;line-height:1;font-weight:600;margin-top:4px;position:relative}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:0 44px;color:var(--stone);font-size:14.5px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--kesari);margin-right:7px}
+@media(max-width:520px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .pic{width:min(100%,130px)}.sa{font-size:21px;padding-inline:9px}.long{font-size:17px}.w{padding-inline:14px}#tree{margin-inline:-14px;padding-inline:14px}}
+</style>
+<main class="w"><div class="top"><div><h1 id="t" lang="sa"></h1><p id="s"></p></div>
+<div class="ctl" role="group" aria-label="Options"><button id="start">Start the slides</button><button id="nam" aria-pressed="false" hidden>Write our names</button><button id="hide" aria-pressed="false">Hide the names</button><button id="prt">Print</button><button class="m" data-g="m" aria-pressed="false" lang="sa">पुंलिङ्गः</button><button class="f" data-g="f" aria-pressed="false" lang="sa">स्त्रीलिङ्गः</button><button class="n" data-g="n" aria-pressed="false" lang="sa">नपुंसकलिङ्गः</button></div></div>
+<div id="tree" hidden><div id="tr"></div></div><div id="grid"></div>
+<div class="key"><span id="kd"><i></i>You still have to choose or confirm this word</span><span>Blue is masculine, pink is feminine, yellow is neuter</span><span>Tap a picture to open its slide and make sentences</span><span>Word forms checked with the data of ashtadhyayi.com</span></div></main>
+<style>
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--ivory);color:var(--ink);overflow:hidden}
+#sl{height:100%;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 332px;gap:0 24px;padding:14px 24px 18px}
+.hd{grid-column:1/-1;display:flex;align-items:center;gap:8px 16px;min-height:60px}
+.hd .sa{font-size:38px;border-radius:14px;padding:9px 20px 0}.hd p{margin:0;font-size:18px;color:var(--stone);flex:1}.hd p b{font:400 20px/1 var(--dev);color:var(--ink)}
+.rb{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1}.rb:hover{background:#EDE5D5}#no{color:var(--stone);font-size:15px;white-space:nowrap}
+.sn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;margin-top:8px;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:10px 20px 12px;text-align:center}
+#say{font:400 clamp(27px,3.9vw,50px)/1.3 var(--dev);-webkit-text-stroke:.6px currentColor;padding-top:.12em;min-height:1.3em}#msg{font-size:18px;min-height:34px;color:var(--stone)}
+.sn.yes{background:#E7F0DC}.sn.yes #msg{color:#35521C;font-weight:600}.sn.hint{background:#FBE6DC}.sn.hint #msg{color:#8A2A12;font-weight:600}#msg b{display:inline-block;background:#B3321A;color:#fff;border-radius:16px;padding:1px 14px;margin-right:6px;font-size:1.1em}#ring.bad polyline{stroke:#B3321A}#ring.bad .tl.on{background:#B3321A;color:#fff}.sn.yes #say{animation:pop .5s cubic-bezier(.16,1,.3,1)}.sn.no{animation:sh .4s}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}}@keyframes sh{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+#ring{grid-row:3;grid-column:1;position:relative;user-select:none;-webkit-user-select:none;margin-top:10px}
+#ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#ring polyline{fill:none;stroke:var(--kesari);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+#ring .pic{position:absolute;left:50%;top:50%;translate:-50% -50%;filter:drop-shadow(0 14px 12px rgba(70,40,15,.2))}#ring .pic.hop{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{35%{transform:translateY(-22px) rotate(-3deg)}70%{transform:translateY(4px) rotate(2deg)}}
+.tl{position:absolute;touch-action:none;translate:-50% -50%;border:0;border-radius:17px;padding:11px 15px 3px;font:400 27px/1.35 var(--dev);-webkit-text-stroke:.45px currentColor;white-space:nowrap;color:var(--g,var(--ink));background:var(--t,#fff);box-shadow:var(--sh);transition:transform .18s,background-color .15s,color .15s}
+.tl.v{color:#7E3A0C;background:#F8D9BF}.tl.a{background:#fff}.tl.on{background:var(--ink);color:var(--ivory);transform:scale(1.08)}.tl.glow{outline:4px solid var(--kesari);outline-offset:3px;transform:scale(1.1)}
+.sd{grid-row:2/4;grid-column:2;margin-top:8px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act button{height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600}.act #done{background:var(--kesari);border-color:var(--kesari);color:#fff}.act button:disabled{opacity:.45;cursor:default}
+.fd{flex:1;min-height:0;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:16px 18px;overflow-y:auto}.fd h2{margin:0 0 8px;font:400 25px/1.3 var(--dev);display:flex;justify-content:space-between;align-items:baseline}.fd h2 span{font:600 15px Inter,sans-serif;color:var(--stone)}
+.fd ol{list-style:none;margin:0;padding:0}.fd li{border-bottom:1px solid var(--line);padding:9px 0 7px;min-height:50px}.fd li b{display:block;font:400 21px/1.3 var(--dev)}.fd li span{font-size:14px;color:var(--stone)}.fd li.e{border-bottom-style:dashed}.fd li.nw{animation:pop .5s}
+#nx{height:54px;border-radius:27px;border:0;background:var(--ink);color:var(--ivory);font-weight:600;font-size:17px;flex:none}#nx.go{background:var(--kesari);animation:bt 1.3s infinite}@keyframes bt{50%{transform:scale(1.03)}}
+.pt{position:absolute;left:50%;top:50%;width:15px;height:20px;border-radius:80% 0 80% 0;pointer-events:none;animation:pt 1.3s cubic-bezier(.1,.8,.4,1) forwards}@keyframes pt{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#grid .n5::before{content:"✓";position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;background:#4E7A28;color:#fff;font:600 15px/26px Inter}
+#start{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--ivory)}
+@media(max-width:860px){dialog{overflow-y:auto}#sl{height:auto;grid-template:auto auto auto auto/minmax(0,1fr);padding:10px 12px 24px;gap:0}.hd{flex-wrap:wrap}.hd .sa{font-size:27px;padding:7px 14px 0;order:8}.hd p{flex:1 1 40%;order:9;font-size:15px;line-height:1.35}.hd p b{font-size:17px}#no{margin-right:auto}.rb{width:44px;height:44px}.sn{min-height:92px;padding:6px 10px 9px}#msg{font-size:15.5px;min-height:49px}
+#ring{grid-row:3;height:max(430px,calc(100dvh - 330px));margin:12px 0 4px}.tl{font-size:20px;padding:10px 11px 3px;border-radius:14px}.tl.lg{font-size:16px;padding-inline:8px}.sd{grid-row:4;grid-column:1}.fd{overflow:visible}}
+@media(max-height:640px) and (min-width:861px){.sn{min-height:84px}.tl{font-size:23px;padding-top:8px}.hd{min-height:50px}}
+</style>
+<dialog id="d" aria-label="Word slide"><div id="sl">
+<div class="hd"><span class="sa" id="w" lang="sa"></span><p id="m"></p><span id="no"></span><button class="rb" id="p" aria-label="Previous word">←</button><button class="rb" id="q" aria-label="Next word">→</button><button class="rb" id="snd" aria-label="Sound on or off">♪</button><button class="rb" id="x" aria-label="Close">✕</button></div>
+<div class="sn" id="sn" aria-live="polite"><div id="say" lang="sa"></div><div id="msg"></div></div>
+<div id="ring"></div>
+<div class="sd"><div class="act"><button id="clr">Clear</button><button id="done">Done</button><button id="mix">Mix the words</button><button id="hlp">Show me one</button></div><div class="fd"><h2><i style="font-style:normal" lang="sa">वाक्यानि</i><span id="cnt"></span></h2><ol id="ol"></ol></div><button id="nx">Next word →</button></div>
+</div></dialog>
+<style>
+#pd{width:min(880px,94vw);height:fit-content;max-height:92dvh;margin:auto;border-radius:26px;overflow:auto;box-shadow:0 40px 90px -30px rgba(40,20,0,.5)}dialog::backdrop{background:rgba(40,28,14,.5)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;padding:26px}.pg .pv{display:grid;place-items:center;min-height:430px;background:#E9E0D0;border-radius:18px;padding:18px}.pv canvas{max-width:100%;max-height:430px;box-shadow:0 14px 30px -12px rgba(60,35,10,.45);background:#fff}
+.pg h2{margin:0 0 4px;font:800 27px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.pg fieldset{border:0;margin:16px 0 0;padding:0}.pg legend{font-weight:600;font-size:15px;margin-bottom:7px;padding:0}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:24px;background:#E9E0D0}.sg label{position:relative;display:grid;place-items:center;height:40px;border-radius:20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:center;line-height:1.1}.sg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.sg label:has(:checked){background:var(--card);box-shadow:var(--sh)}.sg label:has(:focus-visible){outline:3px solid var(--kesari);outline-offset:1px}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.pa button,.pa a{display:grid;place-items:center;height:50px;border-radius:25px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:inherit}.pa .k{background:var(--kesari);border-color:var(--kesari);color:#fff}.pa .wd{grid-column:1/-1}.pa [hidden]{display:none}.pa button:disabled{opacity:.5}#pm{margin:12px 0 0;min-height:44px;font-size:14.5px;color:var(--stone)}
+#pr{display:none}@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}.pg .pv{min-height:250px;padding:12px}.pv canvas{max-height:250px}}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block}#pr img{display:block;break-after:page}#pr img:last-child{break-after:auto}html,body{margin:0;background:#fff}}
+</style>
+<dialog id="pd" aria-label="Print"><div class="pg"><div class="pv" id="pv"></div><div><h2>Print as a chart</h2>
+<fieldset><legend>Charts</legend><div class="sg"><label><input type="radio" name="pw" value="one" checked>This chart</label><label><input type="radio" name="pw" value="all">All 11 charts</label></div></fieldset>
+<fieldset><legend>Paper</legend><div class="sg"><label><input type="radio" name="ps" value="A4" checked>A4</label><label><input type="radio" name="ps" value="A3">A3 wall chart</label></div></fieldset>
+<fieldset><legend>Sanskrit names</legend><div class="sg"><label><input type="radio" name="pn" value="1" checked>Printed</label><label><input type="radio" name="pn" value="">Blank, to write</label></div></fieldset>
+<fieldset><legend>Background</legend><div class="sg"><label><input type="radio" name="pb" value="1" checked>Ivory</label><label><input type="radio" name="pb" value="">White, less ink</label></div></fieldset>
+<div class="pa"><button id="pgo" class="k">Print</button><button id="pdf">Save as PDF</button><button id="pc" class="wd">Close</button></div><p id="pm" role="status"></p></div></div></dialog><div id="pr"></div>
+<script type="module">
+import {tilesFor,check,join,targets} from './sentence.js'
+import {lines} from './tree.js'
+import {start,site,buy,savePdf} from './gate.js'
+import {pages,jpeg,pdf,PAPER} from './print.js'
+const {C,full,url}=await start(),$=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const G={m:'पुंलिङ्गः',f:'स्त्रीलिङ्गः',n:'नपुंसकलिङ्गः'},GOAL=5,D=$('d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+let k=0,hid=false,g='',list=[],at=0
+const pic=(c,n)=>{const i=E('i','pic'),N=c.cols,R=Math.ceil(c.words.length/N);url(c.id).then(u=>i.style.backgroundImage=`url(${u})`);i.style.cssText=`background-size:${N*100}% ${R*100}%;background-position:${n%N/(N-1)*100}% ${(n/N|0)/(R-1)*100}%`;return i}
+C.forEach((c,i)=>{const b=E('button',c.lock?'lk':''),t=E('i','pic');t.style.cssText=`background:url(tabs.webp) ${i/(C.length-1)*100}% 0/${C.length*100}% 100%`;b.append(t,E('span','',c.tab||c.en));b.onclick=()=>{if(c.lock)buy(c);else location.hash=c.id};$('tabs').append(b)})
+
+// ---- the chart
+function draw(){const c=C[k];$('t').textContent=c.sa;list=c.words.map((w,n)=>({...w,n})).filter(w=>(!g||w.g==g)&&w.id!=(girl?'putra':'putri'))
+ $('s').textContent=c.tree?'My family tree. Tap a person to make sentences.':c.en+' · '+list.length+' words'
+ ;[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k))
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g));$('hide').setAttribute('aria-pressed',hid);$('hide').textContent=hid?'Show the names':'Hide the names'
+ document.body.classList.toggle('tr',!!c.tree);$('tree').hidden=$('nam').hidden=!c.tree;$('grid').hidden=!!c.tree;$('kd').hidden=site||!c.words.some(w=>w.ask);if(c.tree){tree(c);return}
+ $('grid').className=hid?'hid':'';$('grid').replaceChildren(...list.map((w,i)=>{const b=E('button',w.g+(w.ask&&!site?' ask':'')+((made.get(c.id+w.n)?.size||0)>=GOAL?' n5':'')),s=E('span','sa'+(w.sa.length>11?' long':''),w.sa);s.lang='sa';b.append(pic(c,w.n),s,E('span','en',w.en));b.setAttribute('aria-label',hid?'Picture '+(i+1):w.sa+', '+w.en);b.onclick=()=>open(i);return b}))}
+
+// ---- the family tree. Names typed here stay on the open page only
+let girl=false,nms=false,shown=false;const NM={}
+function tree(c){const h=$('tr'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),rows=[0,1,2].map(()=>E('div','gn'));h.className=(hid?'hid ':'')+(nms?'nms':'');$('nam').setAttribute('aria-pressed',nms);$('nam').textContent=nms?'Done with names':'Write our names'
+ c.words.forEach((w,n)=>{if(w.id==(girl?'putra':'putri'))return;const d=E('div','nd '+w.g+(w.id=='kutumba'?' big':'')+(g&&w.g!=g?' dim':'')+((made.get(c.id+n)?.size||0)>=GOAL?' n5':'')),b=E('button'),s=E('span','sa'+(w.me?' ah':''),w.me?'अहम्':w.sa);d.dataset.id=w.me?'me':w.id;d.style.left=w.x*12.5+'%';d.style.animationDelay=shown?'-1s':w.y*.3+Math.abs(w.x-4)*.03+'s';s.lang='sa'
+  b.append(pic(c,n),s);if(!w.me)b.append(E('span','en',w.sh));b.setAttribute('aria-label',hid?w.sh:w.sa+', '+w.en);b.onclick=()=>{const i=list.findIndex(x=>x.n==n);if(i<0){g='';draw();open(list.findIndex(x=>x.n==n))}else open(i)};d.append(b)
+  if(w.me){const t=E('button','sw',girl?'Show a boy':'Show a girl');t.onclick=()=>{girl=!girl;draw()};d.append(t)}
+  if(w.id!='kutumba'){const i=E('input');i.placeholder='name';i.maxLength=24;i.value=NM[d.dataset.id]||'';i.setAttribute('aria-label','Name: '+w.sh);i.oninput=()=>{NM[d.dataset.id]=i.value.trim()};d.append(i)}
+  rows[w.y].append(d)});h.replaceChildren(svg,...rows);if(shown)svg.setAttribute('class','still');size();shown=true;setTimeout(()=>svg.setAttribute('class','still'),2200)}
+function size(){const h=$('tr'),v=h.querySelector('svg');if(!v||$('tree').hidden)return;h.querySelectorAll('.gn').forEach(r=>r.style.height=Math.max(...[...r.children].map(n=>n.offsetHeight))+'px');h.querySelectorAll('.nd').forEach(n=>n.style.animationPlayState='paused');const a=[...h.querySelectorAll('.nd')];a.forEach(n=>n.style.animationName='none');lines(h,v);a.forEach(n=>{n.style.animationName='';n.style.animationPlayState=''})
+ const t=$('tree');if(t.scrollWidth>t.clientWidth&&!t.scrollLeft)t.scrollLeft=(t.scrollWidth-t.clientWidth)/2}
+
+// ---- printing: the pages are drawn on canvases, so colours and pictures always come out
+const P=$('pd'),val=n=>P.querySelector(`[name=${n}]:checked`).value,opt=()=>({size:val('ps'),names:!!val('pn'),ivory:!!val('pb'),url,girl,nm:NM});let pvn=0
+async function preview(){const me=++pvn;$('pm').textContent=val('pw')=='all'?'All the charts, '+(val('ps')=='A3'?'one page each.':'one or two pages each.'):'';try{const L=await pages(C[k],opt());if(me!=pvn)return;$('pv').replaceChildren(L[0]);if(val('pw')=='one'&&L.length>1)$('pm').textContent='This chart takes '+L.length+' pages on A4, or one page on A3.'}catch{$('pm').textContent='The picture sheet did not load. Please check the internet and try again.'}}
+async function sheets(say){const o=opt(),L=[],list=val('pw')=='all'?C:[C[k]];for(const [i,c] of list.entries()){if(list.length>1)say('Preparing chart '+(i+1)+' of '+list.length+'…');for(const e of await pages(c,o)){L.push({blob:await jpeg(e),w:e.width,h:e.height});e.width=e.height=0}}return L}
+const work=async f=>{const m=t=>{$('pm').textContent=t},B=[$('pgo'),$('pdf')];B.forEach(b=>b.disabled=true);m('Preparing the pages…');try{await f(m)}catch(e){m(e.code=='declined'?'Not saved.':e.message=='off'?'Saving is not available in this view.':'That did not work. Please try again.')}B.forEach(b=>b.disabled=false)}
+$('prt').onclick=()=>{if(!full){buy();return}P.showModal();preview()};P.onchange=preview;$('pc').onclick=()=>P.close();$('pgo').hidden=!site;if(!site)$('pdf').className='k wd'
+$('pdf').onclick=()=>work(async m=>{const s=val('ps'),L=await sheets(m),n='Sanskrit picture charts - '+(val('pw')=='all'?'all':C[k].tab||C[k].en)+' - '+s+'.pdf',b=await pdf(L,s);await savePdf(n,b);m('Saved: '+n)})
+$('pgo').onclick=()=>work(async m=>{const s=val('ps'),L=await sheets(m),[a,b]=PAPER[s],land=L.every(p=>p.w>p.h),[w,h]=land?[b,a]:[a,b],R=$('pr');R.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src))
+ const im=await Promise.all(L.map(async p=>{let bl=p.blob;if(!land&&p.w>p.h){const i=await createImageBitmap(bl),e=E('canvas');e.width=p.h;e.height=p.w;const g=e.getContext('2d');g.translate(p.h,0);g.rotate(Math.PI/2);g.drawImage(i,0,0);bl=await jpeg(e)}const i=new Image();i.src=URL.createObjectURL(bl);i.style.cssText=`width:${w}mm;height:${h-.4}mm`;await i.decode();return i}))
+ const st=E('style','',`@page{size:${s} ${land?'landscape':'portrait'};margin:0}`);R.replaceChildren(st,...im);m('In the print window choose '+s+' paper'+(land?', landscape':'')+'.');P.close();window.print()})
+
+// ---- the slide: word tiles in a ring round the picture
+const made=new Map();let w,T=[],els=[],pos=[],path=[],drag=null,fresh=false,busy=0,ac,quiet=false
+const tone=(f,t=0,l=.16,v=.07)=>{if(quiet)return;try{ac??=new AudioContext();const o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;a.gain.setValueAtTime(0,s);a.gain.linearRampToValueAtTime(v,s+.012);a.gain.exponentialRampToValueAtTime(.0004,s+l);o.connect(a).connect(ac.destination);o.start(s);o.stop(s+l+.02)}catch{}}
+const SC=[392,440,523,587,659]
+const mine=()=>{const i=C[k].id+w.n;if(!made.has(i))made.set(i,new Map());return made.get(i)}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function open(i){at=i;w=list[at];T=shuffle(tilesFor(w));if(!D.open)D.showModal();D.scrollTop=0;for(let z=0;z<8&&!slide();z++)shuffle(T)}
+function slide(){path=[];fresh=false;clearTimeout(busy);$('w').className='sa '+w.g;$('w').textContent=w.sa
+ $('m').replaceChildren(w.en+'  ·  ',E('b','',G[w.g]),w.ask&&!site?'  ·  still to confirm':'');if(w.gen&&NM[w.id])$('m').append('  ·  ',E('b','','मम '+w.gen+' नाम '+NM[w.id]));if(w.me&&NM.me)$('m').append('  ·  ',E('b','','मम नाम '+NM.me));$('no').textContent=(at+1)+' of '+list.length
+ const r=$('ring');r.replaceChildren();r.insertAdjacentHTML('beforeend','<svg><polyline/></svg>');r.prepend(pic(C[k],w.n))
+ els=T.map((t,i)=>{const b=E('button','tl '+(t.k=='verb'||t.k=='be'?'v':t.g||'a')+(t.t.length>11?' lg':''),t.t);b.lang='sa';b.onclick=e=>{if(!e.detail){tap(i)}};r.append(b);return b})
+ const fit=place();say('','');found();return fit}
+function place(){for(const z of innerWidth>860?['','24px','21px','19px','17px']:['']){els.forEach(b=>b.style.fontSize=z);lay();if(!els.some((a,i)=>els.some((b,j)=>j>i&&Math.abs(pos[i][0]-pos[j][0])<(a.offsetWidth+b.offsetWidth)/2+6&&Math.abs(pos[i][1]-pos[j][1])<(a.offsetHeight+b.offsetHeight)/2+3)))return true}return false}
+function lay(){const r=$('ring'),W=r.clientWidth,H=r.clientHeight,n=T.length,P=r.querySelector('.pic');pos=[]
+ if(W<600){const c=[[0,-.45],[1,-.33],[1,-.165],[1,0],[1,.165],[1,.33],[0,.45],[-1,.33],[-1,.165],[-1,0],[-1,-.165],[-1,-.33]];els.forEach((b,i)=>{const [x,y]=c[i];pos.push([W/2+x*(W/2-b.offsetWidth/2-2),H/2+y*H])});P.style.width=Math.max(110,W-236)+'px'}
+ else{els.forEach((b,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2,h=b.offsetWidth/2,x=W/2+Math.cos(a)*(W/2-84),y=H/2+Math.sin(a)*(H/2-34);pos.push([Math.min(W-h-6,Math.max(h+6,x)),y])});P.style.width=Math.min(W*.44,(H-150)*8/7)+'px'}
+ els.forEach((b,i)=>{b.style.left=pos[i][0]+'px';b.style.top=pos[i][1]+'px'});line()}
+function line(x,y){$('ring').classList.remove('bad');const p=path.map(i=>pos[i].join());if(x!=null&&path.length)p.push(x+','+y);$('ring').querySelector('polyline').setAttribute('points',p.join(' '));els.forEach((b,i)=>b.classList.toggle('on',path.includes(i)))}
+function say(s,m,c='',again){const b=$('sn');b.className='sn';if(c){void b.offsetWidth;b.className='sn '+c}$('say').textContent=s;$('msg').textContent=m||(s?'':'Draw a line through the words, or tap them one by one');if(again)$('msg').prepend(E('b','','Try again'),' ');$('done').disabled=path.length<2;$('clr').disabled=!path.length}
+const text=()=>join(path.map(i=>T[i]))
+function add(i){const j=path.indexOf(i);if(j<0){path.push(i);tone(SC[Math.min(path.length-1,4)])}else if(j==path.length-1){path.pop()}else path.length=j+1;line();say(text(),'')}
+function tap(i){clearTimeout(busy);if(fresh){path=[];fresh=false}add(i)}
+function wipe(){clearTimeout(busy);path=[];fresh=false;line();say('','')}
+// words the finger only passed over on its way in a straight line
+function passed(){return path.filter((i,j)=>{const a=pos[path[j-1]],b=pos[path[j+1]],c=pos[i];if(!a||!b)return false;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=((c[0]-a[0])*dx+(c[1]-a[1])*dy)/L/L;return u>.1&&u<.9&&Math.abs((c[0]-a[0])*dy-(c[1]-a[1])*dx)/L<30})}
+function finish(swiped){if(path.length<2)return;if(swiped===true&&!check(w,path.map(i=>T[i])).ok){const q=passed();if(q.length&&path.length-q.length>1){path=path.filter(i=>!q.includes(i));line()}}
+ const S=path.map(i=>T[i]),r=check(w,S),s=text();fresh=!r.more
+ if(!r.ok){say(s,r.why,'no hint',true);tone(311,0,.18);tone(233,.16,.26);if(r.joke)hop()
+  if(!r.more){$('ring').classList.add('bad');busy=setTimeout(()=>{if(!fresh)return;path=[];fresh=false;line();$('done').disabled=$('clr').disabled=true},3000)}return}
+ const M=mine(),key=S.map(t=>t.t).sort().join(),old=M.has(key),odd=/verb|be/.test(S.slice(0,-1).map(t=>t.k).join())
+ if(!old)M.set(key,[s,r.en]);say(s,r.en+(old?'  You made this one already.':odd?'  Right! In Sanskrit the order can change.':''),'yes');[523,659,784].forEach((f,i)=>tone(f,i*.09,.3));hop()
+ if(!old){found(s);petals(M.size==GOAL?34:12);if(M.size==GOAL)[784,988,1175,1568].forEach((f,i)=>tone(f,.35+i*.1,.4))}
+ busy=setTimeout(()=>{if(fresh)wipe()},4200)}
+function hop(){const p=$('ring').querySelector('.pic');p.classList.remove('hop');void p.offsetWidth;p.classList.add('hop')}
+function petals(n){if(calm)return;const r=$('ring');for(let i=0;i<n;i++){const e=E('i','pt'),a=Math.random()*6.28,d=130+Math.random()*250;e.style.cssText=`background:${['#C9621C','#FBDD6B','#F3A6C6','#E88A3C'][i%4]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d*.75}px;--r:${Math.random()*720}deg`;r.append(e);setTimeout(()=>e.remove(),1400)}}
+function found(nw){const M=[...mine().values()],full=M.length>=GOAL;$('cnt').textContent=M.length<GOAL?M.length+' of '+GOAL:M.length+' made';const li=M.map(([s,e])=>{const l=E('li',s==nw?'nw':'');l.append(E('b','',s),E('span','',e));return l});for(let i=M.length;i<GOAL;i++)li.push(E('li','e'));$('ol').replaceChildren(...li);$('nx').className=full?'go':'';if(nw&&innerWidth>860)li[M.length-1].scrollIntoView({block:'nearest'})}
+function help(){wipe();const M=mine(),L=targets(w,T).filter(a=>!M.has(a.map(t=>t.t).sort().join()));if(!L.length){say('','You found every sentence.');return}
+ const best=L.filter(a=>a.length>2),a=(best.length&&M.size?best:L)[Math.random()*(best.length&&M.size?best:L).length|0];a.forEach((t,i)=>setTimeout(()=>{const b=els[T.indexOf(t)];if(!b?.isConnected)return;b.classList.add('glow');tone(SC[i]);setTimeout(()=>b.classList.remove('glow'),650)},i*700))}
+const R=$('ring'),xy=e=>{const b=R.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},hit=(x,y)=>els.findIndex((b,i)=>Math.abs(x-pos[i][0])<b.offsetWidth/2&&Math.abs(y-pos[i][1])<b.offsetHeight/2+3)
+R.onpointerdown=e=>{const [x,y]=xy(e),i=hit(x,y);if(i<0)return;e.preventDefault();ac?.resume?.();R.setPointerCapture(e.pointerId);tap(i);drag={n:0,over:i,wait:0}}
+R.onpointermove=e=>{if(!drag)return;const [x,y]=xy(e),i=hit(x,y);line(x,y);if(i==drag.over)return;clearTimeout(drag.wait);drag.over=i;if(i<0)return
+ if(!path.length)return;drag.wait=setTimeout(()=>{if(drag?.over==i)link(i)},45)}
+function link(i){if(path.at(-1)==i)return;if(path.at(-2)==i)path.pop();else if(!path.includes(i)){path.push(i);tone(SC[Math.min(path.length-1,4)])}else return;drag&&drag.n++;line();say(text(),'')}
+R.onpointerup=R.onpointercancel=e=>{if(!drag)return;clearTimeout(drag.wait);const [x,y]=xy(e),i=hit(x,y);if(i>=0&&i!=path.at(-1)&&path.length&&!path.includes(i))link(i);const n=drag.n;drag=null;line();if(n)finish(true)}
+const go=n=>open((at+n+list.length)%list.length)
+$('p').onclick=()=>go(-1);$('q').onclick=$('nx').onclick=()=>go(1);$('x').onclick=()=>D.close();D.onclose=()=>{clearTimeout(busy);draw()}
+$('clr').onclick=wipe;$('done').onclick=()=>finish();$('hlp').onclick=help;$('mix').onclick=()=>{for(let z=0;z<8;z++){shuffle(T);if(slide())break}}
+$('snd').onclick=()=>{quiet=!quiet;$('snd').style.opacity=quiet?.35:1;$('snd').setAttribute('aria-pressed',!quiet)}
+addEventListener('keydown',e=>{if(!D.open)return;if(e.key=='ArrowRight')go(1);else if(e.key=='ArrowLeft')go(-1);else if(e.key=='Backspace'&&path.length){path.pop();line();say(text(),'')}else if(e.key=='Enter'&&path.length>1&&!document.activeElement.closest('.act,.tl,.hd,#nx'))finish()})
+addEventListener('resize',()=>{if(D.open)place();else size()})
+$('nam').onclick=()=>{nms=!nms;draw();if(nms)$('tr').querySelector('[data-id=pitamaha] input').focus({preventScroll:true})}
+$('start').onclick=()=>open(0);$('hide').onclick=()=>{hid=!hid;draw()}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=g==b.dataset.g?'':b.dataset.g;draw()})
+function route(){const i=C.findIndex(c=>'#'+c.id==location.hash&&!c.lock);k=i<0?C.findIndex(c=>!c.lock):i;g='';shown=false;draw();const b=$('tabs').children[k],n=$('tabs');n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.clientWidth)/2;if(scrollY>80)scrollTo(0,0)}
+addEventListener('hashchange',route);await document.fonts.load('27px Tiro','पाचकः');route()
+</script></body></html>

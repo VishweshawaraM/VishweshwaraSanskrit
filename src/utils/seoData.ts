@@ -42,12 +42,16 @@ export const PAGE_META: Record<string, { title: string; description: string; ima
     description: 'A Gurukula path made for your child: Sanskrit, Veda, shlokas, stotras and the Bhagavad Gita, one to one and live online with Acharya Vishweshwara M.',
   },
   '/products': {
-    title: 'Products: Svara Guide and Aksharam Keyboard | Vishweshwara Sanskrit',
-    description: 'Tools for learning Sanskrit made by Acharya Vishweshwara: the Svara Guide with every Vedic svara in colour, and the Aksharam Sanskrit and Kannada keyboard for Mac.',
+    title: 'Products: Picture Charts, Svara Guide, Aksharam | Vishweshwara',
+    description: 'Tools for learning Sanskrit by Acharya Vishweshwara: picture charts for children, the Svara Guide with every Vedic svara in colour, and the Aksharam keyboard for Mac.',
   },
   '/svara-guide': {
     title: 'Svara Guide: Vedic Svaras in Colour | Vishweshwara Sanskrit',
     description: 'Every Vedic svara marked in colour: Gayatri, Shanti mantras, Suktas, Rudra, Chamaka and more, in Devanagari, Kannada and English. Free samples. From ₹199.',
+  },
+  '/picture-charts': {
+    title: 'Sanskrit Picture Charts for Children | Vishweshwara Sanskrit',
+    description: 'Eleven Sanskrit picture charts for children: family tree, fruits, food, school, home and more. Over 400 words, a sentence game, and A4 or A3 printing. ₹299.',
   },
   '/aksharam': {
     title: 'Aksharam IME: Sanskrit & Kannada Keyboard for Mac | Vishweshwara Sanskrit',

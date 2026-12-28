@@ -125,6 +125,7 @@ const AppContent = () => {
                 <Route path="/one-on-one" element={<NewPage name="one-on-one" pageId="courses" />} />
                 <Route path="/products" element={<NewPage name="products" pageId="aksharam" />} />
                 <Route path="/svara-guide" element={<NewPage name="svara-guide" pageId="aksharam" />} />
+                <Route path="/picture-charts" element={<NewPage name="picture-charts" pageId="aksharam" />} />
                 <Route path="/aksharam" element={<NewPage name="aksharam" pageId="aksharam" />} />
                 <Route path="/aksharam/download-e21259fdf0" element={<AksharamDownloadView />} />
                 <Route path="/aksharam/terms" element={<NewPage name="aksharam-terms" pageId="aksharam" />} />

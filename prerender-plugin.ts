@@ -253,7 +253,7 @@ const ROUTES: Route[] = [
   {
     path: '/products', file: 'products.html',
     h1: 'Products for learning Sanskrit',
-    body: () => `<p>${esc(PAGE_META['/products'].description)}</p><p><a href="/svara-guide">Svara Guide</a> · <a href="/aksharam">Aksharam keyboard</a></p>`,
+    body: () => `<p>${esc(PAGE_META['/products'].description)}</p><p><a href="/picture-charts">Sanskrit Picture Charts</a> · <a href="/svara-guide">Svara Guide</a> · <a href="/aksharam">Aksharam keyboard</a></p>`,
     schema: () => [breadcrumbs([['Home', '/'], ['Products', '/products']])],
   },
   {
@@ -261,6 +261,15 @@ const ROUTES: Route[] = [
     h1: 'Svara Guide: Vedic svaras in colour',
     body: () => `<p>${esc(PAGE_META['/svara-guide'].description)}</p><p>Basic, one volume, from ₹199. Standard, all four volumes, ₹899. Premium, with printing, ₹999. <a href="https://rzp.io/rzp/zkXj3bd">Buy</a>.</p>`,
     schema: () => [breadcrumbs([['Home', '/'], ['Svara Guide', '/svara-guide']])],
+  },
+  {
+    path: '/picture-charts', file: 'picture-charts.html',
+    h1: 'Sanskrit Picture Charts for children',
+    body: () => `<p>${esc(PAGE_META['/picture-charts'].description)}</p><p>The family tree, fruits, vegetables, food and spices, school items, clothes, home, kitchen, places, vehicles and people. Each word has a picture, its Sanskrit name in a gender colour and the English word. Price: ₹299, paid once. <a href="/charts/">Free sample</a>.</p>`,
+    schema: () => [
+      { '@type': 'Product', '@id': SITE + '/picture-charts#product', name: 'Sanskrit Picture Charts', url: SITE + '/picture-charts', description: PAGE_META['/picture-charts'].description, image: SITE + '/charts-img/p-family.webp', brand: { '@id': ORG_ID }, offers: { '@type': 'Offer', price: '299', priceCurrency: 'INR', url: SITE + '/picture-charts', availability: 'https://schema.org/InStock' } },
+      breadcrumbs([['Home', '/'], ['Products', '/products'], ['Sanskrit Picture Charts', '/picture-charts']]),
+    ],
   },
   {
     path: '/aksharam', file: 'aksharam.html',
