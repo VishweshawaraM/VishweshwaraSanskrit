@@ -108,7 +108,7 @@ export function initSite(host: HTMLElement): () => void {
   /* ---- home: the five subjects take turns; it waits while someone points, tabs or has paused it */
   const show = $('#show');
   if (show) {
-    const oj = $$('.oj', show), bw = $$('.bw', show), nm = $$('.nm b', show), th = $$('.th button:not(.ps)', show), ps = $('.ps', show), n = oj.length;
+    const oj = $$('.oj', show), bw = $$('.bw', show), nm = $$('.snm b', show), th = $$('.th button:not(.ps)', show), ps = $('.ps', show), n = oj.length;
     let at = 0, paused = still, hold = false, timer: any = 0, sx: any = null;
     const go = (k: number) => { k = (k + n) % n; if (k === at) return; const was = at; at = k;
       oj.forEach((o, i) => { o.classList.toggle('on', i === at); o.classList.toggle('off', i === was); if (i !== at && i !== was) o.classList.remove('off'); if (i === at) { o.removeAttribute('tabindex'); o.removeAttribute('aria-hidden'); } else { o.tabIndex = -1; o.setAttribute('aria-hidden', 'true'); } });
