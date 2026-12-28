@@ -2,6 +2,7 @@
 const X = s => /^[क-ह]/.test(s)
 export const join = a => a.map((x, i) => i < a.length - 1 && x.t.endsWith('म्') && X(a[i + 1].t) ? x.t.slice(0, -2) + 'ं' : x.t).join(' ')
 const PRON = { m: ['एषः', 'सः'], f: ['एषा', 'सा'], n: ['एतत्', 'तत्'] }, COL = { m: 'blue', f: 'pink', n: 'yellow' }
+const MANY = { m: ['एते', 'ते'], f: ['एताः', 'ताः'], n: ['एतानि', 'तानि'] }      // the same words for many (बहुवचनम्)
 const pr = (t, g) => ({ t, k: 'pron', g }), near = t => /^ए/.test(t)
 
 export function tilesFor(w) {
@@ -16,6 +17,13 @@ export function tilesFor(w) {
   if (w.who) {
     T.push({ t: 'अहम्', k: 'aham' }, pr('सः', 'm'), pr('सा', 'f'), pr('एषः', 'm'), pr('एषा', 'f'), { t: 'भवान्', k: 'bhavat', g: 'm' }, { t: 'भवती', k: 'bhavat', g: 'f' }, { t: w.sa, k: 'word', g: w.g, c: ['nom'] })
     const v = w.v[0]; T.push({ t: v[1], k: 'verb', p: 3, v: 0 }, { t: v[2], k: 'verb', p: 1, v: 0 }, { t: 'अस्ति', k: 'be', p: 3 }, { t: 'अस्मि', k: 'be', p: 1 })
+    return T
+  }
+  if (w.pl) {                                                        // many things: these are chickpeas, I cook the chickpeas
+    T.push({ t: 'अहम्', k: 'aham' }, pr('सः', 'm'), pr('सा', 'f'), ...['m', 'f', 'n'].map(g => ({ t: MANY[g][0], k: 'many', g })))
+    if (w.sa == w.acc) T.push({ t: w.sa, k: 'word', g: w.g, c: ['nom', 'acc'] }, { t: MANY[w.g][1], k: 'many', g: w.g })
+    else T.push({ t: w.sa, k: 'word', g: w.g, c: ['nom'] }, { t: w.acc, k: 'word', g: w.g, c: ['acc'] })
+    w.v.forEach((v, i) => T.push({ t: v[1], k: 'verb', p: 3, v: i }, { t: v[2], k: 'verb', p: 1, v: i }))
     return T
   }
   T.push({ t: 'अहम्', k: 'aham' }, pr('सः', 'm'), pr('सा', 'f'), pr('एषः', 'm'), pr('एषा', 'f'))
@@ -65,10 +73,37 @@ function kin(w, S) {
   return ok(`${cap(it)} ${bare(V[3])}.`)
 }
 
+function many(w, S) {
+  const by = k => S.filter(x => x.k == k), W = by('word'), M = by('many'), who = [...by('aham'), ...by('pron')], v = by('verb'), x = W[0], b = v[0], me = by('aham').length
+  if (S.length < 2) return more('Choose one more word.')
+  if (v.length > 1) return no('One sentence needs only one verb.')
+  if (W.length > 1) return no(`Use only one of ${W.map(q => q.t).join(', ')}.`)
+  if (who.length > 1) return no(`Choose one doer: ${who.map(q => q.t).join(' or ')}.`)
+  if (M.length > 1) return no(`Use only one of ${M.map(q => q.t).join(', ')}.`)
+  const m = M[0], fit = m && m.g != w.g ? no(`${w.sa} is ${COL[w.g]}, so say ${MANY[w.g].join(' or ')}.`) : null, nom = x && x.c.includes('nom'), acc = x && x.c.includes('acc')
+  const th = m ? (near(m.t) ? 'these ' : 'those ') : 'the ', he = me ? 'I' : who[0] ? (who[0].g == 'f' ? 'She' : 'He') : null
+  if (!b) {
+    if (!x) return more('Add another word.')
+    if (m && !who.length) return nom ? fit || ok(cap(th) + 'are ' + w.nm + '.') : no(`${x.t} needs a verb. Here say ${w.sa}.`)
+    if (me || m || !nom) return more('Now add a verb.')
+    return no(`${w.sa} means many. ${who[0].t} is for one. Say ${MANY[w.g].join(' or ')}.`)
+  }
+  const V = w.v[b.v]
+  if (me && b.p == 3) return no(`With अहम् say ${V[2]}.`)
+  if (who.length && !me && b.p == 1) return no(`${b.t} goes with अहम्. Here say ${V[1]}.`)
+  const I = b.p == 1 ? 'I' : he, act = b.p == 1 ? V[4] : V[3]
+  if (!I) return more('Who does it? Add अहम्, सः or सा.')
+  if (!x) return m ? (m.g == 'n' || m.g == 'f' && w.g == 'f' ? (m.g == w.g ? ok(`${I} ${act} ${th.trim()}.`) : fit) : no(`${m.t} does not fit here.`)) : ok(`${I} ${act.replace(/ (to|about|on)$/, '')}.`)
+  if (!acc) return no(`With ${b.t}, ${w.sa} becomes ${w.acc}.`)
+  if (m && (fit || w.g == 'm')) return w.g == 'm' ? no(`${m.t} does not fit here.`) : fit
+  return ok(`${I} ${act} ${th}${w.nm}.`)
+}
+
 export function check(w, S) {
   if (w.kin) return kin(w, S)
+  if (w.pl) return many(w, S)
   const by = k => S.filter(x => x.k == k), vb = [...by('verb'), ...by('be')], W = by('word'), P = by('pron'), A = by('aham'), B = by('bhavat')
-  const nm = w.a == '*' ? w.nm : w.a + w.nm, the = 'the ' + w.nm, is = w.a == '*' ? 'These are ' : 'This is ', was = w.a == '*' ? 'Those are ' : 'That is '
+  const nm = w.a + w.nm, the = 'the ' + w.nm, is = 'This is ', was = 'That is ', thing = q => (near(q.t) ? 'this ' : 'that ') + (/pair/.test(w.a) ? 'pair of ' : '') + w.nm
   if (S.length < 2) return more('Choose one more word.')
   if (vb.length > 1) return no('One sentence needs only one verb.')
   if (W.length > 1) return no(`Use only one of ${W.map(x => x.t).join(', ')}.`)
@@ -121,12 +156,12 @@ export function check(w, S) {
   if (has('ins')) return no(`${x.t} means "with ${the}". With ${v.t} say ${w.acc}.`)
   if (!has('acc')) return no(`With ${v.t}, ${w.sa} becomes ${w.acc}.`)
   if (neu.length && w.g != 'n') return no(`${w.sa} is ${COL[w.g]}. ${neu[0].t} is yellow, so it does not fit.`)
-  return ok(`${who || 'Someone'} ${says(v.v)} ${neu.length ? (near(neu[0].t) ? 'this ' : 'that ') + w.nm : the}.`)
+  return ok(`${who || 'Someone'} ${says(v.v)} ${neu.length ? thing(neu[0]) : the}.`)
 }
 
 // the sentences to look for on a slide, in the usual order: doer, thing, verb
 export function targets(w, T) {
-  const out = [], rank = { aham: 0, bhavat: 0, pron: 0, word: 1, verb: 2, be: 2 }
+  const out = [], rank = { aham: 0, bhavat: 0, pron: 0, many: 0, word: 1, verb: 2, be: 2 }
   if (w.kin) {
     const t = x => T.filter(q => q.k == x), [mama] = t('mama'), who = [...t('aham'), ...t('pron')], vs = [...t('verb'), ...t('be')], o2 = [[], [mama]]
     for (const n of t('word')) for (const m of o2) { for (const v of vs) out.push([...m, n, v]); for (const d of who) { out.push([d, ...m, n]); for (const v of vs) out.push([d, ...m, n, v]) } }

@@ -60,7 +60,7 @@ h1+p{margin:0;color:var(--stone)}
 <main class="w"><div class="top"><div><h1 id="t" lang="sa"></h1><p id="s"></p></div>
 <div class="ctl" role="group" aria-label="Options"><button id="start">Start the slides</button><button id="nam" aria-pressed="false" hidden>Write our names</button><button id="hide" aria-pressed="false">Hide the names</button><button id="prt">Print</button><button class="m" data-g="m" aria-pressed="false" lang="sa">पुंलिङ्गः</button><button class="f" data-g="f" aria-pressed="false" lang="sa">स्त्रीलिङ्गः</button><button class="n" data-g="n" aria-pressed="false" lang="sa">नपुंसकलिङ्गः</button></div></div>
 <div id="tree" hidden><div id="tr"></div></div><div id="grid"></div>
-<div class="key"><span id="kd"><i></i>You still have to choose or confirm this word</span><span>Blue is masculine, pink is feminine, yellow is neuter</span><span>Tap a picture to open its slide and make sentences</span><span>Word forms checked with the data of ashtadhyayi.com</span></div></main>
+<div class="key"><span id="kd"><i></i>You still have to choose or confirm this word</span><span>Blue is masculine, pink is feminine, yellow is neuter</span><span>One thing is in एकवचनम्, many things in बहुवचनम्</span><span>Tap a picture to open its slide and make sentences</span><span>Word forms checked with the data of ashtadhyayi.com</span></div></main>
 <style>
 dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--ivory);color:var(--ink);overflow:hidden}
 #sl{height:100%;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 332px;gap:0 24px;padding:14px 24px 18px}
@@ -115,7 +115,7 @@ import {lines} from './tree.js'
 import {start,site,buy,savePdf} from './gate.js'
 import {pages,jpeg,pdf,PAPER} from './print.js'
 const {C,full,url}=await start(),$=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const G={m:'पुंलिङ्गः',f:'स्त्रीलिङ्गः',n:'नपुंसकलिङ्गः'},GOAL=5,D=$('d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const G={m:'पुंलिङ्गः',f:'स्त्रीलिङ्गः',n:'नपुंसकलिङ्गः'},NO=['एकवचनम्','बहुवचनम्'],GOAL=5,D=$('d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
 let k=0,hid=false,g='',list=[],at=0
 const pic=(c,n)=>{const i=E('i','pic'),N=c.cols,R=Math.ceil(c.words.length/N);url(c.id).then(u=>i.style.backgroundImage=`url(${u})`);i.style.cssText=`background-size:${N*100}% ${R*100}%;background-position:${n%N/(N-1)*100}% ${(n/N|0)/(R-1)*100}%`;return i}
 C.forEach((c,i)=>{const b=E('button',c.lock?'lk':''),t=E('i','pic');t.style.cssText=`background:url(tabs.webp) ${i/(C.length-1)*100}% 0/${C.length*100}% 100%`;b.append(t,E('span','',c.tab||c.en));b.onclick=()=>{if(c.lock)buy(c);else location.hash=c.id};$('tabs').append(b)})
@@ -158,7 +158,7 @@ const mine=()=>{const i=C[k].id+w.n;if(!made.has(i))made.set(i,new Map());return
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function open(i){at=i;w=list[at];T=shuffle(tilesFor(w));if(!D.open)D.showModal();D.scrollTop=0;for(let z=0;z<8&&!slide();z++)shuffle(T)}
 function slide(){path=[];fresh=false;clearTimeout(busy);$('w').className='sa '+w.g;$('w').textContent=w.sa
- $('m').replaceChildren(w.en+'  ·  ',E('b','',G[w.g]),w.ask&&!site?'  ·  still to confirm':'');if(w.gen&&NM[w.id])$('m').append('  ·  ',E('b','','मम '+w.gen+' नाम '+NM[w.id]));if(w.me&&NM.me)$('m').append('  ·  ',E('b','','मम नाम '+NM.me));$('no').textContent=(at+1)+' of '+list.length
+ $('m').replaceChildren(w.en+'  ·  ',E('b','',G[w.g]),'  ·  ',E('b','',NO[w.pl?1:0]),...(w.one||w.mn?['  ·  ',E('b','nb',NO[w.pl?0:1]+': '+(w.one||w.mn))]:[]),w.ask&&!site?'  ·  still to confirm':'');if(w.gen&&NM[w.id])$('m').append('  ·  ',E('b','','मम '+w.gen+' नाम '+NM[w.id]));if(w.me&&NM.me)$('m').append('  ·  ',E('b','','मम नाम '+NM.me));$('no').textContent=(at+1)+' of '+list.length
  const r=$('ring');r.replaceChildren();r.insertAdjacentHTML('beforeend','<svg><polyline/></svg>');r.prepend(pic(C[k],w.n))
  els=T.map((t,i)=>{const b=E('button','tl '+(t.k=='verb'||t.k=='be'?'v':t.g||'a')+(t.t.length>11?' lg':''),t.t);b.lang='sa';b.onclick=e=>{if(!e.detail){tap(i)}};r.append(b);return b})
  const fit=place();say('','');found();return fit}
