@@ -92,7 +92,7 @@ export const BookingWidget: React.FC = () => {
       const mail = sendNotificationEmail({
         name: form.learner, email: form.email, phone: form.whatsapp, subject: `New class booking request: ${form.subject}`, timezone: tz,
         background: `Age ${form.age || '—'} · ${form.level}${form.parent ? ' · Parent: ' + form.parent : ''}${isChild ? ' · Parent/guardian consent given' : ''}`,
-        message: `Times: ${times}\nStarting: ${prettyDate(startDate)} (${count} classes in ${monthName(startDate)})\n${form.note}\n\nConfirm or decline in Admin → Class slots.`,
+        message: `Times: ${times}\nFirst class: ${prettyDate(dates[0] || startDate)} (${count} classes in ${monthName(startDate)})\n${form.note}\n\nConfirm or decline in Admin → Class slots.`,
       }).catch(() => false);
       if (offline) setMailed(await Promise.race([mail, new Promise<boolean>(ok => setTimeout(() => ok(false), 8000))]));
       track('reserve');
@@ -109,8 +109,8 @@ export const BookingWidget: React.FC = () => {
   if (state === 'done') {
     const times = pickedSlots.map(s => `${DAYS[s.day]} ${fmt12(s.start)}`).join(', ');
     const msg = offline
-      ? `Hari Om Acharya ji, I would like to book class times for ${form.learner} (age ${form.age}, ${form.subject}, ${form.level}): ${times} (IST), starting ${prettyDate(startDate)}.${form.parent ? ` Parent: ${form.parent}.` : ''}`
-      : `Hari Om Acharya ji, I have reserved class times on the website for ${form.learner}: ${times} (IST), starting ${prettyDate(startDate)}.`;
+      ? `Hari Om Acharya ji, I would like to book class times for ${form.learner} (age ${form.age}, ${form.subject}, ${form.level}): ${times} (IST), first class ${prettyDate(dates[0] || startDate)}.${form.parent ? ` Parent: ${form.parent}.` : ''}`
+      : `Hari Om Acharya ji, I have reserved class times on the website for ${form.learner}: ${times} (IST), first class ${prettyDate(dates[0] || startDate)}.`;
     return (
       <div className="bk-msg bk-done">
         <p className="eb">{!offline ? 'Reserved' : mailed ? 'Request sent' : 'One step left'}</p>
