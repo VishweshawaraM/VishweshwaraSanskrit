@@ -8,7 +8,9 @@ import { BookingWidget } from './BookingWidget';
 import { LegalBody } from './LegalBody';
 import { transliterate, transliterateKannada } from '../lib/aksharam';
 
-// Page bodies generated from the approved design (scratchpad gen.py), one file per page.
+// One file per page in ./pages. The header and footer are shared: edit them once, in ./partials.
+import topHtml from './partials/top.html?raw';
+import bottomHtml from './partials/bottom.html?raw';
 const pages = import.meta.glob('./pages/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 declare const __BUILD_ID__: string;
@@ -34,7 +36,8 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
   const navigate = useNavigate();
   const navRef = useRef(navigate);
   navRef.current = navigate;
-  const html = pages[`./pages/${name}.html`];
+  const body = pages[`./pages/${name}.html`];
+  const html = body ? topHtml + body + bottomHtml : '';
   useHeadLink(`/new/site.css?v=${__BUILD_ID__}`, 'ns-css');
   useHeadLink(FONTS, 'ns-fonts');
 
@@ -49,7 +52,7 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
     const show = () => { root.style.transition = 'opacity .3s ease'; root.style.opacity = '1'; };
     if (!css || css.sheet) show(); else { css.addEventListener('load', show, { once: true }); css.addEventListener('error', show, { once: true }); setTimeout(show, 2500); }
     const prevBg = document.body.style.background;
-    document.body.style.background = '#F5F0E6';
+    document.body.style.background = '#EDECE8';
     // overflow:hidden on any ancestor breaks position:sticky (used by the review deck);
     // 'clip' keeps the no-sideways-scroll behaviour without that side effect
     const clipped: [HTMLElement, string, string][] = [];

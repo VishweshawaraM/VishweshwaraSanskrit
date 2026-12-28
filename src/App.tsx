@@ -109,7 +109,7 @@ const AppContent = () => {
       )}
 
       {/* 2. Main content viewport */}
-      <main className="flex-grow">
+      <div className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -151,7 +151,7 @@ const AppContent = () => {
             )}
           </motion.div>
         </AnimatePresence>
-      </main>
+      </div>
 
       {/* 3. Central Call to Action */}
       {showStandardChrome && location.pathname !== '/samskara-pravesha' && (
