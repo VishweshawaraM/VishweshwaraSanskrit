@@ -24,6 +24,7 @@ export function initSite(host: HTMLElement): () => void {
   on(D, 'keydown', (e: any) => { if (e.key === 'Escape' && isl.classList.contains('open')) { setOpen(false); (wide.matches ? cb : mb).focus(); } });
   on(D, 'pointerdown', (e: any) => { if (!isl.contains(e.target)) setOpen(false); });
   $$('#drop a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  on(window, 'vs-top', () => { setOpen(false); if (len) len.scrollTo(0, { duration: 1, force: true }); else window.scrollTo({ top: 0, behavior: still ? 'instant' as ScrollBehavior : 'smooth' }); });
   $$('.links a').forEach(a => { if (a.dataset.p === host.dataset.page) a.setAttribute('aria-current', 'page'); });
   const links = $('.links'), spot = D.createElement('span'); spot.className = 'spot'; links.prepend(spot);
   $$('.links a,.links button').forEach(el => el.addEventListener('mouseenter', () => { spot.style.transform = `translateX(${el.offsetLeft}px) scaleX(${el.offsetWidth / 80})`; spot.style.transformOrigin = '0 50%'; spot.style.opacity = '1'; }));

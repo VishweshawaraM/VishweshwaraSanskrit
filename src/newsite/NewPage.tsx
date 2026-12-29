@@ -144,6 +144,12 @@ export const NewPage: React.FC<{ name: string; pageId: string }> = ({ name, page
         document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
         return;
       }
+      // The page is already open (the name at the top, tapped on the home page): go up to its first screen
+      if (path === window.location.pathname) {
+        if (window.location.hash) navRef.current(path, { replace: true });
+        window.dispatchEvent(new Event('vs-top')); // site.ts scrolls, because it owns the smooth scrolling
+        return;
+      }
       goTo(a, e, href);
     };
     // From page to page: the next page opens as a circle from the tap, and the picture inside the link travels to its new place
