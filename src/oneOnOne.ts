@@ -38,7 +38,7 @@ export const OO_FAQ = [
   { question: 'Who is this for?', answer: 'Children whose parents want learning made for their own child, and older learners on request. No earlier Sanskrit is needed.' },
   { question: 'Can we choose what our child learns?', answer: 'Yes. Choose Sanskrit, Veda, shlokas, stotras or the Bhagavad Gita, or a blend of them. The Acharya meets your child first and then writes the plan.' },
   { question: 'How long does it take?', answer: 'We plan three months at a time. The full Sanskrit road, up to reading traditional texts, takes about 18 to 24 months.' },
-  { question: 'What is the Guru Dakshina?', answer: 'Sanskrit is ₹1,000 a class (₹8,000 a month for 8 live classes). Sanskrit, shlokas and the Bhagavad Gita together is ₹1,500 a class (₹12,000 a month). For Veda or another blend, ask the Acharya on WhatsApp. You get a full refund if you ask before the first class begins. Before you pay, we talk on a 15-minute video call.' },
+  { question: 'What is the Guru Dakshina?', answer: 'Any one subject is ₹1,000 a class (₹8,000 a month for 8 live classes): Sanskrit, the Bhagavad Gita, stotras, Krishna Yajurveda or Advaita Vedanta. Sanskrit, shlokas and the Bhagavad Gita together is ₹1,500 a class (₹12,000 a month). For another blend, ask the Acharya on WhatsApp. You get a full refund if you ask before the first class begins. Before you pay, we talk on a 15-minute video call.' },
   { question: 'Can I begin with a trial?', answer: 'Write to the Acharya on WhatsApp and we will fix a 15-minute video call first. There is no obligation, and a full refund is yours until the first class begins.' },
 ];
 
